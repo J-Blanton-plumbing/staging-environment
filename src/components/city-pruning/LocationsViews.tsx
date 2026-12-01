@@ -151,7 +151,7 @@ export function LocationsIndexView({
           <span className="t-eyebrow pv-in" style={s('--i:1;color:#BC0E0E')}>Local Offices in Illinois &amp; Ohio</span>
           <h1 className="t-h1 hub-h1 pv-in" style={s('--i:2;margin:14px 0 16px')}>J. Blanton Plumbing Locations</h1>
           <p className="t-body pv-mute pv-in" style={s('--i:3;margin:0')}>
-            We have local offices across Chicagoland and in Columbus, serving Central Ohio. Every office is staffed by plumbers who work in your area, not a call center routing you to a subcontractor.
+            We have local offices across Chicagoland and two in Columbus, serving Central Ohio. Every office is staffed by plumbers who work in your area, not a call center routing you to a subcontractor.
           </p>
         </div>
       </section>
@@ -213,7 +213,7 @@ export function LocationsIndexView({
               <a className="lc-inl" href="/locations/illinois">
                 Chicago and its suburbs
               </a>{' '}
-              in Cook, Lake, DuPage, McHenry, Will and Kane counties, from the North Shore and the Fox Valley to the southwest suburbs. In Ohio, our Columbus office covers the city’s neighborhoods and{' '}
+              in Cook, Lake, DuPage, McHenry, Will and Kane counties, from the North Shore and the Fox Valley to the southwest suburbs. In Ohio, our offices in Columbus and German Village cover the city’s neighborhoods and{' '}
               <a className="lc-inl" href="/locations/ohio">
                 Central Ohio
               </a>
