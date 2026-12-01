@@ -12,7 +12,7 @@
  * EVERY link is remapped through the package's link map (`final_url_later` → `link_to_use_now`), so
  * only the 13 pilot URLs are new and every other hub / town keeps its current URL (README §4). A link
  * the map doesn't know fails the run. Offices are checked against JBP_Office_NAP_2026-11-09.csv (19,
- * German Village excluded). Run:
+ * German Village excluded), then Brief 231 appends offices-supplement.csv (German Village, 20th). Run:
  *   node scripts/city-pruning/extract-locations-data.mjs "<…/Phase1_Pilot_2026-11-18/templates>"
  */
 import fs from 'node:fs';
@@ -106,8 +106,93 @@ for (const o of index.offices) {
   if (!n) throw new Error(`/locations office "${o.name}" is not in the NAP sheet`);
   if (n.address !== o.address || n.phone !== o.phone) throw new Error(`/locations office "${o.name}" differs from the NAP sheet`);
 }
-if (index.offices.length !== 19) throw new Error(`/locations lists ${index.offices.length} offices, expected 19`);
-if (index.offices.some((o) => /german village/i.test(o.name))) throw new Error('German Village must stay out (README §4)');
+// The prototypes themselves still hold the package's 19 (German Village was left out of them, README §4);
+// Brief 231 adds it below from the supplement, never by editing a package file.
+if (index.offices.length !== 19) throw new Error(`the /locations prototype lists ${index.offices.length} offices, expected 19`);
+if (index.offices.some((o) => /german village/i.test(o.name))) throw new Error('the package prototype now lists German Village — drop it from offices-supplement.csv');
+
+// ── Brief 231: offices confirmed after the package (data/city-pruning/phase1-pilot/offices-supplement.csv) ──
+// Marketing 2026-12-01: German Village (GBP confirmed after Nov 9) goes into every office finder. Each
+// supplement row must equal its Global Settings record (the `*_OFFICE` constant of scripts/add-*-office.ts)
+// and is appended after the package's rows. In the finder it also takes the towns its office page lists
+// under "Neighborhoods We Serve" (data/city-batches/*/<slug>/hub.json) and its own ZIP — every other town
+// and ZIP keeps the package's office.
+function parseCsv(text) {
+  const rows = [];
+  let row = [];
+  let field = '';
+  let q = false;
+  for (let i = 0; i < text.length; i++) {
+    const c = text[i];
+    if (q) {
+      if (c === '"' && text[i + 1] === '"') { field += '"'; i++; }
+      else if (c === '"') q = false;
+      else field += c;
+      continue;
+    }
+    if (c === '"') q = true;
+    else if (c === ',') { row.push(field); field = ''; }
+    else if (c === '\n' || c === '\r') {
+      if (c === '\r' && text[i + 1] === '\n') i++;
+      row.push(field); rows.push(row); row = []; field = '';
+    } else field += c;
+  }
+  if (field || row.length) { row.push(field); rows.push(row); }
+  return rows.filter((r) => r.some((x) => x.trim() !== ''));
+}
+const SUP_HEADER = ['Office', 'State', 'Address (GBP)', 'Phone (Google listing)', 'Latitude', 'Longitude', 'Office page'];
+const [supHeader, ...supRows] = parseCsv(fs.readFileSync(path.join(ROOT, 'data', 'city-pruning', 'phase1-pilot', 'offices-supplement.csv'), 'utf8'));
+if (JSON.stringify(supHeader) !== JSON.stringify(SUP_HEADER)) throw new Error(`offices-supplement.csv header must be: ${SUP_HEADER.join(',')}`);
+
+/** The Global Settings office records the add-*-office scripts write (their string and number fields). */
+const gsRecords = fs
+  .readdirSync(path.join(ROOT, 'scripts'))
+  .filter((f) => /^add-.+-office\.ts$/.test(f))
+  .flatMap((f) => {
+    const m = fs.readFileSync(path.join(ROOT, 'scripts', f), 'utf8').match(/export const [A-Z_]+_OFFICE = \{([\s\S]*?)\r?\n\};/);
+    if (!m) return [];
+    const rec = { file: f };
+    for (const [, k, str, num] of m[1].matchAll(/^\s*(\w+): (?:'([^']*)'|(-?[\d.]+)),?\s*$/gm)) rec[k] = str ?? Number(num);
+    return [rec];
+  });
+
+for (const [name, st, address, phone, lat, lng, page] of supRows) {
+  const slug = page.replace(/^\//, '');
+  const gs = gsRecords.find((r) => r.slug === slug);
+  if (!gs) throw new Error(`supplement office "${name}": no Global Settings record with slug "${slug}" in scripts/add-*-office.ts`);
+  const want = { name: gs.name, st: gs.state, address: `${gs.streetAddress}, ${gs.city}, ${gs.state} ${gs.zip}`, phone: gs.phone, lat: gs.lat, lng: gs.lng };
+  const got = { name, st, address, phone, lat: Number(lat), lng: Number(lng) };
+  for (const k of Object.keys(want)) if (want[k] !== got[k]) throw new Error(`supplement office "${name}": ${k} is "${got[k]}", its Global Settings record (${gs.file}) says "${want[k]}"`);
+  if ([...index.offices, ...illinois.offices, ...ohio.offices].some((o) => o.name === name || o.key === name || o.url === page)) throw new Error(`supplement office "${name}" is already in the package data`);
+  // The office's live URL as is — not remapped: the link map's current_url for German Village is its
+  // pre-Brief 227 slug (/columbus-german-village), a 301 since Brief 227.
+  const office = { name, st, key: name, url: page, phone, lat: Number(lat), lng: Number(lng), city: gs.city, address };
+  const zip = address.match(/(\d{5})$/)?.[1];
+  if (!zip) throw new Error(`supplement office "${name}": no ZIP at the end of its address`);
+
+  // Its office page's "Neighborhoods We Serve" list → those towns move to it in the finder.
+  const hubFile = fs
+    .readdirSync(path.join(ROOT, 'data', 'city-batches'))
+    .map((d) => path.join(ROOT, 'data', 'city-batches', d, slug, 'hub.json'))
+    .find((p) => fs.existsSync(p));
+  if (!hubFile) throw new Error(`supplement office "${name}": no data/city-batches/*/${slug}/hub.json`);
+  const nbhd = (JSON.parse(fs.readFileSync(hubFile, 'utf8')).hub?.office?.neighborhoods?.names ?? []).filter((n) => n !== name);
+  const stateData = st === 'IL' ? illinois : st === 'OH' ? ohio : null;
+  if (!stateData) throw new Error(`supplement office "${name}": unknown state ${st}`);
+  for (const target of [index, stateData]) {
+    target.offices.push(office);
+    for (const n of nbhd) {
+      const rows = target.towns.filter((t) => t.name === n && t.st === st);
+      if (rows.length !== 1) throw new Error(`supplement office "${name}": neighborhood "${n}" matches ${rows.length} town rows`);
+      rows[0].office = office.key;
+    }
+    // Its own ZIP → it, in the package's "@office" form (as the Chicago ZIPs split between the two Chicago offices).
+    const was = target.zips[zip] ?? [];
+    if (was.some((x) => x !== gs.city)) throw new Error(`supplement office "${name}": ZIP ${zip} already lists ${was.join(', ')} — decide by hand`);
+    target.zips[zip] = [`@${office.key}`];
+  }
+  console.log(`[extract-locations] + ${name} (${st}) from offices-supplement.csv — towns: ${nbhd.join(', ')}; ZIP ${zip}`);
+}
 
 const out = { index, illinois, ohio };
 // No HTML entity may survive into the data: React escapes these strings again, so one would print literally.
