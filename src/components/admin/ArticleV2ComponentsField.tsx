@@ -10,6 +10,7 @@ import {
   V2_COMPONENT_FIELDS,
   V2_COMPONENT_LABELS,
   V2_COMPONENT_TYPES,
+  P2_ONLY_COMPONENT_TYPES,
   V2_MEDIA_SIDES,
   V2_MEDIA_SIDE_LABELS,
   V2_MEDIA_TEXT_STYLES,
@@ -94,12 +95,14 @@ function typeName(raw: string): string {
   return raw.toLowerCase().replace(/[^a-z0-9-]+/g, '-').replace(/-{2,}/g, '-').replace(/^-+/, '').slice(0, 40);
 }
 
-const ITEM_NOUN: Record<V2ComponentType, string> = { promises: 'promise', services: 'service', cards: 'card', 'media-text': 'item' };
+const ITEM_NOUN: Record<V2ComponentType, string> = { promises: 'promise', services: 'service', cards: 'card', 'media-text': 'item', checklist: 'group' };
 const ITEM_TITLE: Record<V2ComponentType, string> = {
   promises: 'Promise (bold)',
   services: 'Service name',
   cards: 'Card title (heading)',
   'media-text': 'Bold lead-in (optional)',
+  // Brief 233: one item = one group of boxes (P2-winter-guide.html "Before winter (October to November)").
+  checklist: 'Group heading (optional)',
 };
 
 /** Brief 201: an image URL's natural size, or null if it does not load. */
@@ -116,10 +119,13 @@ export default function ArticleV2ComponentsField({
   value,
   onChange,
   body,
+  allowP2Only = false,
 }: {
   value: ArticleV2Component[];
   onChange: (next: ArticleV2Component[]) => void;
   body: string;
+  /** Brief 233: offer the Guide (P2)-only types (the checklist) — true while P2 is the picked template. */
+  allowP2Only?: boolean;
 }) {
   const [addType, setAddType] = useState<V2ComponentType>('promises');
   const [copied, setCopied] = useState<string | null>(null);
@@ -374,7 +380,7 @@ export default function ArticleV2ComponentsField({
 
       <div style={{ display: 'flex', gap: '0.5rem', alignItems: 'center', flexWrap: 'wrap' }}>
         <select aria-label="Component type" className="field" value={addType} onChange={(e) => setAddType(e.target.value as V2ComponentType)} style={{ ...INPUT, width: 'auto' }}>
-          {V2_COMPONENT_TYPES.map((t) => (
+          {V2_COMPONENT_TYPES.filter((t) => allowP2Only || !P2_ONLY_COMPONENT_TYPES.includes(t)).map((t) => (
             <option key={t} value={t}>{V2_COMPONENT_LABELS[t]}</option>
           ))}
         </select>

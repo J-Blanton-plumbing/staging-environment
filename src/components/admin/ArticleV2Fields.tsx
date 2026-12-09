@@ -152,11 +152,17 @@ export default function ArticleV2Fields({
   value,
   onChange,
   body,
+  allowP2Only = false,
+  faqOnly = false,
 }: {
   value: ArticleV2Content;
   onChange: (next: ArticleV2Content) => void;
   /** The article body — read only, for the component-marker warnings. */
   body: string;
+  /** Brief 233: Guide (P2) is the picked template — offer its own component types (the checklist). */
+  allowP2Only?: boolean;
+  /** Brief 233: only the FAQ list (the Straight Answers watch page uses no other V2 field). */
+  faqOnly?: boolean;
 }) {
   const [offices, setOffices] = useState<OfficeOption[] | null>(null);
   // Brief 192 (Track A): the Central Ohio phone from Global Settings ('' = blank).
@@ -219,6 +225,7 @@ export default function ArticleV2Fields({
 
   return (
     <div>
+      {!faqOnly && (<>
       {/* ── Subtitle ── */}
       <div style={FIELD}>
         <label style={LABEL} htmlFor="v2-dek">Subtitle</label>
@@ -356,7 +363,8 @@ export default function ArticleV2Fields({
       </div>
 
       {/* ── Content components (Brief 192 Track B) ── */}
-      <ArticleV2ComponentsField value={value.components} onChange={components => set('components', components)} body={body} />
+      <ArticleV2ComponentsField value={value.components} onChange={components => set('components', components)} body={body} allowP2Only={allowP2Only} />
+      </>)}
 
       {/* ── FAQ ── */}
       <div style={{ marginBottom: 0 }}>

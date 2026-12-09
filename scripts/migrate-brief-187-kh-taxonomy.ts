@@ -80,6 +80,10 @@ const DDL = [
      updated_at       TIMESTAMPTZ NOT NULL DEFAULT NOW(),
      CONSTRAINT kh_terms_type_slug_key UNIQUE (type, slug)
    )`,
+  // Brief 233 (A2): the "Show in topic filter" switch. Additive, default true, so
+  // every existing topic keeps today's filter row. (Also added by
+  // migrate-brief-233-kh-taxonomy.ts, which runs before this script on a deploy.)
+  `ALTER TABLE kh_terms ADD COLUMN IF NOT EXISTS show_in_filter BOOLEAN NOT NULL DEFAULT true`,
   `CREATE INDEX IF NOT EXISTS kh_terms_parent_idx ON kh_terms (parent_id)`,
   `CREATE INDEX IF NOT EXISTS kh_terms_registry_slug_idx ON kh_terms (registry_slug)`,
   `CREATE TABLE IF NOT EXISTS cms_article_terms (
@@ -107,13 +111,13 @@ async function indexExists(c: PoolClient, name: string): Promise<boolean> {
 
 async function insertTerm(
   c: PoolClient,
-  t: { type: 'topic' | 'location'; slug: string; name: string; parentId: number | null; registrySlug: string | null; indexable: boolean; sortOrder: number }
+  t: { type: 'topic' | 'location'; slug: string; name: string; parentId: number | null; registrySlug: string | null; indexable: boolean; sortOrder: number; showInFilter?: boolean }
 ): Promise<boolean> {
   const r = await c.query(
-    `INSERT INTO kh_terms (type, slug, name, parent_id, registry_slug, indexable, sort_order)
-     VALUES ($1, $2, $3, $4, $5, $6, $7)
+    `INSERT INTO kh_terms (type, slug, name, parent_id, registry_slug, indexable, sort_order, show_in_filter)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8)
      ON CONFLICT (type, slug) DO NOTHING`,
-    [t.type, t.slug, t.name, t.parentId, t.registrySlug, t.indexable, t.sortOrder]
+    [t.type, t.slug, t.name, t.parentId, t.registrySlug, t.indexable, t.sortOrder, t.showInFilter ?? true]
   );
   return (r.rowCount ?? 0) > 0;
 }
@@ -136,7 +140,9 @@ async function main() {
     // ── Topics ────────────────────────────────────────────────────────────────
     let topicsAdded = 0;
     for (const [i, t] of KH_TOPIC_SEED.entries()) {
-      if (await insertTerm(c, { type: 'topic', slug: t.slug, name: t.name, parentId: null, registrySlug: null, indexable: true, sortOrder: i + 1 })) topicsAdded++;
+      // Brief 233: per-topic flags (Seasonal / Straight Answers start noindex and out of the filter).
+      // Insert-only — ON CONFLICT DO NOTHING never touches a row an admin has since switched.
+      if (await insertTerm(c, { type: 'topic', slug: t.slug, name: t.name, parentId: null, registrySlug: null, indexable: t.indexable ?? true, sortOrder: i + 1, showInFilter: t.showInFilter ?? true })) topicsAdded++;
     }
 
     // ── Regions ───────────────────────────────────────────────────────────────

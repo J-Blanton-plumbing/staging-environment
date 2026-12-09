@@ -1,9 +1,13 @@
 import { notFound, permanentRedirect } from 'next/navigation';
 import type { Metadata } from 'next';
 import ArticleV2Template from '@/components/kh/ArticleV2Template';
+import EditorialArticleTemplate from '@/components/kh/EditorialArticleTemplate';
+import SaWatchTemplate from '@/components/kh/sa/SaWatchTemplate';
+import { getSaCards } from '@/lib/cms/kh-straight-answers';
+import { normalizeSa } from '@/lib/cms/straight-answers';
 import { getArticleForReview } from '@/lib/cms/article-review';
 import { getArticleTermsDisplay, getRelatedArticles } from '@/lib/cms/kh-taxonomy';
-import { articleCrumbs } from '@/lib/cms/kh-crumbs';
+import { articleCrumbs, saWatchCrumbs } from '@/lib/cms/kh-crumbs';
 import { getGlobalSettingsCached, getRegionalPhonesCached } from '@/lib/cms/global-settings';
 import { normalizeArticleTemplate } from '@/lib/cms/article-v2';
 import { sanitizeArticleV2Content } from '@/lib/cms/article-v2-sanitize';
@@ -23,6 +27,8 @@ import '../../../knowledge-hub/[slug]/article.css';
  * Renders through the REAL Article V2 template — the same component and the same
  * sanitizers as /knowledge-hub/[slug] — so what managers read is what Publish
  * produces. Only V2 articles are reviewable here; anything else is a 404.
+ * Brief 233: so are the three V2-family designs — In the Community (E2), Guide (P2) and the Straight
+ * Answers watch page — each through its real template, with no JSON-LD.
  *
  *   published  → 308 to /knowledge-hub/[slug]
  *   missing    → 404
@@ -51,7 +57,8 @@ export default async function ReviewArticlePage({ params }: { params: Promise<{ 
   if (review.kind === 'missing') notFound();
   if (review.kind === 'published') permanentRedirect(`/knowledge-hub/${review.slug}`);
   const { article } = review;
-  if (normalizeArticleTemplate(article.template) !== 'article-v2') notFound();
+  const template = normalizeArticleTemplate(article.template);
+  if (template === 'article') notFound();
 
   const [terms, related, settings, regionalPhones] = await Promise.all([
     getArticleTermsDisplay(article.id),
@@ -69,14 +76,80 @@ export default async function ReviewArticlePage({ params }: { params: Promise<{ 
         <b>REVIEW</b>
         <span>{BANNER}</span>
       </div>
-      <ArticleV2Template
-        article={{ slug: article.slug, title: article.title, image: article.image, body: article.body }}
-        v2={sanitizeArticleV2Content(article.v2)}
+      {template === 'article-v2' ? (
+        <ArticleV2Template
+          article={{ slug: article.slug, title: article.title, image: article.image, body: article.body }}
+          v2={sanitizeArticleV2Content(article.v2)}
+          terms={terms}
+          related={related}
+          crumbs={articleCrumbs(article, terms.primary, terms.secondary)}
+          settings={settings}
+          regionalPhones={regionalPhones}
+          schema={false}
+        />
+      ) : (
+        <Brief233Review template={template} article={article} terms={terms} related={related} settings={settings} regionalPhones={regionalPhones} />
+      )}
+    </>
+  );
+}
+
+/**
+ * Brief 233 — the review copy of an E2 / P2 / Straight Answers draft. An unpublished article has no
+ * publish dates (its byline shows none) and no JSON-LD here. The call pill / bar of these designs
+ * also sits at the bottom edge, so the REVIEW pill moves above it on every width.
+ */
+async function Brief233Review({
+  template,
+  article,
+  terms,
+  related,
+  settings,
+  regionalPhones,
+}: {
+  template: 'article-e2' | 'article-p2' | 'sa-watch';
+  article: { slug: string; title: string; image: string; body: string; excerpt: string; metaDescription: string; v2: unknown };
+  terms: Awaited<ReturnType<typeof getArticleTermsDisplay>>;
+  related: Awaited<ReturnType<typeof getRelatedArticles>>;
+  settings: Awaited<ReturnType<typeof getGlobalSettingsCached>>;
+  regionalPhones: Awaited<ReturnType<typeof getRegionalPhonesCached>>;
+}) {
+  const v2 = sanitizeArticleV2Content(article.v2);
+  const lift = <style>{`.jbp-review-banner{bottom:92px}`}</style>;
+  if (template === 'sa-watch') {
+    const sa = normalizeSa(v2.sa);
+    const more = await getSaCards(sa.more, article.slug);
+    return (
+      <>
+        {lift}
+        <SaWatchTemplate
+          article={{ slug: article.slug, title: article.title, description: article.metaDescription || article.excerpt }}
+          sa={sa}
+          v2={v2}
+          terms={terms}
+          crumbs={saWatchCrumbs(article, sa.short_title)}
+          more={more}
+          related={related.slice(0, 2)}
+          settings={settings}
+          regionalPhones={regionalPhones}
+          schema={false}
+        />
+      </>
+    );
+  }
+  return (
+    <>
+      {lift}
+      <EditorialArticleTemplate
+        variant={template === 'article-p2' ? 'p2' : 'e2'}
+        article={{ slug: article.slug, title: article.title, image: article.image, body: article.body, excerpt: article.excerpt }}
+        v2={v2}
         terms={terms}
         related={related}
-        crumbs={articleCrumbs(article, terms.primary)}
+        crumbs={articleCrumbs(article, terms.primary, terms.secondary)}
         settings={settings}
         regionalPhones={regionalPhones}
+        dates={{ published: null, modified: null }}
         schema={false}
       />
     </>

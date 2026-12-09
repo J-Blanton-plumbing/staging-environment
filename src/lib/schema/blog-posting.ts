@@ -67,6 +67,20 @@ function absoluteImage(src: string): string | null {
   return null;
 }
 
+/**
+ * Brief 233: the dates the BlogPosting carries, for the E2 / P2 bylines — the SAME rule, so a
+ * visible date never disagrees with the schema. WordPress imports: none.
+ */
+export function blogPostingDates(
+  a: Pick<BlogPostingInput, 'wpPostId' | 'createdAt' | 'firstPublishedAt' | 'lastPublishedAt'>
+): { published: Date | null; modified: Date | null } {
+  if (a.wpPostId !== null) return { published: null, modified: null };
+  const published = a.firstPublishedAt ?? a.createdAt ?? null;
+  const modified =
+    published && a.lastPublishedAt && a.lastPublishedAt.getTime() > published.getTime() ? a.lastPublishedAt : null;
+  return { published, modified };
+}
+
 export function buildBlogPosting(a: BlogPostingInput): BlogPostingNode {
   const node: BlogPostingNode = {
     '@context': 'https://schema.org',

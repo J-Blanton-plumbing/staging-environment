@@ -7,7 +7,8 @@ import { updateSubServiceCmsContent } from '@/lib/cms/sub-service-pages';
 import { updateMainPage } from '@/lib/cms/main-pages';
 import { updateArticleCmsContent } from '@/lib/cms/article-pages';
 import { sanitizeArticleV2Content } from '@/lib/cms/article-v2-sanitize';
-import { isArticleV2Object } from '@/lib/cms/article-v2';
+import { isArticleV2Object, normalizeArticleTemplate } from '@/lib/cms/article-v2';
+import { normalizeSa, saPublishProblems } from '@/lib/cms/straight-answers';
 import { writeChangelog } from '@/lib/cms/changelog';
 import { ConflictError, NotFoundError, ValidationError } from '@/lib/cms/errors';
 import {
@@ -162,6 +163,21 @@ function sanitizeVersionContent(pageType: string, content: unknown): unknown {
   const c = content as Record<string, unknown>;
   if (!('v2' in c) || !isArticleV2Object(c.v2)) return content;
   return { ...c, v2: sanitizeArticleV2Content(c.v2) };
+}
+
+/**
+ * Brief 233 (Track D) — a Straight Answers watch page cannot be PUBLISHED without its YouTube video
+ * id, its upload date and its H1 (the article title): the VideoObject Google needs is built from
+ * those three. Saving a version without them is fine (work in progress); publishing is refused (422).
+ * Only an article version whose template is 'sa-watch' is checked.
+ */
+function assertSaWatchPublishable(pageType: string, content: unknown): void {
+  if (pageType !== 'article' || !content || typeof content !== 'object' || Array.isArray(content)) return;
+  const c = content as Record<string, unknown>;
+  if (normalizeArticleTemplate(c.template) !== 'sa-watch') return;
+  const v2 = c.v2 && typeof c.v2 === 'object' ? (c.v2 as Record<string, unknown>) : {};
+  const problems = saPublishProblems(typeof c.title === 'string' ? c.title : '', normalizeSa(v2.sa));
+  if (problems.length) throw new ValidationError(`This Straight Answers page can’t be published yet: ${problems.join(' ')}`);
 }
 
 /**
@@ -413,6 +429,7 @@ export async function publishDraft(
   // Brief 220: a Homepage 2026 version publishes only onto the Homepage 2026 record, and only when it
   // carries the stamp; Classic ('main'/'home') versions never reach that record.
   assertHome2026Placement(draft.page_type, draft.page_slug, draft.content);
+  assertSaWatchPublishable(draft.page_type, draft.content);
   if (draft.page_type === HOME_2026_PAGE_TYPE && draft.template_type !== HOME_2026_TEMPLATE) {
     throw new ConflictError('This version was not made in the Homepage 2026 editor, so it can’t be published to Homepage 2026.');
   }

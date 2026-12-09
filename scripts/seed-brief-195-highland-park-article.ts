@@ -29,7 +29,7 @@
  *
  * ── GUARDS ──────────────────────────────────────────────────────────────────
  * Content state → report NOT-APPLIED (guard tripped), write nothing, exit 0:
- *   • the `company-news` topic or the `chicagoland` location is missing;
+ *   • the `in-the-community` topic (was `company-news`, Brief 233) or the `chicagoland` location is missing;
  *   • no cms_users row to author Version 1.
  * Schema fault → exit 1: the Brief 190 `template` / `v2` columns are missing.
  *
@@ -192,7 +192,7 @@ const V2 = {
 };
 
 /** Brief 187 slugs (kh_terms). Marketing decision: Company News + Chicagoland (region). */
-const TERMS = { primary: 'company-news', secondary: [] as string[], locations: ['chicagoland'] };
+const TERMS = { primary: 'in-the-community' /* Brief 233: was 'company-news' (topic renamed in place) */, secondary: [] as string[], locations: ['chicagoland'] };
 /** The prototype's three related articles, as Brief 188 hand-picks. */
 const RELATED = [
   'prepare-your-home-plumbing-for-the-chicago-cold-snap',

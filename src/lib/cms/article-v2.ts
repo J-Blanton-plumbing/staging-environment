@@ -28,8 +28,22 @@
  * article ever needs migrating. See the Brief 190 report §Track C.
  */
 
-export const ARTICLE_TEMPLATES = ['article', 'article-v2'] as const;
+/*
+ * Brief 233 added three templates on the same route and the same storage:
+ *   'article-e2' In the Community (E2) — the V2 fields, new markup/CSS (EditorialArticleTemplate)
+ *   'article-p2' Guide (P2)            — the V2 fields + P2 extras (eyebrow detail, TOC short labels,
+ *                                        reviews, the checklist component)
+ *   'sa-watch'   Straight Answers      — the watch page (SaWatchTemplate); its fields live in v2.sa
+ * Every extra field lives in the same `v2` object, so switching between any two is non-destructive.
+ */
+export const ARTICLE_TEMPLATES = ['article', 'article-v2', 'article-e2', 'article-p2', 'sa-watch'] as const;
 export type ArticleTemplate = (typeof ARTICLE_TEMPLATES)[number];
+
+/** Templates that render the V2 field set (dek, byline, takeaways, components, FAQ, office…). */
+export const V2_FAMILY_TEMPLATES: readonly ArticleTemplate[] = ['article-v2', 'article-e2', 'article-p2'];
+export function isV2FamilyTemplate(t: ArticleTemplate): boolean {
+  return V2_FAMILY_TEMPLATES.includes(t);
+}
 
 /** What renders when the value is absent, blank or unrecognised — never a 500. */
 export const DEFAULT_ARTICLE_TEMPLATE: ArticleTemplate = 'article';
@@ -37,6 +51,9 @@ export const DEFAULT_ARTICLE_TEMPLATE: ArticleTemplate = 'article';
 export const ARTICLE_TEMPLATE_LABELS: Record<ArticleTemplate, string> = {
   article: 'Article',
   'article-v2': 'Article V2',
+  'article-e2': 'In the Community (E2)',
+  'article-p2': 'Guide (P2)',
+  'sa-watch': 'Straight Answers (watch page)',
 };
 
 export const ARTICLE_TEMPLATE_OPTIONS = ARTICLE_TEMPLATES.map((value) => ({
@@ -46,12 +63,12 @@ export const ARTICLE_TEMPLATE_OPTIONS = ARTICLE_TEMPLATES.map((value) => ({
 
 /** Coerce any stored value to a known template. Unknown → V1. */
 export function normalizeArticleTemplate(raw: unknown): ArticleTemplate {
-  return raw === 'article-v2' ? 'article-v2' : DEFAULT_ARTICLE_TEMPLATE;
+  return parseArticleTemplate(raw) ?? DEFAULT_ARTICLE_TEMPLATE;
 }
 
 /** Strict form for the write paths: a known value, or null (= "leave it alone"). */
 export function parseArticleTemplate(raw: unknown): ArticleTemplate | null {
-  return raw === 'article' || raw === 'article-v2' ? raw : null;
+  return (ARTICLE_TEMPLATES as readonly unknown[]).includes(raw) ? (raw as ArticleTemplate) : null;
 }
 
 /** The byline every article gets unless an editor types another one. */
@@ -78,7 +95,7 @@ export type V2ServiceArea = (typeof V2_SERVICE_AREAS)[number];
 // [[component:<name>]]. One item shape serves all three; the type decides which
 // fields are used (see V2_COMPONENT_FIELDS).
 
-export const V2_COMPONENT_TYPES = ['promises', 'services', 'cards', 'media-text'] as const;
+export const V2_COMPONENT_TYPES = ['promises', 'services', 'cards', 'media-text', 'checklist'] as const;
 export type V2ComponentType = (typeof V2_COMPONENT_TYPES)[number];
 
 export const V2_COMPONENT_LABELS: Record<V2ComponentType, string> = {
@@ -86,7 +103,14 @@ export const V2_COMPONENT_LABELS: Record<V2ComponentType, string> = {
   services: 'Service rows',
   cards: 'Feature cards',
   'media-text': 'Image + text',
+  checklist: 'Checklist (Guide P2)',
 };
+
+/**
+ * Brief 233: the interactive checklist exists in the Guide (P2) design only. Article V2 and E2
+ * render nothing for it (V2Block), and the editor offers it only while P2 is picked.
+ */
+export const P2_ONLY_COMPONENT_TYPES: readonly V2ComponentType[] = ['checklist'];
 
 /** Which item fields each type uses (the rest are ignored and not rendered). */
 export const V2_COMPONENT_FIELDS: Record<V2ComponentType, { checklist: boolean; link: boolean; inlineText: boolean }> = {
@@ -94,6 +118,8 @@ export const V2_COMPONENT_FIELDS: Record<V2ComponentType, { checklist: boolean; 
   services: { checklist: false, link: true, inlineText: false },
   cards: { checklist: true, link: true, inlineText: true },
   'media-text': { checklist: false, link: false, inlineText: true },
+  // Brief 233: one item = one group — title = the group heading (optional), checklist = its boxes.
+  checklist: { checklist: true, link: false, inlineText: false },
 };
 
 // ── Brief 201 (Track A): "Image + text" — an image beside a block of text ─────
@@ -202,7 +228,7 @@ export function slugifyComponentName(raw: string): string {
   return raw.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-+|-+$/g, '').slice(0, 40).replace(/-+$/g, '');
 }
 
-const COMPONENT_NAME_BASE: Record<V2ComponentType, string> = { promises: 'promises', services: 'services', cards: 'cards', 'media-text': 'image-text' };
+const COMPONENT_NAME_BASE: Record<V2ComponentType, string> = { promises: 'promises', services: 'services', cards: 'cards', 'media-text': 'image-text', checklist: 'checklist' };
 
 /** A free name for a new component of this type: promises, promises-2, … */
 export function suggestComponentName(type: V2ComponentType, taken: string[]): string {
@@ -273,7 +299,36 @@ export interface ArticleV2Content {
   faqs: ArticleV2Faq[];
   /** Brief 192: reusable content components, placed by [[component:<name>]] markers. */
   components: ArticleV2Component[];
+  // ── Brief 233. OPTIONAL keys, present only once an editor fills them, so every stored V2
+  // article keeps exactly its pre-233 shape (and its byte-identical page). ──
+  /** Guide (P2): the eyebrow's second half — "{topic} · {eyebrow_detail}". Plain text. */
+  eyebrow_detail?: string;
+  /** Guide (P2): a short TOC label per body H2 (keyed by the H2's text). Blank = the full H2. */
+  toc_labels?: ArticleTocLabel[];
+  /** Guide (P2): up to 3 reviews. None = no reviews section. */
+  reviews?: ArticleReview[];
+  /** Straight Answers watch page fields (straight-answers.ts). */
+  sa?: unknown;
 }
+
+export interface ArticleTocLabel {
+  /** The H2's text, as the body has it. */
+  heading: string;
+  /** Plain text. */
+  label: string;
+}
+
+export interface ArticleReview {
+  /** Plain text, without the outer quote marks (the template adds them). */
+  quote: string;
+  /** Plain text: the attribution line, e.g. "Heather S. · Ravenswood · Google review, Jan 2024". */
+  author: string;
+  /** 1–5. */
+  stars: number;
+}
+
+export const P2_MAX_REVIEWS = 3;
+export const MAX_TOC_LABELS = 60;
 
 export const EMPTY_ARTICLE_V2: ArticleV2Content = {
   dek: '',
@@ -314,6 +369,7 @@ export function normalizeArticleV2(raw: unknown): ArticleV2Content {
           .filter((f): f is Record<string, unknown> => !!f && typeof f === 'object')
           .map((f) => ({ q: str(f.q), a: str(f.a) }))
       : [],
+    ...normalizeArticleExtras(r),
     components: Array.isArray(r.components)
       ? r.components
           .filter((c): c is Record<string, unknown> => !!c && typeof c === 'object')
@@ -337,6 +393,37 @@ export function normalizeArticleV2(raw: unknown): ArticleV2Content {
           }))
       : [],
   };
+}
+
+/**
+ * Brief 233: the optional keys, each ONLY when the stored object has it (see ArticleV2Content).
+ * Shapes, never sanitizes (article-v2-sanitize.ts does).
+ */
+function normalizeArticleExtras(r: Record<string, unknown>): Partial<ArticleV2Content> {
+  const out: Partial<ArticleV2Content> = {};
+  if ('eyebrow_detail' in r) out.eyebrow_detail = str(r.eyebrow_detail);
+  if ('toc_labels' in r) {
+    out.toc_labels = Array.isArray(r.toc_labels)
+      ? r.toc_labels
+          .filter((t): t is Record<string, unknown> => !!t && typeof t === 'object')
+          .map((t) => ({ heading: str(t.heading), label: str(t.label) }))
+      : [];
+  }
+  if ('reviews' in r) {
+    out.reviews = Array.isArray(r.reviews)
+      ? r.reviews
+          .filter((t): t is Record<string, unknown> => !!t && typeof t === 'object')
+          .map((t) => ({ quote: str(t.quote), author: str(t.author), stars: reviewStars(t.stars) }))
+      : [];
+  }
+  if ('sa' in r && r.sa && typeof r.sa === 'object' && !Array.isArray(r.sa)) out.sa = r.sa;
+  return out;
+}
+
+/** 1–5 stars; anything else is 5 (every review the prototypes show is 5 stars). */
+export function reviewStars(raw: unknown): number {
+  const n = typeof raw === 'number' ? raw : typeof raw === 'string' ? Number(raw) : NaN;
+  return Number.isInteger(n) && n >= 1 && n <= 5 ? n : 5;
 }
 
 /** True when the value has the object shape a version's `v2` key must have. */

@@ -29,6 +29,7 @@ import {
   KH_MAX_SECONDARY_TOPICS,
   KH_PAGE_SIZE,
   khAreaHref,
+  resolveTopicSlug,
   type ArticleTermSelection,
   type ArticleTermsDisplay,
   type KhTerm,
@@ -58,7 +59,7 @@ type TermRow = {
   id: number; type: KhTermType; slug: string; name: string; parent_id: number | null;
   parent_slug: string | null; parent_name: string | null; registry_slug: string | null;
   intro_html: string | null; meta_title: string | null; meta_description: string | null;
-  indexable: boolean; sort_order: number; published_count: string | number;
+  indexable: boolean; show_in_filter: boolean | null; sort_order: number; published_count: string | number;
   service_href: string | null; service_cta_text: string | null;
 };
 
@@ -77,6 +78,9 @@ const TERM_SELECT = `
   counts AS (SELECT term_id, count(DISTINCT article_id) AS n FROM links GROUP BY term_id)
   SELECT t.id, t.type, t.slug, t.name, t.parent_id, p.slug AS parent_slug, p.name AS parent_name,
          t.registry_slug, t.intro_html, t.meta_title, t.meta_description, t.indexable, t.sort_order,
+         -- Brief 233: via to_jsonb so a database the migration has not reached yet
+         -- reads every topic as "show in filter" (today's behaviour), not an error.
+         COALESCE((to_jsonb(t) ->> 'show_in_filter')::boolean, true) AS show_in_filter,
          t.service_href, t.service_cta_text,
          COALESCE(c.n, 0) AS published_count
     FROM kh_terms t
@@ -97,6 +101,7 @@ function toTerm(r: TermRow): KhTerm {
     metaTitle: r.meta_title,
     metaDescription: r.meta_description,
     indexable: r.indexable,
+    showInFilter: r.show_in_filter !== false,
     sortOrder: r.sort_order,
     publishedCount: Number(r.published_count) || 0,
     serviceHref: r.service_href ?? null,
@@ -133,11 +138,16 @@ export async function getTerm(type: KhTermType, slug: string): Promise<KhTerm | 
   return res.rows[0] ? toTerm(res.rows[0]) : null;
 }
 
-/** The hub filter row: topics with at least one published article, in topic order. Never throws. */
+/**
+ * The hub filter row: topics with at least one published article AND the
+ * "Show in topic filter" switch on (Brief 233 A2), in topic order. Never throws.
+ */
 export async function getTopicFilterRow(): Promise<KhTermRef[]> {
   try {
     const terms = await listTerms();
-    return terms.filter((t) => t.type === 'topic' && t.publishedCount > 0).map(({ slug, name }) => ({ slug, name }));
+    return terms
+      .filter((t) => t.type === 'topic' && t.publishedCount > 0 && t.showInFilter)
+      .map(({ slug, name }) => ({ slug, name }));
   } catch (err) {
     console.error('[kh-taxonomy] topic filter row unavailable — rendering none:', (err as Error).message);
     return [];
@@ -324,6 +334,12 @@ export async function writeArticleTerms(
   articleId: number,
   selection: ArticleTermSelection
 ): Promise<{ written: number; unknown: string[] }> {
+  // Brief 233: a renamed topic's old slug (company-news) resolves to today's slug.
+  selection = {
+    ...selection,
+    primary: selection.primary ? resolveTopicSlug(selection.primary) : null,
+    secondary: selection.secondary.map(resolveTopicSlug),
+  };
   const topicSlugs = [selection.primary, ...selection.secondary].filter((s): s is string => !!s);
   const res = await client.query<{ id: number; type: KhTermType; slug: string }>(
     `SELECT id, type, slug FROM kh_terms

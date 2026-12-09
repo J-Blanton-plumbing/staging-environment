@@ -11,15 +11,21 @@ import { sanitizeCmsHtml } from '@/lib/cms/sanitize';
 import { canonicalUrlFor, normalizePath, pageTitle } from '@/lib/seo';
 import { getCanonicalOverridesCached } from '@/lib/cms/canonical-overrides';
 import { getArticleTermsDisplay, getRelatedArticles } from '@/lib/cms/kh-taxonomy';
-import { articleCrumbs } from '@/lib/cms/kh-crumbs';
+import { articleCrumbs, saWatchCrumbs } from '@/lib/cms/kh-crumbs';
 import ArticleTermChips, { hasArticleTerms } from '@/components/kh/ArticleTermChips';
 import RelatedArticles from '@/components/kh/RelatedArticles';
 import TopicServiceLink from '@/components/kh/TopicServiceLink';
 import ArticleV2Template from '@/components/kh/ArticleV2Template';
+import EditorialArticleTemplate from '@/components/kh/EditorialArticleTemplate';
+import SaWatchTemplate from '@/components/kh/sa/SaWatchTemplate';
+import { getSaCards } from '@/lib/cms/kh-straight-answers';
+import { normalizeSa, parseYouTubeId, youTubeThumbnail } from '@/lib/cms/straight-answers';
+import { blogPostingDates } from '@/lib/schema/blog-posting';
+import { getRatingContext } from '@/lib/cms/office-ratings';
 import PreviewBanner from '@/components/PreviewBanner';
 import { getArticlePreview } from '@/lib/cms/preview';
 import { getGlobalSettingsCached, getRegionalPhonesCached } from '@/lib/cms/global-settings';
-import { normalizeArticleTemplate } from '@/lib/cms/article-v2';
+import { DEFAULT_ARTICLE_TEMPLATE, normalizeArticleTemplate } from '@/lib/cms/article-v2';
 import { sanitizeArticleV2Content } from '@/lib/cms/article-v2-sanitize';
 import './article.css';
 
@@ -93,6 +99,25 @@ export async function generateMetadata({
   const { slug } = await params;
   const article = await getArticleFromDb(slug, false);
   if (!article) return {};
+  // Brief 233 (Track D): a watch page's og:image is its video thumbnail — the SAME URL as the
+  // VideoObject's thumbnailUrl (SA_Page_Spec §5). The layout's openGraph is re-declared in full
+  // because Next merges metadata shallowly (a page openGraph drops site_name/locale).
+  if (normalizeArticleTemplate(article.template) === 'sa-watch') {
+    const raw = article.v2 && typeof article.v2 === 'object' ? (article.v2 as { sa?: unknown }).sa : undefined;
+    const id = parseYouTubeId(normalizeSa(raw).video_id);
+    return {
+      title: pageTitle(article.metaTitle) || article.title,
+      description: article.metaDescription || article.excerpt,
+      openGraph: {
+        type: 'video.other',
+        locale: 'en_US',
+        siteName: 'J. Blanton Plumbing',
+        title: article.title,
+        ...(article.metaDescription || article.excerpt ? { description: article.metaDescription || article.excerpt } : {}),
+        ...(id ? { images: [{ url: youTubeThumbnail(id) }] } : {}),
+      },
+    };
+  }
   return {
     // The root layout's title template appends the brand — so neither the stored
     // meta title nor the fallback may carry it (the fallback used to hardcode
@@ -128,7 +153,9 @@ export default async function ArticlePage({
     article.body = str('body') ?? article.body;
     article.image = str('image') ?? article.image;
     article.metaDescription = str('metaDescription') ?? article.metaDescription;
-    if ('template' in c) article.template = c.template;
+    // Brief 233: a version with no template key is a pre-Brief-190 (V1) version —
+    // preview it as V1, exactly what publishing it does (updateArticleCmsContent).
+    article.template = 'template' in c ? c.template : DEFAULT_ARTICLE_TEMPLATE;
     if ('v2' in c) article.v2 = c.v2;
   }
   // Brief 187 (C2): the article's live Topic/Location tags. Never throws — a
@@ -142,7 +169,8 @@ export default async function ArticlePage({
 
   // Brief 188 (Track D): Home › Knowledge Hub › {Primary Topic} › {Article}.
   const path = `/knowledge-hub/${article.slug}`;
-  const crumbs = articleCrumbs(article, terms.primary);
+  // Brief 233 (A3): Seasonal wins the topic crumb when the article carries it.
+  const crumbs = articleCrumbs(article, terms.primary, terms.secondary);
 
   // Brief 188 (Track F1): the schema's url is the page's own canonical — the
   // same override-or-self rule the root layout uses for <link rel="canonical">.
@@ -161,9 +189,78 @@ export default async function ArticlePage({
     />
   ) : null;
 
-  // Brief 190 (Track B): the template dispatch. Only 'article-v2' renders V2 —
-  // an absent, blank or unknown value renders V1 below, never a 500.
-  if (normalizeArticleTemplate(article.template) === 'article-v2') {
+  // Brief 190 (Track B) + Brief 233: the template dispatch. An absent, blank or
+  // unknown value renders V1 below, never a 500.
+  const template = normalizeArticleTemplate(article.template);
+
+  // Brief 233 (Track D): the Straight Answers watch page — its own schema (VideoObject +
+  // BreadcrumbList, no BlogPosting) and its own trail (always the Straight Answers topic).
+  if (template === 'sa-watch') {
+    const v2 = sanitizeArticleV2Content(article.v2);
+    const sa = normalizeSa(v2.sa);
+    const [settings, regionalPhones, more] = await Promise.all([
+      getGlobalSettingsCached(),
+      getRegionalPhonesCached(),
+      getSaCards(sa.more, article.slug),
+    ]);
+    return (
+      <>
+        {previewBanner ?? (isDraftPreview && <DraftBanner slug={slug} />)}
+        <SaWatchTemplate
+          article={{ slug: article.slug, title: article.title, description: article.metaDescription || article.excerpt }}
+          sa={sa}
+          v2={v2}
+          terms={terms}
+          crumbs={saWatchCrumbs(article, sa.short_title)}
+          more={more}
+          related={related.slice(0, 2)}
+          settings={settings}
+          regionalPhones={regionalPhones}
+        />
+      </>
+    );
+  }
+
+  // Brief 233 (Tracks B + C): In the Community (E2) and Guide (P2) — the V2 fields in the new designs,
+  // with the same one BlogPosting as V1/V2.
+  if (template === 'article-e2' || template === 'article-p2') {
+    const p2 = template === 'article-p2';
+    const [settings, regionalPhones, ratings] = await Promise.all([
+      getGlobalSettingsCached(),
+      getRegionalPhonesCached(),
+      p2 ? getRatingContext(null) : Promise.resolve(null),
+    ]);
+    return (
+      <>
+        {previewBanner ?? (isDraftPreview && <DraftBanner slug={slug} />)}
+        <ArticleSchema
+          title={article.title}
+          metaDescription={article.metaDescription}
+          excerpt={article.excerpt}
+          image={article.image}
+          canonical={canonical}
+          wpPostId={article.wpPostId}
+          createdAt={article.createdAt}
+          firstPublishedAt={article.firstPublishedAt}
+          lastPublishedAt={article.lastPublishedAt}
+        />
+        <EditorialArticleTemplate
+          variant={p2 ? 'p2' : 'e2'}
+          article={{ slug: article.slug, title: article.title, image: article.image, body: article.body, excerpt: article.excerpt }}
+          v2={sanitizeArticleV2Content(article.v2)}
+          terms={terms}
+          related={related}
+          crumbs={crumbs}
+          settings={settings}
+          regionalPhones={regionalPhones}
+          dates={blogPostingDates(article)}
+          companyRating={ratings?.company ?? null}
+        />
+      </>
+    );
+  }
+
+  if (template === 'article-v2') {
     // Brief 192: the regional phones are read only here, for V2 — never by V1.
     const [settings, regionalPhones] = await Promise.all([getGlobalSettingsCached(), getRegionalPhonesCached()]);
     return (

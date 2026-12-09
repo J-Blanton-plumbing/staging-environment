@@ -81,6 +81,10 @@ export const MANUAL_ALIAS_REDIRECTS: Readonly<Record<string, string>> = {
   // the WP "plumbing" category archive now has a real equivalent. Still one hop:
   // /knowledge-hub/topic/plumbing-tips is a 200, not itself a redirect source.
   '/blog/category/plumbing': '/knowledge-hub/topic/plumbing-tips',
+  // Brief 233 (A1): the "Company News" topic was renamed in place (same kh_terms
+  // row) to "In the Community". The old topic URL is indexed; one hop to the new
+  // slug, query string (?page=n) carried by the middleware.
+  '/knowledge-hub/topic/company-news': '/knowledge-hub/topic/in-the-community',
   '/baths': '/bathroom-plumbing-chicago',
   '/meet-our-team': '/why-j-blanton', // the about/team page on the new site
   '/schedule-service': '/contact', // matches the existing /booking → /contact rule

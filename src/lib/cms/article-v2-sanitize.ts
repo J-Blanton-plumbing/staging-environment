@@ -1,5 +1,7 @@
 import { sanitizeCmsInlineHtml, sanitizeCmsPlainText } from '@/lib/cms/sanitize';
 import {
+  MAX_TOC_LABELS,
+  P2_MAX_REVIEWS,
   V2_COMPONENT_FIELDS,
   V2_MAX_CHECKLIST,
   V2_MAX_COMPONENTS,
@@ -11,6 +13,93 @@ import {
   type ArticleV2Content,
   type V2MediaText,
 } from '@/lib/cms/article-v2';
+import {
+  SA_MAX_BARS,
+  SA_MAX_CHAPTERS,
+  SA_MAX_MORE,
+  SA_MAX_PHOTOS,
+  SA_MAX_REVIEWS,
+  SA_MAX_TAKEAWAYS,
+  SA_MAX_TRANSCRIPT,
+  SA_MAX_WHEN,
+  normalizeSa,
+  parseLocalDateTime,
+  parseYouTubeId,
+  type SaContent,
+} from '@/lib/cms/straight-answers';
+
+const plain = (s: string) => sanitizeCmsPlainText(s).trim();
+/** A link target: http(s) or a site path ("/x", "/x#y"); anything else ''. Never "#". */
+const safeUrl = (s: string) => {
+  const u = plain(s);
+  return isSafeComponentUrl(u) ? u : '';
+};
+const ARTICLE_SLUG_RE = /^[a-z0-9]+(?:-[a-z0-9]+)*$/;
+
+/**
+ * Brief 233 (Track D) — the Straight Answers fields, every leaf by declared type:
+ *   short_answer → the inline subset (bold / italic / link); every other string → plain text;
+ *   urls (category, CTA, photos, avatars) → http(s) or a site path, else '';
+ *   video_id → a valid YouTube id or ''; upload_date → "YYYY-MM-DDTHH:MM[:SS]" or '';
+ *   numbers → normalizeSa (whole seconds, 0–100 %); more → article slugs, deduped, ≤3.
+ * Blank rows are dropped. Returns null when nothing at all is set (the key is then not stored).
+ */
+export function sanitizeSaContent(raw: unknown): SaContent | null {
+  const s = normalizeSa(raw);
+  const out: SaContent = {
+    video_id: parseYouTubeId(plain(s.video_id)),
+    upload_date: parseLocalDateTime(plain(s.upload_date)),
+    duration: s.duration,
+    badge: plain(s.badge),
+    short_title: plain(s.short_title),
+    category_label: plain(s.category_label),
+    category_url: safeUrl(s.category_url),
+    short_answer: sanitizeCmsInlineHtml(s.short_answer).trim(),
+    data_source: plain(s.data_source),
+    bars: s.bars.slice(0, SA_MAX_BARS).map((b) => ({ label: plain(b.label), pct: b.pct })).filter((b) => b.label),
+    data_takeaways: s.data_takeaways.slice(0, SA_MAX_TAKEAWAYS).map(plain).filter(Boolean),
+    chapters: s.chapters.slice(0, SA_MAX_CHAPTERS).map((c) => ({ t: c.t, label: plain(c.label) })).filter((c) => c.label),
+    when_to_call: s.when_to_call.slice(0, SA_MAX_WHEN).map(plain).filter(Boolean),
+    cta_heading: plain(s.cta_heading),
+    cta_text: plain(s.cta_text),
+    cta_button_label: plain(s.cta_button_label),
+    cta_url: safeUrl(s.cta_url),
+    job_text: plain(s.job_text),
+    job_photos: s.job_photos.slice(0, SA_MAX_PHOTOS).map((p) => ({ url: safeUrl(p.url), alt: plain(p.alt) })).filter((p) => p.url),
+    reviews: s.reviews
+      .slice(0, SA_MAX_REVIEWS)
+      .map((r) => ({ quote: plain(r.quote), author: plain(r.author), avatar: safeUrl(r.avatar) }))
+      .filter((r) => r.quote),
+    transcript: s.transcript.slice(0, SA_MAX_TRANSCRIPT).map((l) => ({ t: l.t, text: plain(l.text) })).filter((l) => l.text),
+    more: Array.from(new Set(s.more.map(plain).filter((m) => ARTICLE_SLUG_RE.test(m)))).slice(0, SA_MAX_MORE),
+  };
+  const empty = Object.values(out).every((v) => (Array.isArray(v) ? v.length === 0 : !v));
+  return empty ? null : out;
+}
+
+/**
+ * Brief 233 — the optional keys of ArticleV2Content (Guide P2 + Straight Answers). Each key is
+ * emitted ONLY when it carries something after sanitizing, so a V2 article that never used them
+ * stores — and renders — exactly what it did before Brief 233.
+ */
+function sanitizeArticleExtras(v: ArticleV2Content): Partial<ArticleV2Content> {
+  const out: Partial<ArticleV2Content> = {};
+  const eyebrow = plain(v.eyebrow_detail ?? '');
+  if (eyebrow) out.eyebrow_detail = eyebrow;
+  const toc = (v.toc_labels ?? [])
+    .slice(0, MAX_TOC_LABELS)
+    .map((t) => ({ heading: plain(t.heading), label: plain(t.label) }))
+    .filter((t) => t.heading && t.label);
+  if (toc.length) out.toc_labels = toc;
+  const reviews = (v.reviews ?? [])
+    .slice(0, P2_MAX_REVIEWS)
+    .map((r) => ({ quote: plain(r.quote), author: plain(r.author), stars: r.stars }))
+    .filter((r) => r.quote);
+  if (reviews.length) out.reviews = reviews;
+  const sa = v.sa === undefined ? null : sanitizeSaContent(v.sa);
+  if (sa) out.sa = sa;
+  return out;
+}
 
 /**
  * Brief 201 (Track A) — the Image + text fields, by declared type:
@@ -114,5 +203,6 @@ export function sanitizeArticleV2Content(raw: unknown): ArticleV2Content {
       .map((f) => ({ q: sanitizeCmsPlainText(f.q).trim(), a: sanitizeCmsInlineHtml(f.a).trim() }))
       .filter((f) => f.q !== '' || f.a !== ''),
     components: sanitizeComponents(v.components),
+    ...sanitizeArticleExtras(v),
   };
 }

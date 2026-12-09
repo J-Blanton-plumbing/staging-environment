@@ -9,6 +9,8 @@ import ImageUploaderField from '@/components/admin/ImageUploaderField';
 import ArticleTermsField from '@/components/admin/ArticleTermsField';
 import ArticleRelatedField from '@/components/admin/ArticleRelatedField';
 import ArticleV2Fields from '@/components/admin/ArticleV2Fields';
+import ArticleP2Fields from '@/components/admin/ArticleP2Fields';
+import SaWatchFields from '@/components/admin/SaWatchFields';
 import {
   ARTICLE_TEMPLATE_LABELS,
   ARTICLE_TEMPLATE_OPTIONS,
@@ -16,6 +18,7 @@ import {
   EMPTY_ARTICLE_V2,
   OFFICE_MAP_MARKER,
   isArticleV2Object,
+  isV2FamilyTemplate,
   normalizeArticleTemplate,
   normalizeArticleV2,
   parseArticleTemplate,
@@ -174,9 +177,14 @@ export default function ArticleAdminPage() {
       terms: normalizeTermSelection((content as Record<string, unknown> | null)?.terms) ?? f.terms,
       // Brief 188: same rule for hand-picks — a pre-188 version keeps the live picks.
       related: normalizeRelatedSelection((content as Record<string, unknown> | null)?.related, f.slug) ?? f.related,
-      // Brief 190: same rule — a version saved before Brief 190 has no template
-      // or v2 key, and loading it keeps the live values instead of blanking them.
-      template: parseArticleTemplate((content as Record<string, unknown> | null)?.template) ?? f.template,
+      // Brief 190: same rule for v2 — a version saved before Brief 190 has no v2
+      // key, and loading it keeps the live values instead of blanking them.
+      // Brief 233: NOT for the template — a version without one is a V1 version and
+      // publishes as V1 (updateArticleCmsContent), so the picker shows Article.
+      template:
+        content && typeof content === 'object' && 'template' in (content as Record<string, unknown>)
+          ? parseArticleTemplate((content as Record<string, unknown>).template) ?? f.template
+          : DEFAULT_ARTICLE_TEMPLATE,
       v2: isArticleV2Object((content as Record<string, unknown> | null)?.v2)
         ? normalizeArticleV2((content as Record<string, unknown>).v2)
         : f.v2,
@@ -218,7 +226,10 @@ export default function ArticleAdminPage() {
 
   useEffect(() => { load(); }, [load]);
 
-  const isV2 = form.template === 'article-v2';
+  // Brief 233: E2 and P2 edit the same V2 fields; P2 adds its own group, the watch page its own.
+  const isV2 = isV2FamilyTemplate(form.template);
+  const isP2 = form.template === 'article-p2';
+  const isSa = form.template === 'sa-watch';
 
   function set<K extends keyof ArticleData>(field: K, value: ArticleData[K]) {
     setForm(prev => ({ ...prev, [field]: value }));
@@ -344,8 +355,9 @@ export default function ArticleAdminPage() {
             </div>
           </div>
 
-          {/* Body with HTML / Preview toggle (shared RichTextField — Brief 77) */}
-          <div style={SECTION}>
+          {/* Body with HTML / Preview toggle (shared RichTextField — Brief 77).
+              Brief 233: hidden (kept) while the Straight Answers watch page is picked — it shows no body. */}
+          <div style={isSa ? { display: 'none' } : SECTION}>
             <h3 style={SECTION_HEADING}>Body</h3>
             <RichTextField
               label="Body"
@@ -360,9 +372,31 @@ export default function ArticleAdminPage() {
               cleared — while "Article" (V1) is the template. */}
           {isV2 && (
             <div style={SECTION}>
-              <h3 style={SECTION_HEADING}>Article V2</h3>
-              <ArticleV2Fields value={form.v2} onChange={v2 => set('v2', v2)} body={form.body} />
+              <h3 style={SECTION_HEADING}>{ARTICLE_TEMPLATE_LABELS[form.template]}</h3>
+              <ArticleV2Fields value={form.v2} onChange={v2 => set('v2', v2)} body={form.body} allowP2Only={isP2} />
             </div>
+          )}
+
+          {/* Brief 233 (Track E): the Guide (P2) extras — hidden, never cleared, under any other template. */}
+          {isP2 && (
+            <div style={SECTION}>
+              <h3 style={SECTION_HEADING}>Guide (P2)</h3>
+              <ArticleP2Fields value={form.v2} onChange={v2 => set('v2', v2)} body={form.body} />
+            </div>
+          )}
+
+          {/* Brief 233 (Track D/E): the Straight Answers watch page — its fields, then its FAQs. */}
+          {isSa && (
+            <>
+              <div style={SECTION}>
+                <h3 style={SECTION_HEADING}>Straight Answers (watch page)</h3>
+                <SaWatchFields title={form.title} value={form.v2} onChange={v2 => set('v2', v2)} />
+              </div>
+              <div style={SECTION}>
+                <h3 style={SECTION_HEADING}>Questions callers ask us</h3>
+                <ArticleV2Fields value={form.v2} onChange={v2 => set('v2', v2)} body={form.body} faqOnly />
+              </div>
+            </>
           )}
 
           {/* SEO — Status now lives exclusively in the Page Attributes sidebar (Brief 85 iter. 3) */}

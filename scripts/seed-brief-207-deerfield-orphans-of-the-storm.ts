@@ -38,7 +38,7 @@
  *
  * ── GUARDS ──────────────────────────────────────────────────────────────────
  * Content state → report NOT-APPLIED (guard tripped), write nothing, exit 0:
- *   • the `company-news` topic or the `chicagoland` location is missing;
+ *   • the `in-the-community` topic (was `company-news`, Brief 233) or the `chicagoland` location is missing;
  *   • a `deerfield` / `riverwoods` term exists but is NOT a location under
  *     `chicagoland` (a topic, a region, under Central Ohio…) — never a duplicate;
  *   • no cms_users row to author Version 1.
@@ -185,7 +185,7 @@ export const V2 = {
 };
 
 /** Brief 187 slugs (kh_terms): Company News (the Brief 195 topic) + Chicagoland (region) + both cities. */
-export const PRIMARY_TOPIC = 'company-news';
+export const PRIMARY_TOPIC = 'in-the-community'; // Brief 233: was 'company-news' (the topic was renamed in place)
 export const REGION = 'chicagoland';
 export const CITIES = ['deerfield', 'riverwoods'] as const;
 export const TERMS = { primary: PRIMARY_TOPIC, secondary: [] as string[], locations: [REGION, ...CITIES] };

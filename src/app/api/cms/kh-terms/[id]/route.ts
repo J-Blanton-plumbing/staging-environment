@@ -11,7 +11,9 @@ type RouteContext = { params: Promise<{ id: string }> };
  * Brief 187 — PUT /api/cms/kh-terms/{id}: edit one term's display fields.
  *
  * Editable: name, intro_html, meta_title, meta_description, indexable ("Show in
- * Google"), and — topics only, Brief 188 Track E — service_href (chosen from
+ * Google"), show_in_filter ("Show in topic filter", Brief 233 — topics only; it
+ * only hides the topic from the hub/topic filter row, its page still serves),
+ * and — topics only, Brief 188 Track E — service_href (chosen from
  * serviceLinkOptions() and validated against it here, so it can never point at
  * a route the build lacks) + service_cta_text. NOT editable here, on purpose:
  *   • slug       — a slug change needs redirects; deferred to Phase 2.
@@ -37,6 +39,7 @@ export async function PUT(req: NextRequest, { params }: RouteContext) {
     metaTitle?: unknown;
     metaDescription?: unknown;
     indexable?: unknown;
+    showInFilter?: unknown;
     serviceHref?: unknown;
     serviceCtaText?: unknown;
   };
@@ -64,6 +67,11 @@ export async function PUT(req: NextRequest, { params }: RouteContext) {
   if (typeof body.indexable !== 'boolean') {
     return NextResponse.json({ error: '"Show in Google" must be on or off.' }, { status: 400 });
   }
+  // Brief 233 (A2): optional — a client that does not send it leaves the switch as it is.
+  if (body.showInFilter !== undefined && typeof body.showInFilter !== 'boolean') {
+    return NextResponse.json({ error: '"Show in topic filter" must be on or off.' }, { status: 400 });
+  }
+  const showInFilter = typeof body.showInFilter === 'boolean' ? body.showInFilter : null;
 
   const client = await pool.connect();
   try {
@@ -72,13 +80,15 @@ export async function PUT(req: NextRequest, { params }: RouteContext) {
       `UPDATE kh_terms
           SET name = $1, intro_html = $2, meta_title = $3, meta_description = $4,
               indexable = $5,
+              -- Brief 233: topics only; NULL (not sent) keeps the current value.
+              show_in_filter = CASE WHEN type = 'topic' THEN COALESCE($9::boolean, show_in_filter) ELSE show_in_filter END,
               -- Brief 188: service links exist on topics only; a location keeps NULL.
               service_href = CASE WHEN type = 'topic' THEN $7::text ELSE NULL END,
               service_cta_text = CASE WHEN type = 'topic' THEN $8::text ELSE NULL END,
               updated_at = NOW()
         WHERE id = $6
         RETURNING type, slug`,
-      [name, introHtml, metaTitle, metaDescription, body.indexable, id, serviceHref, serviceCtaText]
+      [name, introHtml, metaTitle, metaDescription, body.indexable, id, serviceHref, serviceCtaText, showInFilter]
     );
     if (!res.rows[0]) {
       await client.query('ROLLBACK');
@@ -92,6 +102,7 @@ export async function PUT(req: NextRequest, { params }: RouteContext) {
       metaTitle,
       metaDescription,
       indexable: body.indexable,
+      showInFilter,
       serviceHref,
       serviceCtaText,
     });

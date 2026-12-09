@@ -12,7 +12,7 @@ import pool from '@/lib/db';
 import { PUBLISHED } from '@/lib/cms/kh-taxonomy';
 import type { KhTermRef } from '@/lib/cms/kh-taxonomy-types';
 import { FALLBACK_ARTICLE_IMAGE } from '@/lib/cms/related-articles';
-import { DEFAULT_BYLINE_NAME, bylineInitials, normalizeArticleV2, normalizeArticleTemplate, readMinutes } from '@/lib/cms/article-v2';
+import { DEFAULT_BYLINE_NAME, bylineInitials, isV2FamilyTemplate, normalizeArticleV2, normalizeArticleTemplate, readMinutes } from '@/lib/cms/article-v2';
 import { buildV2Body, componentWordCount, countWords, htmlToText } from '@/lib/cms/article-v2-body';
 import { sanitizeCmsHtml } from '@/lib/cms/sanitize';
 
@@ -47,16 +47,22 @@ type Row = {
  * words are counted before token resolution there too). A V1 article page shows
  * no read time, so its card counts the sanitized body.
  */
-function articleWordCount(bodyHtml: string, template: string | null, v2Raw: unknown): number {
-  if (normalizeArticleTemplate(template) !== 'article-v2') {
+function articleWordCount(bodyHtml: string, template: string | null, v2Raw: unknown, titleForCount = ''): number {
+  const t = normalizeArticleTemplate(template);
+  if (!isV2FamilyTemplate(t)) {
     return countWords(htmlToText(sanitizeCmsHtml(bodyHtml)));
   }
   const v2 = normalizeArticleV2(v2Raw);
-  const body = buildV2Body(bodyHtml);
+  // Brief 233: E2 / P2 drop a body heading that repeats the title, and P2 counts its reviews —
+  // as EditorialArticleTemplate does, so card and page agree. V2 is unchanged.
+  const editorial = t === 'article-e2' || t === 'article-p2';
+  const body = buildV2Body(bodyHtml, undefined, editorial ? { title: titleForCount } : {});
+  const reviews = t === 'article-p2' ? (v2.reviews ?? []).reduce((n, r) => n + countWords(r.quote), 0) : 0;
   const components = new Map(v2.components.map((c) => [c.name, c]));
   return (
     body.wordCount +
-    v2.takeaways.reduce((n, t) => n + countWords(t), 0) +
+    reviews +
+    v2.takeaways.reduce((n, x) => n + countWords(x), 0) +
     v2.faqs.reduce((n, f) => n + countWords(f.q) + countWords(htmlToText(f.a)), 0) +
     body.sections
       .flatMap((sec) => sec.parts)
@@ -91,7 +97,8 @@ export async function getFeaturedArticle(slug: string | null | undefined): Promi
     // V2 fields only on a V2 article: a V2 → V1 switch keeps the `v2` JSONB (it
     // is non-destructive, Brief 190), and the card must not show a dek /
     // takeaways / byline the article page itself no longer renders.
-    const isV2 = normalizeArticleTemplate(row.template) === 'article-v2';
+    // Brief 233: the V2-family designs (E2, P2) render the same V2 fields.
+    const isV2 = isV2FamilyTemplate(normalizeArticleTemplate(row.template));
     const v2 = normalizeArticleV2(isV2 ? row.v2 : null);
     const bylineName = v2.byline_name.trim() || DEFAULT_BYLINE_NAME;
     return {
@@ -105,7 +112,7 @@ export async function getFeaturedArticle(slug: string | null | undefined): Promi
       takeaways: v2.takeaways.map((t) => t.trim()).filter(Boolean).slice(0, FEATURED_MAX_TAKEAWAYS),
       bylineName,
       bylineInitials: bylineInitials(bylineName),
-      readMinutes: readMinutes(articleWordCount(row.body?.html ?? '', row.template, row.v2)),
+      readMinutes: readMinutes(articleWordCount(row.body?.html ?? '', row.template, row.v2, row.title)),
     };
   } catch (err) {
     console.error('[knowledge-hub] featured unavailable:', err);

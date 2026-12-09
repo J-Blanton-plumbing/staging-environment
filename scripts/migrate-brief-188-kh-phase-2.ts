@@ -81,7 +81,10 @@ const SERVICE_LINK_SEED: Record<string, { href: string; text: string } | null> =
   emergency: { href: '/emergency-plumbing', text: "Plumbing emergency? We're available 24/7" },
   commercial: { href: '/services/commercial', text: 'Running a business? See our commercial services' },
   'plumbing-tips': { href: '/services/plumbing', text: 'Need a pro? See our plumbing services' },
-  'company-news': null,
+  // Brief 233: was 'company-news' (renamed in place to In the Community). A
+  // database that already ran this seed has the old key in its ledger; the new key
+  // only records a ledger row — null writes nothing ("no link" either way).
+  'in-the-community': null,
 };
 
 /** Service category key → topic slug (Brief 188 Track C table). */

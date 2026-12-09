@@ -26,6 +26,13 @@ export interface KhTerm {
   metaDescription: string | null;
   /** The "Show in Google" switch. */
   indexable: boolean;
+  /**
+   * Brief 233 (A2): the "Show in topic filter" switch. Topics only — false keeps
+   * the topic out of every TopicFilterRow (hub + topic pages) however many
+   * articles it has. Seasonal and Straight Answers start false (Marketing
+   * decision 4); every other topic is true (the column default).
+   */
+  showInFilter: boolean;
   sortOrder: number;
   /**
    * Brief 188 (Track E): the topic's "Need help with this?" link — a live
@@ -90,8 +97,26 @@ export function normalizeRelatedSelection(raw: unknown, selfSlug?: string): stri
 
 export const EMPTY_TERM_SELECTION: ArticleTermSelection = { primary: null, secondary: [], locations: [] };
 
-/** The nine topics, in display order. SEED data only — `kh_terms` is the source of truth once seeded. */
-export const KH_TOPIC_SEED = [
+/** Brief 233 (A1): the topic formerly "Company News" (same kh_terms row, renamed in place). */
+export const KH_TOPIC_IN_THE_COMMUNITY = 'in-the-community';
+/** Brief 233 (A2): a SECONDARY topic; when an article carries it, its breadcrumb shows it (decision 2). */
+export const KH_TOPIC_SEASONAL = 'seasonal';
+/** Brief 233 (A2): the PRIMARY topic of every Straight Answers watch page (decision 3). */
+export const KH_TOPIC_STRAIGHT_ANSWERS = 'straight-answers';
+
+/**
+ * The topics, in display order. SEED data only — `kh_terms` is the source of
+ * truth once seeded (the Brief 187 seed inserts with ON CONFLICT DO NOTHING).
+ *
+ * Brief 233: "Company News" is now "In the Community" — the seed MUST carry the
+ * new slug, or every deploy would re-insert an empty "Company News" topic next
+ * to the renamed row (the resurrection trap; the rename itself is
+ * scripts/migrate-brief-233-kh-taxonomy.ts, which deploy.sh runs BEFORE the 187
+ * seed). Seasonal and Straight Answers start noindex and out of the filter row
+ * (Marketing decisions 4 + 5): `indexable` / `showInFilter` apply ONLY when the
+ * row is first inserted — an admin's later switch is never overwritten.
+ */
+export const KH_TOPIC_SEED: readonly { slug: string; name: string; indexable?: boolean; showInFilter?: boolean }[] = [
   { slug: 'sewers', name: 'Sewers' },
   { slug: 'drains', name: 'Drains' },
   { slug: 'water-heaters', name: 'Water Heaters' },
@@ -100,8 +125,29 @@ export const KH_TOPIC_SEED = [
   { slug: 'emergency', name: 'Emergency' },
   { slug: 'commercial', name: 'Commercial' },
   { slug: 'plumbing-tips', name: 'Plumbing Tips' },
-  { slug: 'company-news', name: 'Company News' },
-] as const;
+  { slug: KH_TOPIC_IN_THE_COMMUNITY, name: 'In the Community' },
+  { slug: KH_TOPIC_SEASONAL, name: 'Seasonal', indexable: false, showInFilter: false },
+  { slug: KH_TOPIC_STRAIGHT_ANSWERS, name: 'Straight Answers', indexable: false, showInFilter: false },
+];
+
+/**
+ * Brief 233 (A1): topic slugs that were renamed. Versions store terms BY SLUG
+ * (Brief 187) and old versions are never rewritten, so every place that turns a
+ * stored slug into a term resolves through this map first — republishing a
+ * pre-rename version keeps its topic instead of silently dropping it.
+ */
+export const KH_LEGACY_TOPIC_SLUGS: Readonly<Record<string, string>> = {
+  'company-news': KH_TOPIC_IN_THE_COMMUNITY,
+};
+/** Old topic NAMES (the Brief 187 CSV names topics by name), lower-cased → today's slug. */
+export const KH_LEGACY_TOPIC_NAMES: Readonly<Record<string, string>> = {
+  'company news': KH_TOPIC_IN_THE_COMMUNITY,
+};
+
+/** A stored topic slug → today's slug (unchanged unless it was renamed). */
+export function resolveTopicSlug(slug: string): string {
+  return KH_LEGACY_TOPIC_SLUGS[slug] ?? slug;
+}
 
 /** Articles per page on the hub, topic and area pages — the hub's historical PAGE_SIZE. */
 export const KH_PAGE_SIZE = 9;
@@ -134,8 +180,10 @@ const asSlugList = (v: unknown): string[] =>
 export function normalizeTermSelection(raw: unknown): ArticleTermSelection | null {
   if (!raw || typeof raw !== 'object') return null;
   const r = raw as Record<string, unknown>;
-  const primary = typeof r.primary === 'string' && r.primary.trim() ? r.primary.trim() : null;
-  const secondary = Array.from(new Set(asSlugList(r.secondary)))
+  // Brief 233: legacy topic slugs resolve here, so the publish writer AND the
+  // editor's load path both see today's slug (old versions are never rewritten).
+  const primary = typeof r.primary === 'string' && r.primary.trim() ? resolveTopicSlug(r.primary.trim()) : null;
+  const secondary = Array.from(new Set(asSlugList(r.secondary).map(resolveTopicSlug)))
     .filter((s) => s !== primary)
     .slice(0, KH_MAX_SECONDARY_TOPICS);
   const locations = Array.from(new Set(asSlugList(r.locations)));

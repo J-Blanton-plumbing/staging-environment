@@ -55,7 +55,7 @@ import { join } from 'path';
 import { Pool } from 'pg';
 import { announceMode, resolveRunMode, verdict } from './lib/run-mode';
 import { writeArticleTerms } from '../src/lib/cms/kh-taxonomy';
-import { sameTermSelection, type ArticleTermSelection } from '../src/lib/cms/kh-taxonomy-types';
+import { KH_LEGACY_TOPIC_NAMES, KH_LEGACY_TOPIC_SLUGS, resolveTopicSlug, sameTermSelection, type ArticleTermSelection } from '../src/lib/cms/kh-taxonomy-types';
 
 const SCRIPT = 'apply-brief-187-article-tags';
 const argv = process.argv.slice(2);
@@ -130,6 +130,13 @@ async function main() {
       }
     }
   }
+  // Brief 233 (A1): the approved CSV still names "Company News" (rows 804–809);
+  // that topic was renamed in place to "In the Community". Old name and old slug
+  // resolve to today's slug, so this run stays idempotent instead of rejecting
+  // the five rows as "unknown topic". Only added when today's topic exists.
+  for (const [legacy, slug] of [...Object.entries(KH_LEGACY_TOPIC_NAMES), ...Object.entries(KH_LEGACY_TOPIC_SLUGS)]) {
+    if (!topicBy.has(key(legacy)) && Array.from(topicBy.values()).includes(slug)) topicBy.set(key(legacy), slug);
+  }
   const resolveLocation = (v: string): string | null => {
     const hits = Array.from(new Set(locationBy.get(key(v)) ?? []));
     return hits.length === 1 ? hits[0] : null; // 0 = unknown, >1 = ambiguous (write "Name (Region)")
@@ -199,7 +206,20 @@ async function main() {
   const logged = new Set<string>();
   if (logExists) {
     const l = await pool.query<{ slug: string; row_key: string }>(`SELECT slug, row_key FROM brief187_article_tags_applied`);
-    for (const r of l.rows) logged.add(`${r.slug}\u0000${r.row_key}`);
+    for (const r of l.rows) {
+      logged.add(`${r.slug}\u0000${r.row_key}`);
+      // Brief 233 (A1): a key logged before the Company News → In the Community rename
+      // holds the OLD topic slug. Record its renamed form too, so the five rows the CSV
+      // files under "Company News" count as already applied and are never re-written
+      // over a later admin retag.
+      try {
+        const [p, s, l2] = JSON.parse(r.row_key) as [string | null, string[], string[]];
+        const renamed = rowKey({ primary: p ? resolveTopicSlug(p) : null, secondary: s.map(resolveTopicSlug), locations: l2 });
+        logged.add(`${r.slug}\u0000${renamed}`);
+      } catch {
+        /* a malformed key only matches itself */
+      }
+    }
   }
   const isLogged = (p: (typeof plan)[number]) => logged.has(`${p.slug}\u0000${rowKey(p.selection)}`);
   const pendingPlan = plan.filter((p) => !isLogged(p));

@@ -3,7 +3,7 @@ import { sanitizeArticleBodyHtml } from '@/lib/cms/sanitize';
 import { NotFoundError } from '@/lib/cms/errors';
 import { clearKhTaxonomyCache, writeArticleRelated, writeArticleTerms } from '@/lib/cms/kh-taxonomy';
 import { normalizeRelatedSelection, normalizeTermSelection } from '@/lib/cms/kh-taxonomy-types';
-import { isArticleV2Object, parseArticleTemplate } from '@/lib/cms/article-v2';
+import { DEFAULT_ARTICLE_TEMPLATE, isArticleV2Object, parseArticleTemplate } from '@/lib/cms/article-v2';
 import { sanitizeArticleV2Content } from '@/lib/cms/article-v2-sanitize';
 
 /**
@@ -57,8 +57,11 @@ export interface ArticleCmsPayload {
   /**
    * Brief 190 — which template renders ('article' = V1, 'article-v2' = V2). Same
    * contract as `terms`: travels in the VERSION content and reaches
-   * `cms_articles.template` only here, on Publish. ABSENT (every version saved
-   * before Brief 190) or unrecognised leaves the live template alone.
+   * `cms_articles.template` only here, on Publish. Unrecognised leaves the live
+   * template alone. ABSENT means V1 (Brief 233 — the rollback trap): every version
+   * saved before Brief 190 IS a V1 version, so republishing one (rolling an E2
+   * migration back to "Version 1 — live") must put the article back on V1, not
+   * leave it on the template of whatever was published last.
    */
   template?: unknown;
   /**
@@ -79,7 +82,8 @@ export async function updateArticleCmsContent(
 ): Promise<void> {
   const terms = normalizeTermSelection(payload.terms);
   const related = normalizeRelatedSelection(payload.related, slug);
-  const template = parseArticleTemplate(payload.template);
+  // Brief 233: absent → 'article' (V1). See the field's comment above.
+  const template = payload.template === undefined ? DEFAULT_ARTICLE_TEMPLATE : parseArticleTemplate(payload.template);
   const v2 = isArticleV2Object(payload.v2) ? sanitizeArticleV2Content(payload.v2) : null;
   if (payload.template !== undefined && !template) {
     // Content state never fails a publish (Brief 186): report and leave it.

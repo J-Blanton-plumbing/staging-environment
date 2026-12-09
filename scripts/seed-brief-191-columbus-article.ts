@@ -26,7 +26,7 @@
  *     (Brief 191: "if it's blank or not 614-547-6516, stop and report") —
  *     checked HERE, on the box, because production's DB is not reachable from
  *     anywhere else;
- *   • the `columbus` office, the `company-news` topic and the `central-ohio`
+ *   • the `columbus` office, the `in-the-community` topic (was `company-news`, Brief 233) and the `central-ohio`
  *     location must exist; a cms_users row must exist to author Version 1.
  * Non-zero only for a code/schema/SQL fault.
  *
@@ -165,7 +165,7 @@ const V2 = {
 };
 
 /** Brief 187 slugs (kh_terms). */
-const TERMS = { primary: 'company-news', secondary: [] as string[], locations: ['central-ohio'] };
+const TERMS = { primary: 'in-the-community' /* Brief 233: was 'company-news' (topic renamed in place) */, secondary: [] as string[], locations: ['central-ohio'] };
 /** The three related articles the test page showed, as Brief 188 hand-picks. */
 const RELATED = [
   'prepare-your-home-plumbing-for-the-chicago-cold-snap',

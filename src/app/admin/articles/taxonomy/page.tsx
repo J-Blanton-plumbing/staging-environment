@@ -30,6 +30,8 @@ interface Draft {
   metaTitle: string;
   metaDescription: string;
   indexable: boolean;
+  /** Brief 233 (A2) — topics only: the "Show in topic filter" switch. */
+  showInFilter: boolean;
   /** Brief 188 (Track E) — topics only. */
   serviceHref: string;
   serviceCtaText: string;
@@ -41,6 +43,7 @@ const toDraft = (t: KhTerm): Draft => ({
   metaTitle: t.metaTitle ?? '',
   metaDescription: t.metaDescription ?? '',
   indexable: t.indexable,
+  showInFilter: t.showInFilter,
   serviceHref: t.serviceHref ?? '',
   serviceCtaText: t.serviceCtaText ?? '',
 });
@@ -103,6 +106,43 @@ function robotsSummary(t: KhTerm): string {
   if (!t.indexable) return 'Hidden from Google (switch off)';
   if (t.publishedCount === 0) return 'Hidden from Google until it has a published article';
   return 'In Google + sitemap';
+}
+
+/** An on/off switch (the "Show in Google" control, shared with Brief 233's "Show in topic filter"). */
+function ToggleSwitch({ on, label, onToggle }: { on: boolean; label: string; onToggle: () => void }) {
+  return (
+    <button
+      type="button"
+      role="switch"
+      aria-checked={on}
+      aria-label={label}
+      onClick={onToggle}
+      style={{
+        flexShrink: 0,
+        width: '44px',
+        height: '24px',
+        borderRadius: '9999px',
+        border: 'none',
+        cursor: 'pointer',
+        position: 'relative',
+        background: on ? ADMIN_COLORS.cerulean : ADMIN_COLORS.surfaceContainerHighest,
+        transition: 'background 0.15s ease',
+      }}
+    >
+      <span
+        style={{
+          position: 'absolute',
+          top: '3px',
+          left: on ? '23px' : '3px',
+          width: '18px',
+          height: '18px',
+          borderRadius: '50%',
+          background: '#fff',
+          transition: 'left 0.15s ease',
+        }}
+      />
+    </button>
+  );
 }
 
 function TermEditor({ term, onSaved }: { term: KhTerm; onSaved: () => void }) {
@@ -224,37 +264,7 @@ function TermEditor({ term, onSaved }: { term: KhTerm; onSaved: () => void }) {
       )}
 
       <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '1.25rem' }}>
-        <button
-          type="button"
-          role="switch"
-          aria-checked={draft.indexable}
-          aria-label="Show in Google"
-          onClick={() => set('indexable', !draft.indexable)}
-          style={{
-            flexShrink: 0,
-            width: '44px',
-            height: '24px',
-            borderRadius: '9999px',
-            border: 'none',
-            cursor: 'pointer',
-            position: 'relative',
-            background: draft.indexable ? ADMIN_COLORS.cerulean : ADMIN_COLORS.surfaceContainerHighest,
-            transition: 'background 0.15s ease',
-          }}
-        >
-          <span
-            style={{
-              position: 'absolute',
-              top: '3px',
-              left: draft.indexable ? '23px' : '3px',
-              width: '18px',
-              height: '18px',
-              borderRadius: '50%',
-              background: '#fff',
-              transition: 'left 0.15s ease',
-            }}
-          />
-        </button>
+        <ToggleSwitch on={draft.indexable} label="Show in Google" onToggle={() => set('indexable', !draft.indexable)} />
         <div>
           <span style={{ ...LABEL, marginBottom: 0 }}>Show in Google</span>
           <p style={{ ...HELP, marginTop: '0.15rem' }}>
@@ -265,6 +275,18 @@ function TermEditor({ term, onSaved }: { term: KhTerm; onSaved: () => void }) {
           </p>
         </div>
       </div>
+
+      {term.type === 'topic' && (
+        <div style={{ display: 'flex', alignItems: 'flex-start', gap: '0.75rem', marginBottom: '1.25rem' }}>
+          <ToggleSwitch on={draft.showInFilter} label="Show in topic filter" onToggle={() => set('showInFilter', !draft.showInFilter)} />
+          <div>
+            <span style={{ ...LABEL, marginBottom: 0 }}>Show in topic filter</span>
+            <p style={{ ...HELP, marginTop: '0.15rem' }}>
+              Off keeps this topic out of the topic buttons on the Knowledge Hub and topic pages, however many articles it has. Its own topic page still works.
+            </p>
+          </div>
+        </div>
+      )}
 
       <div style={{ display: 'flex', alignItems: 'center', gap: '1rem' }}>
         <button

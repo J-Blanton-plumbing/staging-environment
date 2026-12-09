@@ -24,7 +24,9 @@ import { aggregateRatingJsonLd } from '../src/lib/schema/aggregate-rating';
 import { renderRatingField, ratingShownIn } from '../src/lib/cms/tokens';
 import { faqPageJsonLd, schemaPhone } from '../src/lib/schema/city-pages';
 import { applyHubRatings, blankCityHub, hubPlumberJsonLd, type CityHubStored } from '../src/lib/city-hub-cms/model';
-import { articleCrumbs, termCrumbs } from '../src/lib/cms/kh-crumbs';
+import { articleCrumbs, saWatchCrumbs, termCrumbs } from '../src/lib/cms/kh-crumbs';
+import { normalizeSa, uploadDateIso } from '../src/lib/cms/straight-answers';
+import { saVideoObject } from '../src/lib/schema/straight-answers';
 import { ORG_ID, ORG_LOGO_URL, organizationNode } from '../src/lib/schema/organization-ref';
 import { homepageJsonLd, HOME_PACKAGE_DEPARTMENT_IDS } from '../src/lib/schema/homepage';
 import { canonicalUrlFor } from '../src/lib/seo';
@@ -103,6 +105,60 @@ page(
   'area page (region)',
   breadcrumbListJsonLd(termCrumbs({ type: 'location', slug: 'chicagoland', name: 'Chicagoland', parentSlug: null, parentName: null }), SITE.baseUrl)
 );
+
+// Brief 233 (A3): an article carrying Seasonal shows Seasonal as its topic crumb (primary or secondary);
+// every other article keeps exactly the primary-topic trail.
+const seasonalTrail = articleCrumbs({ slug: 'pipe-insulation', title: 'Pipe insulation 101' }, { slug: 'plumbing-tips', name: 'Plumbing Tips' }, [
+  { slug: 'water-heaters', name: 'Water Heaters' },
+  { slug: 'seasonal', name: 'Seasonal' },
+]);
+expect(
+  seasonalTrail.map((c) => c.label).join(' › ') === 'Home › Knowledge Hub › Seasonal › Pipe insulation 101' &&
+    seasonalTrail[2].href === '/knowledge-hub/topic/seasonal',
+  'an article with the Seasonal topic shows Seasonal in its trail'
+);
+page('article (Seasonal secondary)', breadcrumbListJsonLd(seasonalTrail, SITE.baseUrl));
+const plainTrail = articleCrumbs({ slug: 'x', title: 'X' }, { slug: 'sewers', name: 'Sewers' }, [{ slug: 'drains', name: 'Drains' }]);
+expect(plainTrail.map((c) => c.label).join(' › ') === 'Home › Knowledge Hub › Sewers › X', 'without Seasonal the trail is the primary topic, as before');
+
+// Brief 233 (Track D): a Straight Answers watch page — exactly one VideoObject (publisher = the site's
+// Organization, ORG_ID) + exactly one BreadcrumbList (Home › Knowledge Hub › Straight Answers › short
+// title, ending at the page), and NO BlogPosting / Review / AggregateRating / FAQPage. Built by the same
+// builders the page calls; uploadDate carries Chicago's offset (the prototype's -08:00 was a defect).
+{
+  const sa = normalizeSa({
+    video_id: 'ylYH4Z9W-i4',
+    upload_date: '2026-12-09T10:00',
+    duration: 94,
+    short_title: 'Water Heater Leaking From the Bottom',
+  });
+  const title = 'My Water Heater Is Leaking From the Bottom. Do I Need a New One?';
+  const video = saVideoObject({ title, description: 'We looked at 318 of our own jobs.', sa });
+  const trail = saWatchCrumbs({ slug: 'water-heater-leaking-bottom', title }, sa.short_title);
+  const crumbs = breadcrumbListJsonLd(trail, SITE.baseUrl);
+  expect(!!video, 'a watch page with a video id, an upload date and a title has a VideoObject');
+  if (video) {
+    expect(video.uploadDate === '2026-12-09T10:00:00-06:00', `watch page uploadDate is Chicago time in winter (${video.uploadDate})`);
+    expect(video.duration === 'PT1M34S', `watch page duration is ISO 8601 (${video.duration})`);
+    expect(video.thumbnailUrl === 'https://i.ytimg.com/vi/ylYH4Z9W-i4/maxresdefault.jpg', 'watch page thumbnailUrl is the maxresdefault (= og:image)');
+    expect(video.embedUrl === 'https://www.youtube.com/embed/ylYH4Z9W-i4', 'watch page embedUrl');
+    expect(video.publisher['@id'] === ORG_ID, 'watch page VideoObject publisher is the site Organization (ORG_ID)');
+    const r = checkJsonLd([JSON.stringify(video), JSON.stringify(crumbs)]);
+    for (const e of r.errors) fail.push(`sa-watch: ${e}`);
+    expect((r.tally.VideoObject ?? 0) === 1 && (r.tally.BreadcrumbList ?? 0) === 1, 'watch page: exactly one VideoObject + one BreadcrumbList');
+    for (const t of ['BlogPosting', 'Review', 'AggregateRating', 'FAQPage']) expect(!r.allTypes.includes(t), `watch page must not carry ${t}`);
+  }
+  expect(
+    trail.map((c) => c.label).join(' › ') === 'Home › Knowledge Hub › Straight Answers › Water Heater Leaking From the Bottom' &&
+      trail[2].href === '/knowledge-hub/topic/straight-answers' &&
+      crumbs.itemListElement[crumbs.itemListElement.length - 1].item === canonicalUrlFor('/knowledge-hub/water-heater-leaking-bottom'),
+    'watch page trail: Straight Answers topic crumb, ending at the page canonical'
+  );
+  expect(uploadDateIso('2026-07-04T09:30') === '2026-07-04T09:30:00-05:00', 'Chicago daylight time is -05:00');
+  expect(uploadDateIso('2026-03-08T01:59') === '2026-03-08T01:59:00-06:00' && uploadDateIso('2026-03-08T03:00') === '2026-03-08T03:00:00-05:00', 'DST starts the 2nd Sunday of March');
+  expect(uploadDateIso('2026-11-01T01:00') === '2026-11-01T01:00:00-05:00' && uploadDateIso('2026-11-01T02:00') === '2026-11-01T02:00:00-06:00', 'DST ends the 1st Sunday of November');
+  expect(saVideoObject({ title, description: '', sa: normalizeSa({ upload_date: '2026-12-09T10:00' }) }) === null, 'no video id → no VideoObject');
+}
 
 // A negative control, so the checker itself is proven to catch what it claims to.
 const neg = checkJsonLd(['{not json', JSON.stringify({ '@context': 'https://schema.org', '@type': 'FAQPage' }),

@@ -661,6 +661,22 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # still", so no page changes on the strength of this migration.
 npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
   scripts/migrate-brief-179-city-hero-video.ts commit
+# -- Brief 233 (Track A): KH taxonomy rename + 2 topics + filter switch --
+# MUST stay ABOVE the Brief 187 migration below — the resurrection trap.
+# The 187 seed inserts KH_TOPIC_SEED on EVERY deploy (ON CONFLICT DO
+# NOTHING); the seed now says in-the-community, so this rename has to
+# land first or the 187 seed would create an empty in-the-community row
+# next to company-news. Renames the "Company News" topic IN PLACE (same
+# kh_terms id → "In the Community" / in-the-community; its article tags,
+# intro, switches and sort order carry over), adds the additive
+# kh_terms.show_in_filter (default true) and INSERTS ONLY the topics
+# Seasonal + Straight Answers (noindex, out of the filter row). No
+# kh_terms table (fresh DB) → NOT-APPLIED, exit 0 (the 187 step seeds the
+# new slugs). Both topic rows present → CONFLICT reported, nothing
+# renamed or deleted, exit 0 (Brief 186). Every later deploy reports
+# ALREADY-APPLIED. Non-zero only on an SQL/schema fault.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
+  scripts/migrate-brief-233-kh-taxonomy.ts commit
 # -- Brief 187: Knowledge Hub topics + locations ----------------------
 # Creates `kh_terms` + `cms_article_terms` and seeds the 9 topics, the 2
 # regions and every CITY_REGISTRY city (fill-gaps, keyed on type+slug:
@@ -742,7 +758,7 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # ALREADY-EXISTS and writes nothing — editors own the article from then on.
 # Guarded on content state (report + exit 0, nothing written): the Central
 # Ohio phone must be exactly 614-547-6516 (the script never writes it), and
-# the columbus office, company-news topic and central-ohio location must exist.
+# the columbus office, in-the-community topic (was company-news) and central-ohio location must exist.
 # MUST stay AFTER the Brief 192 migration above (it reads the Central Ohio
 # phone) and the Brief 187/188 steps (tags, related). Do NOT add `|| true`.
 # `-r tsconfig-paths/register` is REQUIRED: it uses the app's sanitizers.
@@ -755,7 +771,7 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # public URL keeps 404ing until Marketing clicks Publish in /admin; managers
 # read it at /review/knowledge-hub/<slug> (Basic Auth, src/middleware.ts).
 # Every deploy after the first reports ALREADY-EXISTS and writes nothing.
-# Missing company-news / chicagoland term or no CMS user → NOT-APPLIED, exit
+# Missing in-the-community / chicagoland term or no CMS user → NOT-APPLIED, exit
 # 0, nothing written; missing Brief 190 columns → exit 1 (schema). It never
 # touches global_settings (the Highland Park office is deliberately NOT
 # added there before approval). Same `-r tsconfig-paths/register` need as
@@ -922,9 +938,9 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # that slug. The public URL keeps 404ing until Marketing clicks Publish;
 # managers read it at /review/knowledge-hub/<slug> (the Brief 195 route).
 # Every deploy after the first reports ALREADY-EXISTS and writes nothing.
-# Tags: company-news + chicagoland + deerfield + riverwoods; a missing city
+# Tags: in-the-community + chicagoland + deerfield + riverwoods; a missing city
 # term is created Brief 187-style (under chicagoland, Show in Google off) in
-# the same transaction. Missing company-news / chicagoland, a deerfield or
+# the same transaction. Missing in-the-community / chicagoland, a deerfield or
 # riverwoods term that is NOT a chicagoland location, or no CMS user →
 # NOT-APPLIED, exit 0, nothing written; missing Brief 190 columns → exit 1.
 # A related pick that is missing or unpublished is skipped and reported.
@@ -987,9 +1003,9 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # article has that slug. The public URL keeps 404ing until Marketing clicks
 # Publish; managers read it at /review/knowledge-hub/<slug> (the Brief 195 route).
 # Every deploy after the first reports ALREADY-EXISTS and writes nothing.
-# Tags: company-news + chicagoland + evanston; a missing evanston term is
+# Tags: in-the-community + chicagoland + evanston; a missing evanston term is
 # created Brief 187-style (under chicagoland, Show in Google off). Missing
-# company-news / chicagoland, an evanston term that is NOT a chicagoland
+# in-the-community / chicagoland, an evanston term that is NOT a chicagoland
 # location, or no CMS user → NOT-APPLIED, exit 0, nothing written; missing
 # Brief 190 columns → exit 1. A related pick that is missing or unpublished is
 # skipped and reported. Never touches global_settings. A later RENAME must
@@ -1405,6 +1421,17 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # Exit 1 only when a write did not land.
 npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
   scripts/update-brief-232-ads-qc-fixes.ts commit --sewer-changed-file .sewer-v2-snapshot/changed.txt
+# Brief 233 (Track B): the 9 "In the Community" Knowledge Hub posts move to
+# the E2 template - one new version each, "Version N - In the Community E2
+# (Brief 233)", the previous one kept (republishing it in /admin is the
+# rollback). A published post gets a PUBLISHED version; a post that is not
+# published (the Highland Park draft) gets an UNPUBLISHED one and is never
+# published here. Only `template` (and the legacy company-news slug in its
+# tags) changes. A newer unpublished version or a live row/version fork leaves
+# that post alone (fix it in /admin). POST-swap ONLY: the build being replaced
+# has no E2 template and would render these posts as plain V1 articles.
+# ALREADY-APPLIED from then on. Exit 1 only for a code fault.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/migrate-brief-233-in-the-community-e2.ts commit
 # Brief 221 (B3): the DAILY sync - one crontab line for this user, replaced
 # (never duplicated) on every deploy, tagged jbp-gbp-ratings-sync. 14:30 UTC is
 # after Mainline's own morning GBP sync. It carries this shell's PATH so cron
