@@ -94,7 +94,7 @@ export const COMMERCIAL: CommercialContent = {
   },
   heroImage: `${CDN}/Commercial+Jetting+copy.webp`,
   fImage: `${CDN}/Commercial+Jetting+copy.webp`,
-  f3Image: `${CDN}/manplumber.webp`,
+  f3Image: '/images/manplumber-1600.webp', // Brief 232: was the 21.7 MB CloudFront original
   articles: {
     featuredSlugs: [
       'brown-friday-plumbing-drain-clog-emergency',

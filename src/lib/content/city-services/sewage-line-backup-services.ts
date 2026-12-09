@@ -7,7 +7,7 @@ export const SEWAGE_LINE_BACKUP_SERVICES: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Emergency Sewage Line Backup Service. 24/7 Response Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Sewage Line Backup Service in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const SEWAGE_LINE_BACKUP_SERVICES: CityServiceContent = {
       'We clear sewage line backups using professional drain rodding and hydro jetting. After clearing the immediate blockage, we perform a video camera inspection to determine the underlying cause — whether that is root intrusion, a collapsed pipe section, or a chronic grease problem that requires a cleaning schedule.',
       'J. Blanton Plumbing has been responding to sewage line backups in {city} for over 30 years. We treat every backup call as the emergency it is — with fast dispatch and the right equipment.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Sewage Backup Services in {city}: Emergency Response and Root Cause Resolution',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       '{city} homeowners who call J. Blanton Plumbing for a sewage backup get more than a cleared drain — they get a full assessment of why the backup occurred and what can be done to prevent it from happening again.',
       'Many sewage backups in {city} are preventable with the right combination of annual drain cleaning, camera inspection, and flood control upgrades like overhead sewer systems or backwater valves. We help homeowners understand their risk and take action before the next storm.',

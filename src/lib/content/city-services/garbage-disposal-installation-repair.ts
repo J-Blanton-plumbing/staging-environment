@@ -31,7 +31,7 @@ export const GARBAGE_DISPOSAL_INSTALLATION_REPAIR: CityServiceContent = {
 
   secondarySection: {
     heading: 'Garbage Disposal Services in {city}: Quick Repairs and New Installations',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When your garbage disposal fails in {city}, J. Blanton Plumbing makes the repair or replacement easy. Our plumbers carry common disposal models on their trucks so most installations are completed the same day you call.',
       'We also address the drain plumbing connected to your disposal — replacing deteriorated discharge hoses, clearing connected kitchen drain clogs, and ensuring the dishwasher drain connection (if present) is properly routed.',

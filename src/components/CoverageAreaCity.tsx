@@ -259,6 +259,7 @@ export default function CoverageAreaCity({
               <img
                 src={MANPLUMBER_IMAGE}
                 alt="J. Blanton Plumber"
+                loading="lazy"
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
@@ -273,6 +274,7 @@ export default function CoverageAreaCity({
               <img
                 src={MANPLUMBER_IMAGE}
                 alt=""
+                loading="lazy"
                 className="mb-4 block max-w-[350px] rounded-[5px] lg:hidden"
               />
               {content?.manplumberBody && (

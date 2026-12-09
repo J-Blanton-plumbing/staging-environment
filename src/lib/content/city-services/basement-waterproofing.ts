@@ -7,7 +7,7 @@ export const BASEMENT_WATERPROOFING: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} Providing Expert Basement Waterproofing Solutions. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Basement Waterproofing in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const BASEMENT_WATERPROOFING: CityServiceContent = {
       'Common signs your {city} home needs waterproofing include water stains on basement walls or floors, efflorescence (white mineral deposits), musty odors, peeling paint, mold growth, or visible cracks in the foundation.',
       'J. Blanton Plumbing has been waterproofing basements throughout {city} and the greater Chicagoland area for over 30 years. We provide upfront pricing and lasting results backed by our satisfaction guarantee.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Basement Waterproofing in {city}: Long-Term Protection for Your Home',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners invest in basement waterproofing, they protect not just their belongings but the entire structural integrity of their home. J. Blanton Plumbing installs proven waterproofing systems that handle the unique challenges of Chicagoland\'s climate.',
       'Our interior drain tile systems capture water that enters through the foundation and route it to a sump pit for removal. Combined with a reliable sump pump and battery backup, this system keeps your {city} basement dry even during the heaviest rainstorms.',

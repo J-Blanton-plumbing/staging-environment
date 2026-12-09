@@ -29,7 +29,7 @@ export const BATHROOM_PLUMBING: CityServiceContent = {
 
   secondarySection: {
     heading: 'Bathroom Plumbing in {city}: Repairs, Installations, and Remodels',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners need a bathroom plumbing expert, J. Blanton Plumbing is the team to call. Our licensed plumbers handle everything from a simple faucet replacement to a complete bathroom gut and rebuild — with the same attention to detail on every job.',
       'Common bathroom plumbing services we provide to {city} homes include: toilet repair and replacement, showerhead and valve replacement, bathtub drain clearing and replacement, supply line repair, P-trap cleaning, and shutoff valve installation.',

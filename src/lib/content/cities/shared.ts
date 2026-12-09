@@ -30,7 +30,8 @@ const CDN = CITY_IMAGE_CDN;
 export const HERO_IMAGE_FALLBACK = CITY_FALLBACK_IMAGE;
 export { CITY_FALLBACK_IMAGE };
 export const WRENCH_PATTERN = `${CDN}/images/wrench_pattern.webp`;
-export const MANPLUMBER_IMAGE = `${CDN}/images/manplumber.webp`;
+/** Brief 232 (Fix 1): the 1600×900 copy served from public/ — the CloudFront original is 21.7 MB. */
+export const MANPLUMBER_IMAGE = '/images/manplumber-1600.webp';
 
 /**
  * Resolve a per-city hero-image value to a full URL, mirroring page-city.php

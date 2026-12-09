@@ -31,7 +31,7 @@ export const SEWER_REPAIR: CityServiceContent = {
 
   secondarySection: {
     heading: 'Sewer Repair in {city}: Diagnosis, Options, and Lasting Solutions',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners discover they have a damaged sewer line, the first question is always: how bad is it, and what will it take to fix it? J. Blanton Plumbing answers that question with a camera inspection before recommending any repair — so you know exactly what you are dealing with.',
       'For sewer line repairs that can be addressed trenchlessly, we can often complete the project with minimal disruption to your {city} yard or landscaping. Pipe lining and pipe bursting restore the line\'s full function without the cost and disruption of full excavation.',

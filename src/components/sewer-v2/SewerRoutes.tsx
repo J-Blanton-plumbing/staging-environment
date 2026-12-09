@@ -4,6 +4,8 @@ import PreviewBanner from '@/components/PreviewBanner';
 import { getGlobalSettingsCached } from '@/lib/cms/global-settings';
 import { loadSewerHub, loadSewerServicePage, sewerHubMetaFor, sewerServiceMetaFor } from '@/lib/cms/sewer-v2';
 import type { SewerServiceSlug } from '@/lib/sewer-v2-cms/model';
+import { getRatingContext } from '@/lib/cms/office-ratings';
+import { resolveSewerHubRatings, resolveSewerSharedRatings } from '@/lib/sewer-v2-cms/ratings';
 import type { SewerPhone } from './SewerNodes';
 import SewerHubView from './SewerHubView';
 import SewerServiceView from './SewerServiceView';
@@ -25,6 +27,9 @@ import SewerServiceView from './SewerServiceView';
  *
  * The non-preview branch returns the view ALONE (a one-slot ternary, not `{preview && …}` beside
  * it), so the RSC payload of a normal request is byte-identical to Brief 200's.
+ *
+ * Brief 232 (Fix 6): the company rating tokens in the hub's trust stripe / review proof and the
+ * shared rail are resolved here (src/lib/sewer-v2-cms/ratings.ts) before the views see them.
  */
 
 export type { SewerServiceSlug };
@@ -44,6 +49,7 @@ export async function SewerServiceRoute({ slug }: { slug: SewerServiceSlug }) {
   const load = await loadSewerServicePage(slug);
   if (!load) notFound();
   const phone = await sitePhone();
+  const shared = resolveSewerSharedRatings(load.shared, await getRatingContext(null));
   return load.preview ? (
     <>
       <PreviewBanner
@@ -55,10 +61,10 @@ export async function SewerServiceRoute({ slug }: { slug: SewerServiceSlug }) {
         pageType="sub-service"
         pageSlug={slug}
       />
-      <SewerServiceView page={load.page} shared={load.shared} phone={phone} />
+      <SewerServiceView page={load.page} shared={shared} phone={phone} />
     </>
   ) : (
-    <SewerServiceView page={load.page} shared={load.shared} phone={phone} />
+    <SewerServiceView page={load.page} shared={shared} phone={phone} />
   );
 }
 
@@ -71,6 +77,9 @@ export async function SewerHubRoute() {
   const load = await loadSewerHub();
   if (!load) notFound();
   const phone = await sitePhone();
+  const ratings = await getRatingContext(null);
+  const hub = resolveSewerHubRatings(load.hub, ratings);
+  const shared = resolveSewerSharedRatings(load.shared, ratings);
   return load.preview ? (
     <>
       <PreviewBanner
@@ -82,9 +91,9 @@ export async function SewerHubRoute() {
         pageType="service"
         pageSlug="sewer"
       />
-      <SewerHubView hub={load.hub} shared={load.shared} phone={phone} />
+      <SewerHubView hub={hub} shared={shared} phone={phone} />
     </>
   ) : (
-    <SewerHubView hub={load.hub} shared={load.shared} phone={phone} />
+    <SewerHubView hub={hub} shared={shared} phone={phone} />
   );
 }

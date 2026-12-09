@@ -32,7 +32,7 @@ export const HYDRO_JETTING: CityServiceContent = {
 
   secondarySection: {
     heading: 'Hydro Jetting Services in {city}: Clearing Drains with Precision',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners and businesses need reliable drain and sewer cleaning, J. Blanton Plumbing delivers hydro jetting solutions that go far beyond a standard snake. Our McHenry-area office serves {city} with fast response times and Illinois-certified plumbers who understand the local infrastructure.',
       'Hydro jetting is the preferred method for commercial kitchens, older homes with grease-prone lines, and any property dealing with recurring sewer drain problems. The high-pressure water not only removes existing blockages but scours the pipe walls clean — significantly delaying the return of future buildup.',

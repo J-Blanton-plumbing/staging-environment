@@ -31,7 +31,7 @@ export const COMMERCIAL_WATER_HEATER: CityServiceContent = {
 
   secondarySection: {
     heading: 'Commercial Water Heater Service in {city}: Keeping Your Business Running',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'For {city} businesses, a water heater failure is not just an inconvenience — it can mean lost revenue, failed health inspections, or unhappy guests and tenants. J. Blanton Plumbing prioritizes commercial calls and dispatches experienced plumbers who understand the stakes.',
       'We handle commercial water heater projects of all sizes: single-unit restaurants, multi-story apartment buildings, office complexes, and industrial facilities. Our {city} team sizes systems correctly for your actual hot water demand so you are never left short.',

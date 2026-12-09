@@ -31,7 +31,7 @@ export const SEWER_MAINTENANCE: CityServiceContent = {
 
   secondarySection: {
     heading: 'Sewer Maintenance in {city}: Proactive Care That Prevents Costly Emergencies',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'The cost of annual sewer maintenance in {city} is a fraction of the cost of a sewer backup cleanup and emergency repair. J. Blanton Plumbing\'s maintenance service gives homeowners peace of mind heading into every storm season and every winter.',
       'Our sewer maintenance visits in {city} document the condition of your sewer line over time. When we see progressive root growth or gradual pipe deterioration in annual camera footage, we can plan a repair during a convenient time — rather than responding to an emergency at the worst possible moment.',

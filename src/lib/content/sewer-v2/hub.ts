@@ -38,7 +38,8 @@ export const SEWER_HUB = {
     items: [
       "2,000+ Installs a year",
       "No Subcontractors",
-      "4.8 Stars in Google Reviews",
+      // Brief 232 (Fix 6): the live company rating (resolved in SewerRoutes; fallback = the old 4.8 text).
+      "{{company_rating}} Stars in Google Reviews",
       "Price Match Guarantee",
     ],
   },
@@ -113,8 +114,9 @@ export const SEWER_HUB = {
     heading: "Sewer Services Reviews",
     intro: "The plumbing industry has a problem: over 600,000 one-star reviews on Google, nationwide. No-shows, inflated quotes, and unlicensed work happen often enough to be the norm. We set out to be the exception. Here's what our customers say happens when we show up instead.",
     proofLabel: "Review ratings and accreditation",
-    rating: "4.8",
-    ratingStarsLabel: "4.8 out of 5 stars",
+    // Brief 232 (Fix 6): live company rating tokens — see src/lib/sewer-v2-cms/ratings.ts.
+    rating: "{{company_rating}}",
+    ratingStarsLabel: "{{company_rating}} out of 5 stars",
     ratingSub: "Average Google rating",
     bbb: {
       href: "https://www.bbb.org/us/il/morton-grove/profile/plumber/j-blanton-plumbing-0654-88664305/#sealclick",

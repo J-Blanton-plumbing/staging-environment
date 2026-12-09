@@ -1391,6 +1391,20 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # ALREADY-APPLIED from then on. Exit 1 only when a write did not land.
 npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
   scripts/update-brief-221-rating-tokens.ts commit --changed-file .city-pages-snapshot/changed.txt
+# Brief 232 (Google Ads landing page QC): one new published version per page,
+# labelled "Version N - Ads QC fixes (Brief 232)", the previous one kept:
+#   - the stray " Plumber" at the end of 6 top-level service H1s;
+#   - the 21.7 MB manplumber.webp repointed to /images/manplumber-1600.webp;
+#   - every legacy city service page whose media slot holds a WordPress
+#     `vid_XXXXXXXXXXX` stores the youtube-nocookie embed URL instead;
+#   - the Sewer v2 hub + shared rail "4.8" ratings -> {{company_rating}}.
+# A page whose field was edited in /admin since is SKIPPED and listed. POST-swap
+# ONLY: the old build would print the Sewer token raw and render the embed URL
+# as an <img>. Publishing the Sewer hub changes all 10 sewer pages, so they go
+# to the SEWER V2 LIVE CHECK's changed.txt. ALREADY-APPLIED from then on.
+# Exit 1 only when a write did not land.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
+  scripts/update-brief-232-ads-qc-fixes.ts commit --sewer-changed-file .sewer-v2-snapshot/changed.txt
 # Brief 221 (B3): the DAILY sync - one crontab line for this user, replaced
 # (never duplicated) on every deploy, tagged jbp-gbp-ratings-sync. 14:30 UTC is
 # after Mainline's own morning GBP sync. It carries this shell's PATH so cron

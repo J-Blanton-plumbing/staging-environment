@@ -7,7 +7,7 @@ export const CATCH_BASIN: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} Offering Catch Basin Cleaning and Repair. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Catch Basin Cleaning & Repair in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const CATCH_BASIN: CityServiceContent = {
       'Signs your {city} catch basin needs service include: standing water in your yard after rain that takes longer than 24 hours to drain, visible debris or sediment buildup in the grate opening, a foul odor from the basin, or water pooling near your driveway or foundation.',
       'J. Blanton Plumbing has been maintaining drainage systems for {city} homeowners for over 30 years. Our team arrives with the right equipment to clean and inspect your catch basin thoroughly in a single visit.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Catch Basin Services in {city}: Cleaning, Repair, and Inspection',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Catch basin maintenance is an often-overlooked part of home plumbing care in {city}. J. Blanton Plumbing helps homeowners stay ahead of drainage problems with thorough cleaning and structural inspections that identify issues before they become emergencies.',
       'We use high-pressure water jetting to clean the outlet pipe and remove compacted sediment from the basin floor. If we find cracks, deteriorated walls, or root intrusion during inspection, we provide repair options to restore the basin to full function.',

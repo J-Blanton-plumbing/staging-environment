@@ -71,7 +71,7 @@ export const PRIVACY_POLICY: PrivacyPolicyContent = {
   },
   hero: {
     heading: 'Terms of Use & Privacy Policy – J. Blanton Plumbing Plumber',
-    image: 'https://d1rplazj5a80fb.cloudfront.net/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp', // Brief 232: was the 21.7 MB CloudFront original
   },
   body: {
     html: BODY_HTML,

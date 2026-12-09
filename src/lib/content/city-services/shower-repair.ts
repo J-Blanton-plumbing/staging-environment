@@ -7,7 +7,7 @@ export const SHOWER_REPAIR: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Shower Repair and Installation. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Shower Repair in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const SHOWER_REPAIR: CityServiceContent = {
       'We work on all shower types: alcove showers, walk-in showers, combination shower/tub units, and shower stalls. We service and replace valves from all major brands — Moen, Delta, Kohler, American Standard, and others.',
       'J. Blanton Plumbing has been repairing showers for {city} homeowners for over 30 years — with same-day availability on most shower repair calls and upfront pricing before any work begins.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Shower Repair in {city}: From Valve Repairs to Drain Clearing',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners call about shower problems, J. Blanton Plumbing diagnoses the full picture — not just the most visible symptom. A shower that drips when off, fluctuates in temperature, or has low pressure often points to a failing valve cartridge or pressure-balancing issue that is easy to fix when caught early.',
       'Shower drain clogs — typically caused by hair and soap accumulation — can usually be cleared without removing the drain assembly. For more stubborn clogs or odor issues, we clean the drain fully and inspect the P-trap to ensure the system is functioning properly.',

@@ -31,7 +31,7 @@ export const BASEMENT_FLOODING: CityServiceContent = {
 
   secondarySection: {
     heading: 'Basement Flooding Solutions in {city}: Prevention and Emergency Response',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners face a flooded basement, every minute counts. J. Blanton Plumbing dispatches licensed plumbers fast with the equipment needed to stop water intrusion and protect your property.',
       'Beyond emergency response, we install and maintain flood control systems — overhead sewers, backwater valves, and sump pump systems — that dramatically reduce the risk of future flooding in {city} homes.',

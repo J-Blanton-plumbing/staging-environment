@@ -31,7 +31,7 @@ export const SEWER_RAIL = {
   trust: [
     { icon: '/images/services/sewer/trust-no-subcontractors.webp', label: '2,000+ Installs a year' },
     { icon: '/images/services/sewer/trust-driver-tested.webp', label: 'No Subcontractors' },
-    { icon: '/images/services/sewer/trust-background-checked.webp', label: '4.8 Stars in Google Reviews' },
+    { icon: '/images/services/sewer/trust-background-checked.webp', label: '{{company_rating}} Stars in Google Reviews' }, // Brief 232 (Fix 6): live company rating
     { icon: '/images/services/sewer/trust-price-match.webp', label: 'Price Match Guarantee' },
   ],
   financing: {

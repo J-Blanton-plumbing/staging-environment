@@ -7,7 +7,7 @@ export const KITCHEN_FAUCET_REPAIR_AND_INSTALLATION: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Kitchen Faucet Repair and Installation. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Kitchen Faucet Repair & Installation in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const KITCHEN_FAUCET_REPAIR_AND_INSTALLATION: CityServiceContent = {
       'We install all kitchen faucet types: single-handle, two-handle, pull-down, pull-out, commercial-style, and pot filler faucets. We work with all brands and finishes, and we can install a faucet you select in advance or recommend a quality option.',
       'J. Blanton Plumbing has provided expert kitchen plumbing service to {city} homeowners for over 30 years — with same-day service and upfront pricing on every call.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Kitchen Faucet Services in {city}: Repairs, Replacements, and Upgrades',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'J. Blanton Plumbing makes kitchen faucet service in {city} simple and affordable. Our plumbers bring the tools and expertise to handle any faucet issue — drips, leaks, low pressure, or a faucet that has simply reached the end of its life.',
       'When we replace a kitchen faucet in your {city} home, we also inspect the supply lines and shutoff valves beneath the sink. Aging braided supply lines and corroded shutoff valves are common sources of leaks that homeowners discover only after a larger problem develops.',

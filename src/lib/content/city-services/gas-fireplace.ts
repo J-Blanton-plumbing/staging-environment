@@ -7,7 +7,7 @@ export const GAS_FIREPLACE: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Gas Fireplace Installation and Service. Licensed Gas Technicians.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Gas Fireplace Service in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const GAS_FIREPLACE: CityServiceContent = {
       'If you are adding a gas fireplace to your {city} home or converting a wood-burning fireplace to gas, our team coordinates with your fireplace contractor to ensure the gas supply line is installed correctly and ready for appliance connection.',
       'Gas work should never be a DIY project. J. Blanton Plumbing\'s licensed gas plumbers in {city} ensure every connection is code-compliant, leak-tested, and safe for your family.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Gas Fireplace Services in {city}: Safe, Licensed Gas Line Work',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners install or service a gas fireplace, they need a licensed plumber for the gas line work — not a general handyman. J. Blanton Plumbing brings the proper licensing, equipment, and experience to every gas fireplace project.',
       'We run new gas lines from your existing supply to the fireplace location, install the appropriate shutoff valve, and pressure-test every connection before the fireplace is lit for the first time. This ensures a completely safe installation.',

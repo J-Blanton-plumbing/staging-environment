@@ -29,7 +29,7 @@ export const KITCHEN_PLUMBING: CityServiceContent = {
 
   secondarySection: {
     heading: 'Kitchen Plumbing in {city}: Repairs, Installations, and Remodels',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners need kitchen plumbing help, J. Blanton Plumbing is the team they call. We handle every kitchen plumbing need from a simple faucet repair to a complete kitchen plumbing overhaul during a renovation.',
       'We inspect all components of your kitchen plumbing system during every service call — not just the immediate issue. Corroded supply lines, aging shutoff valves, and deteriorated p-traps are easy to address when caught early and costly when they fail unexpectedly.',

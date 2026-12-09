@@ -31,7 +31,7 @@ export const TANKLESS_WATER_HEATER: CityServiceContent = {
 
   secondarySection: {
     heading: 'Tankless Water Heater Service in {city}: Expert Installation and Ongoing Care',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Switching from a tank to a tankless water heater in {city} requires more than just swapping the unit. Our plumbers assess your home\'s gas supply capacity (tankless units draw a higher BTU rate than tanks), ventilation requirements, and water flow demand to ensure the system performs as expected.',
       'For {city} homes converting from electric tank to gas tankless — a common upgrade — we handle the gas line work, venting installation, and the permit process from start to finish.',

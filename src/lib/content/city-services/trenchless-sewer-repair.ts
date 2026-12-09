@@ -7,7 +7,7 @@ export const TRENCHLESS_SEWER_REPAIR: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Trenchless Sewer Repair. Restore Your Sewer Line Without Tearing Up Your Yard.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Trenchless Sewer Repair in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const TRENCHLESS_SEWER_REPAIR: CityServiceContent = {
       'Trenchless repair is suitable for cracked pipes, root-infiltrated lines, deteriorated clay or cast iron pipe, and pipes that have begun to corrode from the inside. A pre-repair video camera inspection confirms the line\'s condition and determines which method is most appropriate.',
       'J. Blanton Plumbing has been performing trenchless sewer repair in {city} for years. Our licensed plumbers assess your sewer line and recommend the right solution — whether trenchless or traditional — based on actual pipe conditions, not convenience.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Trenchless Sewer Repair in {city}: Minimal Disruption, Lasting Results',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'For {city} homeowners with mature landscaping, concrete driveways, or finished hardscaping over the sewer line path, trenchless repair can save thousands of dollars in site restoration costs compared to open-cut excavation.',
       'CIPP-lined pipes are smooth, jointless, and resistant to future root intrusion. A properly installed liner has a 50-year or longer design life — often outlasting the original host pipe by decades.',

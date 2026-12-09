@@ -31,7 +31,7 @@ export const DRAIN_CAMERA_INSPECTION: CityServiceContent = {
 
   secondarySection: {
     heading: 'Drain Camera Inspection in {city}: Accurate Diagnostics, No Guesswork',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners face repeated drain problems, J. Blanton Plumbing\'s camera inspection service ends the guessing game. Our technicians run a flexible camera through your drain or sewer line and identify the exact problem — saving you from expensive unnecessary repairs.',
       'Camera inspection is also part of our standard process for hydro jetting and trenchless sewer repair. We film before and after every major drain service so you can see the difference and have a documented record of your pipe condition.',

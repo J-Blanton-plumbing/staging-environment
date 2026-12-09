@@ -7,7 +7,7 @@ export const FLOOD_CONTROL_MAINTENANCE: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} Maintaining Flood Control Systems. Keep Your System Ready Before the Next Storm.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Flood Control Maintenance in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const FLOOD_CONTROL_MAINTENANCE: CityServiceContent = {
       'We also identify system components that are approaching the end of their service life so you can replace them proactively — before a storm reveals a problem at the worst possible time.',
       'J. Blanton Plumbing has been protecting {city} homes from basement flooding for over 30 years. Our maintenance service gives you confidence heading into every storm season.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Flood Control Maintenance in {city}: Protect Your Home Before the Storm',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Many {city} homeowners invest in a flood control system and then forget about it — until a major storm reveals that the sump pump battery is dead or the backwater valve is jammed. J. Blanton Plumbing offers annual and semi-annual maintenance plans to prevent exactly that scenario.',
       'Our maintenance service is not a quick visual check — it is a thorough operational test of every component. We run the sump pump, verify the backup system activates, test the backwater valve, and inspect the entire system for wear, corrosion, or debris.',

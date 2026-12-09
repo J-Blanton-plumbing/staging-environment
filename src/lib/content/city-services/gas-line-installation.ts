@@ -29,7 +29,7 @@ export const GAS_LINE_INSTALLATION: CityServiceContent = {
 
   secondarySection: {
     heading: 'Gas Line Installation in {city}: Expert Work from Licensed Plumbers',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Installing a gas line is not a DIY project — and in {city}, it is not legal without a licensed plumber. J. Blanton Plumbing handles gas line installation with the proper licensing, permits, and pressure testing that protect your home and family.',
       'Our {city} plumbers size gas lines correctly for the appliances they will serve. An undersized gas line causes performance problems and appliance inefficiency. An oversized line wastes money on materials. We calculate the correct pipe diameter for your specific installation.',

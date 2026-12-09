@@ -29,7 +29,7 @@ export const EMERGENCY_PLUMBING: CityServiceContent = {
 
   secondarySection: {
     heading: 'Emergency Plumbing in {city}: Fast Response, Licensed Plumbers',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When a plumbing emergency strikes your {city} home, you need a team that acts as fast as the situation demands. J. Blanton Plumbing maintains 24/7 dispatch so a licensed plumber can be on the way within minutes of your call.',
       'Our {city} emergency plumbing team handles the full range of urgent situations: we stop active leaks, clear major sewer backups, restore water service after pipe failures, and address gas line concerns — all with the licensing and insurance your situation requires.',

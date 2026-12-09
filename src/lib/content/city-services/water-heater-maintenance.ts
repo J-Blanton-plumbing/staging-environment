@@ -7,7 +7,7 @@ export const WATER_HEATER_MAINTENANCE: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Water Heater Maintenance. Extend Your Heater\'s Life and Prevent Failures.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Water Heater Maintenance in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const WATER_HEATER_MAINTENANCE: CityServiceContent = {
       'Tankless water heater maintenance in {city} focuses on descaling the heat exchanger, cleaning inlet filters, and testing all safety controls. In Chicagoland\'s moderately hard water, annual descaling is essential to prevent mineral buildup that reduces performance and can permanently damage the heat exchanger.',
       'J. Blanton Plumbing has been maintaining water heaters for {city} homeowners for over 30 years. Our maintenance service is affordable insurance against the expense and inconvenience of a failed water heater.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Water Heater Maintenance in {city}: Prevent Failures, Extend Life',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Water heaters that receive annual maintenance in {city} routinely last several years longer than neglected units. The annual anode rod inspection alone — an inexpensive procedure — can add 5 to 10 years to the life of a tank water heater by preventing internal corrosion.',
       'Our {city} maintenance visits also serve as an early warning system. Our plumbers inspect for signs of early-stage tank corrosion, failing components, or potential code compliance issues — finding problems when they are easy and inexpensive to address rather than after they cause a failure.',

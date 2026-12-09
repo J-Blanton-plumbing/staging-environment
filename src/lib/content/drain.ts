@@ -81,7 +81,7 @@ export const DRAIN: DrainContent = {
   },
   heroImage: `${CDN}/hero_image.webp`,
   fImage: `${CDN}/clogged-drain-hero.webp`,
-  f3Image: `${CDN}/manplumber.webp`,
+  f3Image: '/images/manplumber-1600.webp', // Brief 232: was the 21.7 MB CloudFront original
   articles: {
     featuredSlugs: [
       'brown-friday-plumbing-drain-clog-emergency',

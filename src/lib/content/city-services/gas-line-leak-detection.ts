@@ -29,7 +29,7 @@ export const GAS_LINE_LEAK_DETECTION: CityServiceContent = {
 
   secondarySection: {
     heading: 'Gas Leak Detection in {city}: Electronic Diagnosis and Licensed Repair',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners suspect a gas leak, J. Blanton Plumbing responds as a true emergency. We arrive quickly, assess the situation safely, and use professional leak detection equipment to pinpoint the problem without guesswork.',
       'Our plumbers pressure-test the entire gas system to identify all leaks — not just the obvious one. It is common for a gas line to develop multiple small leaks along corroded sections, and we address all of them in a single visit.',

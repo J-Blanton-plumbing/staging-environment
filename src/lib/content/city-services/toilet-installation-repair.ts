@@ -7,7 +7,7 @@ export const TOILET_INSTALLATION_REPAIR: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Toilet Installation and Repair. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Toilet Installation & Repair in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const TOILET_INSTALLATION_REPAIR: CityServiceContent = {
       'When a toilet has cracked porcelain, a failed flange that cannot be repaired, or simply needs to be updated to a more efficient model, we handle the full replacement — removing the old unit, inspecting the flange, and installing the new toilet with a proper wax seal.',
       'J. Blanton Plumbing has been serving {city} homeowners with toilet repair and installation for over 30 years. We offer same-day service on most toilet calls and carry common toilet models for immediate installation.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Toilet Services in {city}: Repairs, Replacements, and Upgrades',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners call J. Blanton Plumbing for a toilet problem, we diagnose the actual cause — not just replace parts until something works. A toilet that keeps clogging, for example, may indicate a partial obstruction in the drain line rather than a problem with the toilet itself.',
       'We recommend replacing older, high-flow toilets (3.5 to 7 gallons per flush) with modern low-flow models (1.28 gallons per flush) as an effective way to reduce {city} household water consumption and utility costs. The savings often pay for the new toilet within a few years.',

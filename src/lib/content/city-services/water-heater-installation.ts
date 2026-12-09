@@ -7,7 +7,7 @@ export const WATER_HEATER_INSTALLATION: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Water Heater Installation. Same-Day Installation Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Water Heater Installation in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const WATER_HEATER_INSTALLATION: CityServiceContent = {
       'When replacing an existing water heater in your {city} home, we assess the existing installation for code compliance and recommend upgrades if needed — such as a seismic strap, proper clearances, or an expansion tank required by newer local codes.',
       'J. Blanton Plumbing carries popular water heater models on our trucks for same-day installation in {city}. We remove and properly dispose of the old unit and leave the installation site clean.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Water Heater Installation in {city}: The Right Unit, Installed Right',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Choosing the right water heater for your {city} home is about more than the upfront price. Capacity, fuel type, efficiency rating, and available space all factor into which unit is the best long-term choice for your household. J. Blanton Plumbing helps you navigate these decisions clearly.',
       'We install water heaters for all {city} household sizes — from a compact 30-gallon unit for a small home to a high-capacity 80-gallon tank or a whole-home tankless system for large families with simultaneous hot water demands.',

@@ -31,7 +31,7 @@ export const RESIDENTIAL_WATER_HEATER: CityServiceContent = {
 
   secondarySection: {
     heading: 'Residential Water Heater Service in {city}: Fast, Professional, Reliable',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners call us about a water heater problem, we prioritize the call — because no hot water is not a minor inconvenience. J. Blanton Plumbing dispatches a licensed plumber who arrives prepared to diagnose and repair or replace your water heater the same day in most cases.',
       'We do not push unnecessary replacements. If your {city} water heater can be repaired cost-effectively — a failed thermocouple, a burned-out heating element, or a faulty pressure relief valve — we repair it and give you more life from the unit.',

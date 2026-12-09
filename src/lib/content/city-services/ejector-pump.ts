@@ -31,7 +31,7 @@ export const EJECTOR_PUMP: CityServiceContent = {
 
   secondarySection: {
     heading: 'Ejector Pump Services in {city}: Protecting Your Below-Grade Plumbing',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Ejector pumps in {city} homes work silently in the background — until they stop. J. Blanton Plumbing responds quickly to ejector pump failures because sewage backup is not a situation that can wait.',
       'Our {city} plumbers inspect the entire ejector system: the pump, the pit, the check valve, the vent line, and the float switch. A failing check valve, for example, can cause the pump to cycle repeatedly and burn out prematurely — something that is easy to overlook without a thorough inspection.',

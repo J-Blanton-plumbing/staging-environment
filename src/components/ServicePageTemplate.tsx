@@ -238,9 +238,12 @@ function textSectionNode(heading: string, paragraphs: string[], key: string): Re
   return (
     <section key={key} className="bg-cream-100 py-[70px] md:py-[100px]">
       <div className="w-[90%] lg:w-[81%] mx-auto max-w-4xl">
+        {/* Brief 232 Fix 3: no empty <h2> when the section has no heading. */}
+        {heading.trim() !== '' ? (
         <h2 className="font-display font-bold text-brand-600 text-[28px] md:text-[32px] leading-tight tracking-tight mb-8">
           {heading}
         </h2>
+        ) : null}
         <div className="text-navy-800 space-y-5">
           {paragraphs.map((p, i) => (
             <p key={i} className="font-sans text-[16px] leading-[24px]">

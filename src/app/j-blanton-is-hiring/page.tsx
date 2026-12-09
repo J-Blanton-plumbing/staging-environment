@@ -10,6 +10,7 @@ import ArticleGrid from '@/components/ArticleGrid';
 import GoogleReviews from '@/components/GoogleReviews';
 import PreviewBanner from '@/components/PreviewBanner';
 import { getArticles } from '@/lib/articles';
+import { manplumberLoadingProps } from '@/lib/images/manplumber';
 import { getArea, getGridCities, getOffice } from '@/lib/content/cities';
 import {
   DEFAULT_ARTICLE_SLUGS,
@@ -164,6 +165,7 @@ export default async function JoinOurTeamPage() {
               <img
                 src={body.image}
                 alt="J. Blanton Plumbing team"
+                {...manplumberLoadingProps(body.image)}
                 className="absolute inset-0 h-full w-full object-cover"
               />
             </div>
@@ -179,6 +181,7 @@ export default async function JoinOurTeamPage() {
               <img
                 src={body.image}
                 alt=""
+                {...manplumberLoadingProps(body.image)}
                 className="mb-6 block w-full max-w-[470px] rounded-[5px] lg:hidden"
               />
 

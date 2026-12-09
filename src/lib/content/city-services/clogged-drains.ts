@@ -31,7 +31,7 @@ export const CLOGGED_DRAINS: CityServiceContent = {
 
   secondarySection: {
     heading: 'Clogged Drain Services in {city}: From Sink Clogs to Main Line Backups',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       '{city} homeowners trust J. Blanton Plumbing for clogged drain service because we fix the problem completely, not temporarily. Our plumbers bring the right equipment for every type of clog — from a simple bathroom sink blockage to a full main sewer line backup.',
       'For stubborn or recurring clogs, we offer video camera inspection to see exactly what is causing the problem inside your pipes. This lets us recommend the right solution — whether that is hydro jetting to scour pipe walls clean or a pipe repair for a damaged section.',

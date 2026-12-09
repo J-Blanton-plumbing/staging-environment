@@ -7,7 +7,7 @@ export const VIDEO_CAMERA_SEWER_INSPECTIONS: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Video Camera Sewer Inspections. See Inside Your Pipes — No Guesswork.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Video Camera Sewer Inspection in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const VIDEO_CAMERA_SEWER_INSPECTIONS: CityServiceContent = {
       'Our inspections provide a verbal report during the service call and camera footage you can share with a real estate agent, inspector, or insurance company. We also use a locator device to mark the line\'s position and depth on the surface — valuable information for any future digging or landscaping near the sewer path.',
       'J. Blanton Plumbing has been performing video camera sewer inspections in {city} for over 30 years. Our inspection service is affordable and provides the clearest possible picture of your sewer system\'s condition.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Video Camera Sewer Inspection in {city}: Accurate, Documented, Non-Invasive',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'For {city} homebuyers, a sewer camera inspection is one of the most valuable pre-purchase investments you can make. Standard home inspections do not include the sewer line — and replacing a collapsed clay sewer from the house to the city main can cost $10,000 to $30,000 or more.',
       'Our camera inspections document the exact location of any sewer line defects, allowing our plumbers to recommend the right repair approach — whether rodding, hydro jetting, trenchless lining, or open-cut replacement. Knowing what you are dealing with before a major storm or backup saves money and stress.',

@@ -7,7 +7,7 @@ export const SUMP_PUMPS: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Sump Pump Installation and Repair. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Sump Pump Services in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const SUMP_PUMPS: CityServiceContent = {
       'Common signs your {city} sump pump needs service include: the pump runs constantly or cycles on and off rapidly, the pump runs during a storm but the basement still floods, the pump does not activate when water enters the pit, or you can hear the motor straining or making unusual sounds.',
       'J. Blanton Plumbing has been protecting {city} basements with professional sump pump service for over 30 years. We offer same-day service and 24/7 emergency response for sump pump failures during active storm events.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Sump Pump Services in {city}: Keeping Your Basement Dry Year-Round',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'In Chicagoland, where heavy rain events are common and basements are standard, a properly functioning sump pump is not optional — it is essential. J. Blanton Plumbing helps {city} homeowners maintain, upgrade, and repair their sump pump systems before storms reveal a problem.',
       'Our annual sump pump maintenance service includes: pump operation test, float switch inspection, discharge line check, pit cleaning, and battery backup verification. This 30-minute visit can prevent the kind of failure that leaves a basement with two feet of water.',

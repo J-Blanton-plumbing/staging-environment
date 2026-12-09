@@ -31,7 +31,7 @@ export const WATER_FILTRATION_SYSTEMS: CityServiceContent = {
 
   secondarySection: {
     heading: 'Water Filtration Systems in {city}: Better Water at Every Tap',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       '{city} homeowners who install whole-home water filtration systems notice the difference quickly — softer skin, better-tasting water, cleaner fixtures, and extended appliance life. Hard water scale and sediment buildup are among the leading causes of premature water heater failure and appliance inefficiency.',
       'For {city} households concerned specifically about drinking water quality, we install under-sink reverse osmosis systems that remove up to 99 percent of dissolved contaminants — providing bottled water quality from the kitchen tap.',

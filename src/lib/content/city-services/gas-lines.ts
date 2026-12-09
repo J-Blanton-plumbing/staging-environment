@@ -29,7 +29,7 @@ export const GAS_LINES: CityServiceContent = {
 
   secondarySection: {
     heading: 'Gas Line Services in {city}: Complete Care from Licensed Professionals',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Gas line service in {city} is not something to hand off to a general handyman or unlicensed contractor. J. Blanton Plumbing holds the Illinois plumbing licenses required for gas work and carries full insurance on every job.',
       'Our {city} gas line services cover the full range of needs: running new lines for kitchen remodels or appliance additions, repairing corroded or leaking sections, inspecting aging systems for safety, and responding to gas emergencies 24/7.',

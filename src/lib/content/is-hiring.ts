@@ -66,7 +66,7 @@ export const IS_HIRING: HiringContent = {
     intro: 'Grow with us! Submit your application to join the JBP team!',
     paragraph:
       'We are a third-generation company with a family-oriented, teamwork-focused culture. We value one another and constantly work to improve our relationships, work, and knowledge. We strive every day to give our employees the best working environment possible and provide our customers with 5-star service every time we knock on their door. Members of the J. Blanton team receive ongoing education in sales, leadership, and mechanical techniques, as well as the advantage of using technology to assist you throughout your daily tasks.',
-    image: `${CDN}/images/manplumber.webp`,
+    image: '/images/manplumber-1600.webp', // Brief 232: was the 21.7 MB CloudFront original
     benefitsLabel: 'Employees Receive:',
     benefits: [
       'Hourly Pay',

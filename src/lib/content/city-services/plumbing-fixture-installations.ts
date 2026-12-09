@@ -7,7 +7,7 @@ export const PLUMBING_FIXTURE_INSTALLATIONS: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Plumbing Fixture Installation. Expert Work on Every Fixture.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Plumbing Fixture Installation in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const PLUMBING_FIXTURE_INSTALLATIONS: CityServiceContent = {
       'Whether you are updating a single bathroom fixture or outfitting a newly remodeled space in your {city} home, we work from your fixture selections and ensure every installation is leak-free, code-compliant, and finished professionally.',
       'J. Blanton Plumbing has been installing plumbing fixtures for {city} homeowners and contractors for over 30 years — with the expertise to handle everything from standard installations to custom configurations.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Plumbing Fixture Installations in {city}: Every Fixture, Done Right',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners remodel a bathroom or kitchen, the fixture installation phase is where plumbing expertise matters most. J. Blanton Plumbing coordinates with your project timeline to ensure all fixtures are installed correctly before tile work, countertops, or cabinetry close in around them.',
       'We inspect the rough-in connections before each installation and identify any adjustments needed — correcting drain alignment, adding supply stop valves, or rerouting supply lines that are not properly positioned for the new fixture.',

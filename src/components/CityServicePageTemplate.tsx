@@ -25,6 +25,46 @@ import { getArticles } from '@/lib/articles';
 import { getCityTaggedArticles } from '@/lib/cms/kh-taxonomy';
 import CityMoreArticles from '@/components/kh/CityMoreArticles';
 import CityPageImage from '@/components/CityPageImage';
+import { isManplumberSrc } from '@/lib/images/manplumber';
+import { youtubeEmbedSrc } from '@/lib/video/youtube-embed';
+
+/**
+ * Brief 232 — one media slot (the intro photo, the secondary photo).
+ *
+ * Fix 4: a slot whose value is a YouTube video (the WordPress `vid_XXXXXXXXXXX` convention, a
+ * bare id or a YouTube URL — see youtube-embed.ts) renders the video as a lazy privacy-enhanced
+ * embed instead of an `<img>` that 404s. Fix 1: the man-plumber photo is `loading="lazy"`
+ * (spread only for it — `CityPageImage` is a client component, so an explicit `undefined` prop
+ * would change every other page's RSC payload). Any other image renders exactly as before.
+ */
+function cityMediaNode(
+  src: string,
+  imageProps: { alt: string; 'aria-hidden'?: 'true' },
+  videoTitle: string
+) {
+  const embed = youtubeEmbedSrc(src);
+  if (embed) {
+    return (
+      <iframe
+        src={embed}
+        title={videoTitle}
+        loading="lazy"
+        allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        referrerPolicy="strict-origin-when-cross-origin"
+        allowFullScreen
+        className="absolute inset-0 h-full w-full border-0"
+      />
+    );
+  }
+  return (
+    <CityPageImage
+      src={src}
+      {...imageProps}
+      {...(isManplumberSrc(src) ? { loading: 'lazy' as const } : {})}
+      className="absolute inset-0 h-full w-full object-cover"
+    />
+  );
+}
 
 /**
  * Replace every `{city}` token in a string with the city's display name.
@@ -160,11 +200,7 @@ export default async function CityServicePageTemplate({ city, service, settings 
             </div>
             <div className="relative min-h-[300px] overflow-hidden rounded-[5px]">
               {s.serviceIntro.image ? (
-                <CityPageImage
-                  src={s.serviceIntro.image}
-                  alt={city.name}
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
+                cityMediaNode(s.serviceIntro.image, { alt: city.name }, `J. Blanton Plumbing video: ${city.name}`)
               ) : (
                 <div className="absolute inset-0" style={{ background: '#F9F3EC' }} aria-hidden="true" />
               )}
@@ -185,12 +221,7 @@ export default async function CityServicePageTemplate({ city, service, settings 
           <section className="secondary-section mb-[50px] grid grid-cols-1 items-stretch gap-10 lg:mb-[130px] lg:grid-cols-[470px_1fr]">
             <div className="relative min-h-[250px] overflow-hidden rounded-[5px]">
               {s.secondarySection.image ? (
-                <CityPageImage
-                  src={s.secondarySection.image}
-                  alt=""
-                  aria-hidden="true"
-                  className="absolute inset-0 h-full w-full object-cover"
-                />
+                cityMediaNode(s.secondarySection.image, { alt: '', 'aria-hidden': 'true' }, `J. Blanton Plumbing video: ${city.name}`)
               ) : (
                 <div className="absolute inset-0" style={{ background: '#F9F3EC' }} aria-hidden="true" />
               )}

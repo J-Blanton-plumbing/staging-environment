@@ -7,7 +7,7 @@ export const FAUCET_INSTALLATION_REPAIR: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Faucet Installation and Repair. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Faucet Installation & Repair in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const FAUCET_INSTALLATION_REPAIR: CityServiceContent = {
       'Faucet replacement is also a fast, affordable way to update a bathroom or kitchen\'s appearance. We can install a fixture you select in advance, or help you choose a quality option that fits your home and budget.',
       'J. Blanton Plumbing has provided expert faucet services to {city} homeowners for over 30 years — always with honest assessments, upfront pricing, and quality workmanship.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Faucet Services in {city}: From Quick Repairs to Full Fixture Upgrades',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners call J. Blanton Plumbing for a faucet repair, we do not just fix the immediate symptom — we inspect the supply lines, shutoff valves, and nearby pipes to make sure the entire fixture installation is sound.',
       'Older faucets in {city} homes often develop internal wear in the cartridge, O-rings, or seat washers. In many cases, these internal components can be replaced at a fraction of the cost of a full fixture replacement — restoring a quality faucet to like-new condition.',

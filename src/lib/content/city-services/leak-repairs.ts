@@ -7,7 +7,7 @@ export const LEAK_REPAIRS: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Water Leak Detection and Repair. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Water Leak Repair in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const LEAK_REPAIRS: CityServiceContent = {
       'We repair leaks in all pipe materials: copper, galvanized steel, PVC, CPVC, and PEX. Depending on the extent of damage, we repair the specific leak point or replace the affected pipe section entirely to prevent recurrence.',
       'J. Blanton Plumbing has been repairing water leaks for {city} homeowners for over 30 years. We work quickly, minimize any necessary wall or floor access, and leave your home clean when the job is done.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Leak Repair Services in {city}: Find It, Fix It, Protect Your Home',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Water leaks that go undetected in {city} homes are the source of the most preventable — and most expensive — plumbing damage. J. Blanton Plumbing makes leak detection and repair a priority, using professional methods to locate hidden leaks before water damage compounds.',
       'For leaks inside walls or under slabs, we use acoustic leak detection and thermal imaging referrals to narrow down the leak location before opening any surface. This minimizes the amount of wall, floor, or ceiling access required to reach and repair the pipe.',

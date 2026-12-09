@@ -31,7 +31,7 @@ export const DRAIN_CLEANING: CityServiceContent = {
 
   secondarySection: {
     heading: 'Drain Cleaning in {city}: Thorough, Professional, Long-Lasting',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'J. Blanton Plumbing is the drain cleaning service {city} homeowners and businesses call when they want the job done right. We do not just poke a hole through a clog — we clear the drain completely and inspect it to ensure it stays that way.',
       'For commercial kitchens and restaurant clients in {city}, we recommend quarterly or semi-annual drain cleaning to prevent grease trap overflow and health code violations. Our team works around your schedule to minimize disruption.',

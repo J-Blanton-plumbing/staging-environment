@@ -7,7 +7,7 @@ export const WATER_HEATER_REPAIR: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Water Heater Repair. Restore Hot Water Fast — Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Water Heater Repair in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const WATER_HEATER_REPAIR: CityServiceContent = {
       'We diagnose the root cause before recommending any repair — whether that is a failed thermocouple, a burned-out heating element, a faulty thermostat, a sediment-laden tank, or a leaking fitting. We give you honest repair-versus-replace guidance based on the unit\'s age and condition.',
       'J. Blanton Plumbing has been repairing water heaters for {city} homeowners for over 30 years. We arrive prepared, diagnose fast, and get your hot water restored — with upfront pricing and no surprise charges.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Water Heater Repair in {city}: Accurate Diagnosis, Fast Restoration',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners call J. Blanton Plumbing about a water heater problem, we ask the right diagnostic questions before we arrive — what type of unit, the symptoms, and the unit\'s age — so our plumber arrives with the most likely repair parts already on the truck.',
       'We do not recommend replacement just because a repair is needed. If your {city} water heater is under 10 years old and the repair is cost-effective, we fix it. If the unit is aging and the repair cost approaches replacement cost, we give you a straight comparison so you can make the best decision.',

@@ -2,6 +2,7 @@ import { getGlobalSettingsCached } from '@/lib/cms/global-settings';
 import { renderCmsInline } from '@/lib/cms/sanitize';
 import { resolveTokens } from '@/lib/cms/tokens';
 import TwoColumnSectionView from '@/components/TwoColumnSectionView';
+import { manplumberLoadingProps } from '@/lib/images/manplumber';
 import type { BlockPosition } from '@/lib/cms/sub-service-blocks';
 import type { ServiceContent } from '@/types/service';
 
@@ -75,6 +76,7 @@ export function ServiceImage({
     <img
       src={src}
       alt=""
+      {...manplumberLoadingProps(src)}
       className={`rounded-[5px] object-cover ${className}`}
     />
   );

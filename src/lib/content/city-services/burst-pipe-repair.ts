@@ -31,7 +31,7 @@ export const BURST_PIPE_REPAIR: CityServiceContent = {
 
   secondarySection: {
     heading: 'Burst Pipe Repair in {city}: Stopping Water Damage Fast',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Chicagoland winters are brutal on plumbing. When pipes freeze and burst in {city} homes, J. Blanton Plumbing responds fast — with fully stocked trucks and Illinois-licensed plumbers who handle burst pipe repairs every season.',
       'We do not just patch the break — we inspect the surrounding pipe for additional weak spots, check water pressure, and advise on insulation or heat tape if your home\'s configuration makes pipes vulnerable to future freezing.',

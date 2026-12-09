@@ -31,7 +31,7 @@ export const KITCHEN_SINK_DRAIN: CityServiceContent = {
 
   secondarySection: {
     heading: 'Kitchen Sink Drain Services in {city}: Clearing, Repair, and Prevention',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners call about a clogged kitchen sink drain, J. Blanton Plumbing does more than poke a hole through the clog. We clear the drain completely and inspect the drain plumbing to ensure there are no related issues that will cause future problems.',
       'We also address the drain hardware under the sink: a loose or corroded strainer basket that allows debris to bypass the drain can accelerate clogging, and deteriorated P-trap fittings often leak even when the drain appears to be functioning.',

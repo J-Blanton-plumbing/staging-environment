@@ -29,7 +29,7 @@ export const GAS_LINE_REPAIR: CityServiceContent = {
 
   secondarySection: {
     heading: 'Gas Line Repair in {city}: Precise, Code-Compliant, Pressure-Tested',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Gas line repair in {city} requires more than patching the visible problem. J. Blanton Plumbing inspects the full gas system for related wear or corrosion that could create additional leaks — especially in older homes with aging iron pipe.',
       'Our plumbers are equipped with electronic gas detectors to verify no gas is escaping after repair. This is the professional standard — not just sniffing for leaks or applying soapy water — and it ensures we confirm complete safety before leaving your home.',

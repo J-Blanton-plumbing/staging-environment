@@ -7,7 +7,7 @@ export const PLUMBING_MAINTENANCE: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} Offering Preventive Plumbing Maintenance. Protect Your Home Year-Round.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Plumbing Maintenance in {city} | J. Blanton Plumbing',
@@ -24,7 +24,7 @@ export const PLUMBING_MAINTENANCE: CityServiceContent = {
       'We also provide drain cleaning as part of our maintenance service, removing the gradual buildup in kitchen and main sewer lines that leads to backup emergencies if left unaddressed.',
       'J. Blanton Plumbing\'s No Drip Club gives {city} homeowners access to scheduled maintenance visits, priority emergency scheduling, and member discounts — a smarter way to own a home.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {

@@ -15,6 +15,11 @@
  *         4. its title, description, canonical, JSON-LD and #sewer-v2 markup are byte-identical to the
  *            snapshot (Brief 204's byte-identical gate, run on the real box with the real DB).
  *
+ * Brief 232: a page listed in `<snapshot-dir>/changed.txt` (one path per line, written by a deploy
+ * step that publishes new content on purpose, e.g. update-brief-232-ads-qc-fixes.ts --changed-file)
+ * is EXPECTED to differ: its markup comparison is skipped and the difference reported instead.
+ * Every page, listed or not, must render no raw `{{token}}`: that is always a failure.
+ *
  * Editor state is NOT a failure (Brief 186): a page Marketing unpublished answers 404, reads
  * "not-found" and is out of the sitemap — reported, exit 0. Exit 1 only for a page that should
  * serve and doesn't, a page serving the code fallback although its row holds v2 content, a sitemap
@@ -96,6 +101,12 @@ async function compare() {
   } catch (e) {
     failures.push(`/api/sewer-v2/source unreadable: ${e.message}`);
   }
+  const changedFile = path.join(dir, 'changed.txt');
+  const expectChanged = new Set(
+    fs.existsSync(changedFile)
+      ? fs.readFileSync(changedFile, 'utf8').split(/\r?\n/).map((l) => l.trim()).filter(Boolean)
+      : []
+  );
   const counts = await sitemapCounts().catch((e) => { failures.push(`sitemap unreadable: ${e.message}`); return {}; });
   for (const p of PAGES) {
     const src = sources[p]?.source ?? '(missing)';
@@ -112,7 +123,17 @@ async function compare() {
     if (src !== 'row') failures.push(`${p}: content source is "${src}", expected "row" (the page is not reading its CMS row)`);
     if (n !== 1) failures.push(`${p}: listed ${n}× in the sitemap, expected exactly once`);
     const snap = path.join(dir, file(p));
-    if (r.status === 200 && fs.existsSync(snap)) {
+    if (r.status === 200) {
+      const raw = r.text.match(/\{\{\s*[A-Za-z_]+\s*\}\}/);
+      if (raw) failures.push(`${p}: renders a raw token ${raw[0]}`);
+    }
+    if (r.status === 200 && fs.existsSync(snap) && expectChanged.has(p)) {
+      const before = fs.readFileSync(snap, 'utf8');
+      const after = fingerprint(r.text);
+      notes.push(before === after
+        ? `${p}: listed as changed by this deploy, but its markup is unchanged`
+        : `${p}: changed by this deploy, as expected (changed.txt) — ${firstDiff(before, after)}`);
+    } else if (r.status === 200 && fs.existsSync(snap)) {
       const before = fs.readFileSync(snap, 'utf8');
       const after = fingerprint(r.text);
       if (before !== after) failures.push(`${p}: markup changed across the swap — ${firstDiff(before, after)}`);

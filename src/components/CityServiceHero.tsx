@@ -2,6 +2,7 @@ import { Phone } from 'lucide-react';
 import type { Office } from '@/lib/content/cities/types';
 import { getGlobalSettingsCached } from '@/lib/cms/global-settings';
 import CityPageImage from '@/components/CityPageImage';
+import { manplumberLoading } from '@/lib/images/manplumber';
 
 /**
  * Coverage Area city-SERVICE hero — brief-21 §1b.
@@ -46,7 +47,7 @@ export default async function CityServiceHero({
         src={serviceHeroImage || '/images/img_hydro-jetting.webp'}
         fallbackSrc="/images/img_hydro-jetting.webp"
         alt={h1}
-        loading="eager"
+        loading={manplumberLoading(serviceHeroImage) ?? 'eager'}
         style={{ objectFit: 'cover', height: '100%' }}
       />
 

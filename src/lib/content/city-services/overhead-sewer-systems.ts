@@ -7,7 +7,7 @@ export const OVERHEAD_SEWER_SYSTEMS: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} Installing Overhead Sewer Systems. The Gold Standard in Flood Control.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Overhead Sewer Systems in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const OVERHEAD_SEWER_SYSTEMS: CityServiceContent = {
       'J. Blanton Plumbing has installed overhead sewer systems in {city} and throughout Chicagoland for over 30 years. We assess your home\'s existing plumbing layout, design the overhead system, and manage the complete installation — including permits and inspections.',
       'If your {city} home has experienced repeated basement flooding from sewer backup, an overhead sewer system is the permanent solution — not another patch.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Overhead Sewer Systems in {city}: Permanent Flood Control Protection',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'For {city} homeowners who have dealt with basement flooding year after year, an overhead sewer system changes everything. J. Blanton Plumbing designs and installs systems that eliminate sewer backup as a risk — giving homeowners the ability to finish their basement with confidence.',
       'The installation process involves rerouting existing basement drain lines above the home\'s foundation, installing an appropriately sized ejector pit and pump, and connecting all basement fixtures to the new overhead system. We handle permitting and work to minimize disruption to your home.',

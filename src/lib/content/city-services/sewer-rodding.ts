@@ -31,7 +31,7 @@ export const SEWER_RODDING: CityServiceContent = {
 
   secondarySection: {
     heading: 'Sewer Rodding in {city}: Fast Response, Professional Equipment',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'When {city} homeowners need their sewer line cleared fast, J. Blanton Plumbing delivers. Our licensed plumbers arrive with professional rodding equipment and the experience to clear most residential sewer blockages efficiently in a single visit.',
       'Sewer rodding is often the first response to a main line backup. For lines with significant root intrusion or grease buildup that rodding alone cannot fully address, we follow with hydro jetting to scour the pipe walls clean and significantly reduce the chance of a repeat blockage.',

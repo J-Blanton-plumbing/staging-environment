@@ -29,7 +29,7 @@ export const PLUMBING_SERVICES: CityServiceContent = {
 
   secondarySection: {
     heading: 'Plumbing Services in {city}: Your Local Plumbing Partner',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       '{city} homeowners choose J. Blanton Plumbing because we provide the full range of plumbing services — and because our 30-year track record speaks for itself. We are not a call center that dispatches unknown subcontractors. Every technician is a J. Blanton employee and an Illinois-licensed plumber.',
       'We offer same-day service for most plumbing calls in {city}. When you call, a real person answers and dispatches a plumber — not a chatbot or an automated system. We respect your time and give you a clear arrival window.',

@@ -7,7 +7,7 @@ export const SEWER_DRAIN_CLEARING: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Professional Sewer Drain Clearing. Same-Day Service Available.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Sewer Drain Clearing in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const SEWER_DRAIN_CLEARING: CityServiceContent = {
       'After clearing the blockage, we perform a video camera inspection to assess the line\'s condition — identifying root intrusion, deteriorated pipe sections, or grease buildup that will cause future problems. This lets us address the root cause, not just the symptom.',
       'J. Blanton Plumbing has been clearing sewer drains in {city} for over 30 years. We carry the rodding and jetting equipment needed for residential and commercial sewer lines — and we respond fast.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Sewer Drain Clearing in {city}: Complete Line Clearing and Inspection',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'J. Blanton Plumbing treats sewer drain clearing as a diagnostic service, not just a quick fix. When we clear a {city} homeowner\'s main sewer line, we find out why it blocked in the first place — so we can prevent it from happening again.',
       'For {city} homes with recurring sewer line blockages, we recommend a combination of annual rodding, periodic hydro jetting, and in some cases a camera inspection to monitor the line\'s condition over time.',

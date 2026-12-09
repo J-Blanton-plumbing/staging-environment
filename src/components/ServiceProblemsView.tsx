@@ -36,6 +36,8 @@ export default function ServiceProblemsView({
   // panel-edge side. Default/character-left → extra right padding; when the
   // character is flipped to the right, mirror it to extra left padding so the copy
   // isn't jammed against the panel's left margin.
+  const hasHeading = heading.trim() !== '';
+  const hasItems = items.some((item) => item.trim() !== '');
   const padSide = style?.position === 'right' ? 'lg:pl-16' : 'lg:pr-16';
 
   return (
@@ -63,13 +65,18 @@ export default function ServiceProblemsView({
             style={fg ? { color: fg } : undefined}
           >
             <div className="r">
+              {/* Brief 232 Fix 3: an empty heading renders no <h2> and an empty
+                  list no <ul>. With content the markup is unchanged. */}
+              {hasHeading ? (
               <h2
                 className={`label font-display font-bold ${style ? '' : 'text-white'} text-[28px] md:text-[36px] lg:text-[42px] leading-tight tracking-tight mb-6 uppercase`}
                 style={fg ? { color: fg } : undefined}
               >
                 {heading}
               </h2>
+              ) : null}
 
+              {hasItems ? (
               <ul className="space-y-3 mb-8">
                 {items.map((item, i) => (
                   <li
@@ -87,6 +94,7 @@ export default function ServiceProblemsView({
                   </li>
                 ))}
               </ul>
+              ) : null}
 
               <PhoneLink
                 href={phoneHref}

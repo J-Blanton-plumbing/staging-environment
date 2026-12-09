@@ -7,7 +7,7 @@ export const WATER_TESTING: CityServiceContent = {
   heroCallout:
     'Experienced Plumbers with 30+ Years in {city} for Professional Water Testing. Know What Is in Your Water.',
 
-  serviceHeroImage: '/images/manplumber.webp',
+  serviceHeroImage: '/images/manplumber-1600.webp',
 
   seo: {
     title: 'Water Testing Services in {city} | J. Blanton Plumbing',
@@ -24,12 +24,12 @@ export const WATER_TESTING: CityServiceContent = {
       'After testing, we review the results with you and recommend the appropriate treatment solution — whether that is a whole-home water softener, a carbon filter system, a reverse osmosis drinking water filter, or in some cases no treatment at all. We do not recommend filtration products you do not need.',
       'J. Blanton Plumbing has been helping {city} homeowners understand and improve their water quality for over 30 years. Water testing is the smart first step before investing in any filtration system.',
     ],
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
   },
 
   secondarySection: {
     heading: 'Water Testing in {city}: Understanding Your Water Before Treating It',
-    image: '/images/manplumber.webp',
+    image: '/images/manplumber-1600.webp',
     paragraphs: [
       'Many {city} homeowners purchase water filters based on taste or appearance rather than testing. This often results in buying a system that does not address the actual contaminants present — or one that is overkill for water that is already relatively clean.',
       'Water testing gives you and your {city} plumber the information needed to select the right treatment approach. A home with hard water but low contaminant levels, for example, needs a softener — not an expensive multi-stage filter system.',

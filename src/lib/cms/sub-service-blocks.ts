@@ -124,8 +124,8 @@ export type SubServiceBlock = SubServiceBlockInstance;
 // per-instance fallbacks without importing the DB-bound module. Re-exported from
 // sub-service-pages.ts for existing importers.
 export const FALLBACK_HERO = '/images/hero_image.webp';
-export const FALLBACK_CTA_IMAGE =
-  'https://d1rplazj5a80fb.cloudfront.net/images/manplumber.webp';
+// Brief 232 (Fix 1): the 1600×900 copy — the CloudFront original is 21.7 MB.
+export const FALLBACK_CTA_IMAGE = '/images/manplumber-1600.webp';
 export const NDC_DEFAULT_BODY =
   'Our No Drip Club offers premium plumbing protection and added peace of mind for homeowners. Members enjoy priority scheduling and routine inspections to catch small issues before they become costly repairs.';
 

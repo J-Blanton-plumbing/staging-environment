@@ -70,7 +70,7 @@ export const WATER_QUALITY: WaterQualityContent = {
   },
   heroImage: `${CDN}/water-quality-hero.webp`,
   fImage: '/images/preventative.webp',
-  f3Image: `${CDN}/manplumber.webp`,
+  f3Image: '/images/manplumber-1600.webp', // Brief 232: was the 21.7 MB CloudFront original
   articles: {
     featuredSlugs: [
       'where-did-those-pink-stains-in-your-bathroom-come-from',

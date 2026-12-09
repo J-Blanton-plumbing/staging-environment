@@ -104,7 +104,7 @@ export const WATER_HEATER: WaterHeaterContent = {
   },
   heroImage: `${CDN}/hero_image.webp`,
   fImage: '/images/preventative.webp',
-  f3Image: `${CDN}/manplumber.webp`,
+  f3Image: '/images/manplumber-1600.webp', // Brief 232: was the 21.7 MB CloudFront original
   articles: {
     featuredSlugs: [
       '45532-boost-your-water-heaters-efficiency-the-role-of-ventilation-in-arlington-heights-homes',
