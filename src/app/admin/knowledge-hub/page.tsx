@@ -3,7 +3,6 @@
 import { useState, useEffect } from 'react';
 import AdminPageHeader from '@/components/admin/AdminPageHeader';
 import MetaSection from '@/components/admin/MetaSection';
-import RichTextField from '@/components/admin/RichTextField';
 import FeaturedArticleField from '@/components/admin/FeaturedArticleField';
 import PageAttributesSidebar from '@/components/admin/PageAttributesSidebar';
 import { usePageAttributesOpen } from '@/components/admin/PageAttributesSidebar/usePageAttributesOpen';
@@ -12,6 +11,7 @@ import { useVersionStatusControl } from '@/components/admin/PageAttributesSideba
 import { formFromContent } from '@/lib/admin/formFromContent';
 import { ADMIN_COLORS, ADMIN_SHADOWS } from '@/lib/admin/theme';
 import { SITE } from '@/lib/site';
+import { KH_HUB } from '@/lib/content/knowledge-hub';
 
 interface FaqField {
   question: string;
@@ -19,7 +19,15 @@ interface FaqField {
 }
 
 interface FormState {
+  hero_eyebrow: string;
   hero_heading: string;
+  hero_lead: string;
+  /** T-003: the season module (Right Now) and the featured video. '' = the default. */
+  season_eyebrow: string;
+  season_heading: string;
+  season_slugs: string;
+  sa_featured_slug: string;
+  /** T-003: no longer shown on the hub; kept in the stored content untouched. */
   intro_label: string;
   intro_body: string;
   intro_cta: string;
@@ -34,7 +42,8 @@ interface FormState {
 }
 
 const EMPTY: FormState = {
-  hero_heading: '', intro_label: '', intro_body: '', intro_cta: '', featured_article_slug: '',
+  hero_eyebrow: '', hero_heading: '', hero_lead: '', season_eyebrow: '', season_heading: '', season_slugs: '', sa_featured_slug: '',
+  intro_label: '', intro_body: '', intro_cta: '', featured_article_slug: '',
   faqs_label: '', faqs_body: '', faqs: [],
   meta_title: '', meta_description: '',
 };
@@ -73,7 +82,13 @@ export default function KnowledgeHubAdminPage() {
       .then(r => r.json())
       .then(data => {
         setForm({
+          hero_eyebrow: data.hero_eyebrow ?? '',
           hero_heading: data.hero_heading ?? '',
+          hero_lead: data.hero_lead ?? '',
+          season_eyebrow: data.season_eyebrow ?? '',
+          season_heading: data.season_heading ?? '',
+          season_slugs: data.season_slugs ?? '',
+          sa_featured_slug: data.sa_featured_slug ?? '',
           intro_label: data.intro_label ?? '',
           intro_body: data.intro_body ?? '',
           intro_cta: data.intro_cta ?? '',
@@ -93,18 +108,6 @@ export default function KnowledgeHubAdminPage() {
 
   function set(key: keyof FormState, value: string) {
     setForm(f => ({ ...f, [key]: value }));
-  }
-
-  function setFaqItem(i: number, key: keyof FaqField, value: string) {
-    setForm(f => ({ ...f, faqs: f.faqs.map((faq, idx) => idx === i ? { ...faq, [key]: value } : faq) }));
-  }
-
-  function addFaqItem() {
-    setForm(f => ({ ...f, faqs: [...f.faqs, { question: '', answer: '' }] }));
-  }
-
-  function removeFaqItem(i: number) {
-    setForm(f => ({ ...f, faqs: f.faqs.filter((_, idx) => idx !== i) }));
   }
 
   async function handleSave() {
@@ -132,6 +135,7 @@ export default function KnowledgeHubAdminPage() {
 
   const s: React.CSSProperties = { display: 'block', width: '100%', padding: '0.5rem 0.65rem', border: `1px solid ${ADMIN_COLORS.outlineVariant}66`, borderRadius: '0.5rem', marginBottom: '1rem', fontFamily: 'inherit', fontSize: '0.9rem', boxSizing: 'border-box', background: ADMIN_COLORS.surfaceContainerLow, color: ADMIN_COLORS.onSurface };
   const lbl: React.CSSProperties = { display: 'block', fontWeight: 600, marginBottom: '0.25rem', fontSize: '0.8125rem', color: ADMIN_COLORS.onSurface, fontFamily: 'var(--font-nunito), system-ui, sans-serif' };
+  const hint: React.CSSProperties = { margin: '-0.5rem 0 1rem', fontSize: '12px', lineHeight: 1.5, color: `B3` };
   const sec: React.CSSProperties = { marginBottom: '2rem', paddingBottom: '2rem', border: `1px solid ${ADMIN_COLORS.outlineVariant}1A`, background: ADMIN_COLORS.surfaceContainerLow, borderRadius: '1.5rem', padding: '1.5rem', boxShadow: ADMIN_SHADOWS.elegant };
   const secHead: React.CSSProperties = { margin: '0 0 1rem', fontWeight: 700, fontSize: '0.8125rem', color: ADMIN_COLORS.onSurface, fontFamily: 'var(--font-outfit), system-ui, sans-serif', textTransform: 'uppercase', letterSpacing: '0.08em' };
 
@@ -166,53 +170,35 @@ export default function KnowledgeHubAdminPage() {
 
         <div style={sec}>
           <h2 style={secHead}>Hero</h2>
+          <p style={hint}>Leave a field blank to show the approved default text.</p>
+          <label style={lbl}>Small label above the heading</label>
+          <input className="admin-field" style={s} value={form.hero_eyebrow} placeholder={KH_HUB.hero.eyebrow} onChange={e => set('hero_eyebrow', e.target.value)} />
           <label style={lbl}>Heading</label>
-          <input className="admin-field" style={s} value={form.hero_heading} onChange={e => set('hero_heading', e.target.value)} />
-        </div>
-
-        <div style={sec}>
-          <h2 style={secHead}>Articles Section</h2>
-          <label style={lbl}>Label</label>
-          <input className="admin-field" style={s} value={form.intro_label} onChange={e => set('intro_label', e.target.value)} />
-          <RichTextField label="Body" value={form.intro_body} onChange={v => set('intro_body', v)} rows={4} />
-          <label style={lbl}>CTA Label</label>
-          <input className="admin-field" style={s} value={form.intro_cta} onChange={e => set('intro_cta', e.target.value)} />
+          <input className="admin-field" style={s} value={form.hero_heading} placeholder={KH_HUB.hero.heading} onChange={e => set('hero_heading', e.target.value)} />
+          <p style={hint}>&ldquo;KNOWLEDGE HUB&rdquo; (the old heading) counts as blank.</p>
+          <label style={lbl}>Intro text</label>
+          <textarea className="admin-field" style={{ ...s, minHeight: '80px' }} value={form.hero_lead} placeholder={KH_HUB.hero.lead} onChange={e => set('hero_lead', e.target.value)} />
           <FeaturedArticleField value={form.featured_article_slug} onChange={v => set('featured_article_slug', v)} />
         </div>
 
         <div style={sec}>
-          <h2 style={secHead}>FAQ Section</h2>
-          <label style={lbl}>Label</label>
-          <input className="admin-field" style={s} value={form.faqs_label} onChange={e => set('faqs_label', e.target.value)} />
-          <label style={lbl}>Intro</label>
-          <textarea className="admin-field" style={{ ...s, minHeight: '80px' }} value={form.faqs_body} onChange={e => set('faqs_body', e.target.value)} />
-
-          <label style={lbl}>Questions &amp; Answers</label>
-          {form.faqs.map((faq, i) => (
-            <div key={i} style={{ background: ADMIN_COLORS.surfaceContainer, border: `1px solid ${ADMIN_COLORS.outlineVariant}33`, borderRadius: '1rem', padding: '1rem', marginBottom: '0.75rem', boxShadow: ADMIN_SHADOWS.sm }}>
-              <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.5rem' }}>
-                <p style={{ fontWeight: 700, fontSize: '0.8rem', color: `${ADMIN_COLORS.onSurfaceVariant}99`, margin: 0 }}>FAQ {i + 1}</p>
-                <button
-                  onClick={() => removeFaqItem(i)}
-                  style={{ background: 'none', border: `1px solid ${ADMIN_COLORS.error}66`, color: ADMIN_COLORS.error, borderRadius: '0.5rem', padding: '0.2rem 0.6rem', fontSize: '0.8rem', cursor: 'pointer', fontWeight: 600 }}
-                >
-                  Remove
-                </button>
-              </div>
-              <label style={lbl}>Question</label>
-              <input className="admin-field" style={s} value={faq.question} onChange={e => setFaqItem(i, 'question', e.target.value)} />
-              <label style={lbl}>Answer</label>
-              <textarea className="admin-field" style={{ ...s, minHeight: '70px' }} value={faq.answer} onChange={e => setFaqItem(i, 'answer', e.target.value)} />
-            </div>
-          ))}
-          <button
-            onClick={addFaqItem}
-            style={{ background: ADMIN_COLORS.cerulean, border: 'none', color: '#fff', borderRadius: '9999px', padding: '0.6rem 1.25rem', fontSize: '0.875rem', cursor: 'pointer', fontWeight: 600, width: '100%', boxShadow: ADMIN_SHADOWS.lg }}
-          >
-            + Add FAQ
-          </button>
+          <h2 style={secHead}>Right Now (seasonal guides)</h2>
+          <p style={hint}>Shows up to 3 published articles tagged with the Seasonal topic. Change these when the season changes.</p>
+          <label style={lbl}>Small label</label>
+          <input className="admin-field" style={s} value={form.season_eyebrow} placeholder={KH_HUB.season.eyebrow} onChange={e => set('season_eyebrow', e.target.value)} />
+          <label style={lbl}>Heading</label>
+          <input className="admin-field" style={s} value={form.season_heading} placeholder={KH_HUB.season.heading} onChange={e => set('season_heading', e.target.value)} />
+          <label style={lbl}>Order of the guides (article slugs, one per line)</label>
+          <textarea className="admin-field" style={{ ...s, minHeight: '80px' }} value={form.season_slugs} placeholder={KH_HUB.season.slugs.join('\n')} onChange={e => set('season_slugs', e.target.value)} />
+          <p style={hint}>The first one is the large tile. A slug that is not published or not tagged Seasonal is skipped; the newest Seasonal articles fill the rest.</p>
         </div>
 
+        <div style={sec}>
+          <h2 style={secHead}>Straight Answers</h2>
+          <p style={hint}>Lists the published Straight Answers pages, newest video first.</p>
+          <label style={lbl}>Featured video (page slug)</label>
+          <input className="admin-field" style={s} value={form.sa_featured_slug} placeholder={KH_HUB.sa.featuredSlug} onChange={e => set('sa_featured_slug', e.target.value)} />
+        </div>
         <MetaSection
           metaTitle={form.meta_title}
           metaDescription={form.meta_description}
