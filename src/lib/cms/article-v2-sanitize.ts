@@ -163,9 +163,15 @@ function sanitizeComponents(list: ArticleV2Component[]): ArticleV2Component[] {
         };
       })
       .filter((i) => i.title || i.text || i.checklist.length || i.link_label);
-    return c.media && c.type === 'media-text'
-      ? { name, type: c.type, items, media: sanitizeMediaText(c.media) }
-      : { name, type: c.type, items };
+    if (c.media && c.type === 'media-text') return { name, type: c.type, items, media: sanitizeMediaText(c.media) };
+    // T-002: the checklist's optional download button — label plain text, URL http(s) or a site
+    // path; stored only when both are valid (nothing half-filled is kept).
+    if (c.download && c.type === 'checklist') {
+      const label = sanitizeCmsPlainText(c.download.label).trim();
+      const url = sanitizeCmsPlainText(c.download.url).trim();
+      if (label && isSafeComponentUrl(url)) return { name, type: c.type, items, download: { label, url } };
+    }
+    return { name, type: c.type, items };
   });
 }
 

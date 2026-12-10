@@ -1,0 +1,1350 @@
+{
+ "ticket": "T-002",
+ "pages": [
+  {
+   "slug": "pipe-insulation-101",
+   "create": true,
+   "template": "article-p2",
+   "source": "P2-portada.html",
+   "title": "Pipe insulation 101: which pipes to insulate, what to use and how to do it right",
+   "excerpt": "Which pipes need it, foam or fiberglass, and how to install it so it actually works. From the plumbers who fixed 186 frozen and burst pipes last winter.",
+   "body": "<p>In the past year, our techs handled 186 jobs that started with a frozen or burst pipe. More than half of them ended with us cutting out and repairing a damaged section of pipe. Most of those pipes had one thing in common: they ran through a cold spot with little or no <strong>pipe insulation</strong> on them.</p>\n<p>Insulating your pipes is one of the most useful plumbing jobs you can do yourself. It takes an afternoon, the materials are on the shelf at any hardware store, and you don't need special tools.</p>\n<p>But it only works if you put it in the right places, pick the right material and install it without gaps. We've seen plenty of pipes that were \"insulated\" and still froze.</p>\n<p>Here's how we'd explain it on a service call, including the safety rules most DIY guides skip.</p>\n<h2>Why insulate pipes before winter instead of waiting?</h2>\n<p>Pipe insulation has to be in place before the first hard freeze, because it slows heat loss but can't thaw ice. Once a pipe freezes, the damage may already be done. In our own records, 52% of frozen and burst pipe calls ended in a pipe repair, not a quick thaw.</p>\n<p>Here's what our job records show for November 2025 through mid-October 2026. Of the 186 frozen or burst pipe jobs our techs handled, 97 (52%) needed a frozen or burst pipe repair. Another 17 (9%) ended in an outdoor spigot repair or replacement.</p>\n<p><a href=\"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html\">Water expands as it freezes</a>, and that puts huge pressure on metal and plastic pipes alike. The pipe often splits somewhere other than where the ice formed. We explain that in our guide on <a href=\"/knowledge-hub/what-causes-pipes-to-burst\">why frozen pipes burst</a>.</p>\n<p>It's also a common insurance problem. The Insurance Information Institute reports that <a href=\"https://www.iii.org/fact-statistic/facts-statistics-homeowners-and-renters-insurance\">water damage and freezing claims</a> ran about 1.4 claims for every 100 insured homes per year from 2020 to 2024.</p>\n<h2>Which pipes should you insulate first?</h2>\n<p>Insulate pipes in places your furnace doesn't reach: crawl spaces, unheated basements, garages, attics and any line running along an outside wall. Pipes under sinks on outside walls are next. These are the spots the Red Cross and major insurers flag as most likely to freeze.</p>\n<p>Grab a flashlight and follow the water line from where it enters the house. Check these spots:</p>\n<ul>\n<li><strong>Crawl spaces and unheated basements.</strong> Look hardest at pipes near the rim joist, the wooden band where the floor framing meets the foundation.</li>\n<li><strong>Garages.</strong> Lines on garage walls or ceilings sit next to a big door that lets in a lot of cold air.</li>\n<li><strong>Attics.</strong> Any supply line above an insulated ceiling is on the cold side of the house.</li>\n<li><strong>Sink cabinets on outside walls.</strong> Kitchen and bath pipes are usually not insulated and rely on house heat to stay warm.</li>\n<li><strong>Pipes along exterior walls with thin insulation.</strong> <a href=\"https://www.travelers.com/resources/home/maintenance/how-to-prevent-frozen-pipes\">Travelers notes</a> these may need extra protection.</li>\n</ul>\n<p>The <a href=\"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html\">American Red Cross</a> lists the same zones, and <a href=\"https://www.statefarm.com/simple-insights/residence/dont-let-pipes-freeze-and-steps-to-take-if-they-do\">State Farm</a> specifically calls out insulation for pipes in crawl spaces and attics.</p>\n<p>While you're looking, seal gaps where cold air reaches the pipes. <a href=\"https://extension.illinois.edu/news-releases/cold-weather-frozen-pipes-extension-gives-you-all-you-need-know\">University of Illinois Extension</a> recommends this alongside insulation, because a draft can freeze a wrapped pipe.</p>\n<p>Outdoor spigots, sprinkler lines and pool lines are a different job. They need to be shut off and drained, not just wrapped. Our 90-second Straight Answers video on keeping pipes from freezing covers that.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/pipe-insulation/crawl-space-joists.webp\" loading=\"lazy\" width=\"1050\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Unheated crawl space with fiberglass insulation between the floor joists above, a common spot where water pipe insulation is needed\"></figure>\n<p><em>From one of our jobs: an unheated crawl space with fiberglass insulation between the floor joists and a vapor barrier on the ground.</em></p>\n<h2>Foam or fiberglass: which pipe insulation should you buy?</h2>\n<p>For most exposed water pipes, foam pipe insulation is the easiest choice. Pre-slit polyethylene or neoprene sleeves snap over the pipe and seal with tape. Fiberglass pipe insulation is the safer pick near heat, like a gas water heater flue. For pipes in very cold spots, add UL-listed heat cable.</p>\n<p>The <a href=\"https://basc.pnnl.gov/diy-guides/insulate-hot-water-pipes\">Building America Solution Center</a>, a U.S. Department of Energy resource built by Pacific Northwest National Laboratory, describes the main options.</p>\n<table>\n<thead>\n<tr>\n<th>Type</th>\n<th>What it is</th>\n<th>Best use</th>\n</tr>\n</thead>\n<tbody>\n<tr>\n<td>Foam pipe insulation sleeves</td>\n<td>Closed-cell polyethylene or neoprene foam tube, slit lengthwise</td>\n<td>Most exposed pipes in basements, crawl spaces and garages</td>\n</tr>\n<tr>\n<td>Fiberglass pipe insulation</td>\n<td>Fiberglass or mineral wool sleeves with a plastic or foil vapor barrier</td>\n<td>Pipes near heat sources, including gas water heater flues</td>\n</tr>\n<tr>\n<td>Spiral wrap</td>\n<td>Fiberglass and foil or foam wrapped in overlapping layers</td>\n<td>Bends, valves and odd shapes</td>\n</tr>\n<tr>\n<td>Heat cable or heat tape</td>\n<td>Electric cable that warms the pipe</td>\n<td>Short runs in spots that stay well below freezing</td>\n</tr>\n</tbody>\n</table>\n<p>How thick should it be? The Department of Energy's field guide for crews calls for pipe insulation of at least <a href=\"https://www.energy.gov/sites/default/files/2024-07/23-3_insulate-domestic-hot-water-pipes.pdf\">R-3</a>. R-value is a rating for how well a material slows heat flow; higher is better.</p>\n<p>One sizing tip from the field: sleeves are labeled by pipe size, but copper and older steel pipe of the same nominal size have different outside diameters. Measure around the pipe or bring a short scrap to the store. A sleeve that gaps open won't do its job.</p>\n<h2>How do you insulate pipes the right way?</h2>\n<p>This is the method from the <a href=\"https://basc.pnnl.gov/diy-guides/insulate-hot-water-pipes\">Building America Solution Center</a>, with a few things we've learned from fixing pipes that were wrapped but still froze.</p>\n<ol>\n<li><strong>Measure each run.</strong> Write down the length and the pipe size. Add extra for elbows, tees and valves.</li>\n<li><strong>Clean and dry the pipes.</strong> Wipe off dust and moisture so tape will stick. If a pipe is sweating or leaking, deal with that first.</li>\n<li><strong>Cut sleeves to length.</strong> A sharp utility knife or heavy scissors works on foam.</li>\n<li><strong>Fit the sleeve.</strong> Open the slit, press it over the pipe and close it. Butt each piece tight against the next one.</li>\n<li><strong>Miter the corners.</strong> Cut sleeve ends at an angle so they meet cleanly at elbows. Gaps at fittings are where we find frozen spots.</li>\n<li><strong>Tape every seam and joint.</strong> Use acrylic or aluminum foil tape. The DOE field guide says not to <a href=\"https://www.energy.gov/sites/default/files/2024-07/23-3_insulate-domestic-hot-water-pipes.pdf\">rely on the factory adhesive strip alone</a>.</li>\n<li><strong>Secure it.</strong> Fasten insulation every 1 to 2 feet with tape, ties or wire.</li>\n<li><strong>Keep fiberglass fluffy.</strong> Wrap it loosely. Squeezing fiberglass lowers its R-value.</li>\n</ol>\n<p>Don't skip valves. A bare valve on a wrapped pipe is still a weak point.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/pipe-insulation/rim-joist-copper-corrosion.webp\" loading=\"lazy\" width=\"1050\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Copper pipes along the rim joist next to pink fiberglass insulation, with green and blue corrosion at the joints, showing where pipe insulation and an inspection both matter\"></figure>\n<p><em>From one of our jobs: copper lines along the rim joist next to pink fiberglass insulation, with green and blue corrosion on the fittings.</em></p>\n<h2>What safety rules matter around water heaters and heat tape?</h2>\n<p>Keep all pipe insulation at least 6 inches from a gas water heater's flue. If a pipe runs within 8 inches of the flue, use fiberglass or mineral wool, not foam. That's the guidance from the DOE's <a href=\"https://basc.pnnl.gov/diy-guides/insulate-hot-water-pipes\">Building America Solution Center</a>. Heat tape has its own rules.</p>\n<p>The flue is the metal exhaust pipe on top of a gas water heater, and it gets hot enough to damage foam. Also don't cover the relief valve, controls or access panels on the water heater itself.</p>\n<p>Heat tape and heat cable need extra care. The U.S. Consumer Product Safety Commission has estimated that faulty heat tapes cause <a href=\"https://www.cpsc.gov/Newsroom/News-Releases/1996/CPSC-Re-Issues-Heat-Tape-Guidelines-In-Wake-Of-Zoo-Fire\">about 1,500 fires a year</a>. Its safety tips:</p>\n<ul>\n<li>Buy UL-listed products and follow the manufacturer's instructions exactly.</li>\n<li>Plug them into a GFCI-protected outlet.</li>\n<li>Don't wrap the tape over itself unless the instructions allow it.</li>\n<li>Don't cover heat tape with insulation unless the maker says you can. If you do, use nonflammable fiberglass, not foam.</li>\n</ul>\n<p>The Building America Solution Center adds that heat cable should be <a href=\"https://basc.pnnl.gov/resource-guides/insulating-plumbing-pipes\">on its own circuit when possible</a>. If you need a new outlet or circuit for it, that's a job for a licensed electrician.</p>\n<h2>Should you insulate hot water pipes too?</h2>\n<p>Yes. Hot water pipes sit full of cooling water most of the day, so they can freeze in a cold space just like cold lines. Insulating them also gets hot water to your faucet faster and cuts heat lost along the way, which means less work for your water heater.</p>\n<p>The Building America Solution Center notes that adding <a href=\"https://basc.pnnl.gov/resource-guides/insulating-plumbing-pipes\">3/4-inch pipe insulation can cut water heating energy use by 4% to 5% a year</a>. The DOE field guide also recommends insulating the first 6 feet of both the hot and cold pipes coming off the water heater.</p>\n<p>So when you wrap the cold lines, do the hot lines next to them. Same method, same flue rule.</p>\n<h2>When is pipe insulation not enough?</h2>\n<p>Insulation slows heat loss. It doesn't add heat, and it can't fix a bad pipe or a bad location. Here are the situations where we'd tell you to call a plumber instead of buying more foam.</p>\n<p><strong>Pipes inside closed exterior walls.</strong> You can't slide a sleeve over a pipe you can't reach. The Building America Solution Center recommends <a href=\"https://basc.pnnl.gov/resource-guides/pipes-exterior-walls\">keeping water pipes out of exterior walls</a> when possible. When they're there, the wall insulation should sit between the pipe and the outdoors, and the cavity should be air sealed. If a sink on an outside wall loses water on cold nights, a plumber can open the wall, reroute the line or set it up properly. Watch for <a href=\"/knowledge-hub/4-signs-you-have-a-hidden-water-leak\">signs of a hidden water leak</a> too.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/pipe-insulation/open-wall-spray-foam.webp\" loading=\"lazy\" width=\"1050\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Copper water line beside a spray foam insulated wall and a PVC drain in an open wall cavity\"></figure>\n<p><em>From one of our jobs: a copper line next to a spray-foamed wall and a PVC drain, in an open cavity.</em></p>\n<p><strong>A spot that has frozen before.</strong> If a pipe froze last winter, something about that spot is wrong: a draft, missing wall insulation or a line too close to the outside. Wrapping it may not be enough. <a href=\"https://www.statefarm.com/simple-insights/residence/dont-let-pipes-freeze-and-steps-to-take-if-they-do\">State Farm points out</a> that pipes don't always burst when they freeze, so a pipe that \"survived\" may already be weakened. Have it checked.</p>\n<p><strong>Corrosion on the pipe or fittings.</strong> Green or blue crust on copper joints, rust on steel pipe or pinhole drips mean the pipe is wearing out. Insulating over corrosion just hides it. If it's widespread, ask about a <a href=\"/home-repipe\">whole-home repipe</a>.</p>\n<p><strong>Pipes in boxed-in chases.</strong> Pipes run through a framed box in a cold area are hard to reach and hard to judge from the outside.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/pipe-insulation/pipe-chase-rigid-foam.webp\" loading=\"lazy\" width=\"1050\" height=\"1400\" loading=\"lazy\" decoding=\"async\" alt=\"Vertical water pipe inside a wooden chase with blue rigid foam insulation board at the base\"></figure>\n<p><em>From one of our jobs: a vertical pipe inside a wooden chase, with a blue rigid foam board at the base.</em></p>\n<p>No matter how well you insulate, know where to <a href=\"/knowledge-hub/how-to-find-and-use-your-shutoff-valve\">find your main shutoff valve</a>. If a pipe does let go, shutting off the water fast is what limits the damage. For what to do on the coldest nights of the season, see <a href=\"/knowledge-hub/prepare-your-home-plumbing-for-the-chicago-cold-snap\">our 2026/2027 winter plumbing guide</a>.</p>\n<h2>What's the bottom line on pipe insulation?</h2>\n<p>Good pipe insulation comes down to three things: put it on every pipe in a cold space, choose foam or fiberglass for the location, and leave no gaps at seams, elbows or valves. Respect the 6-inch flue rule and treat heat tape like the electrical product it is.</p>\n<p>And know the limits: closed outside walls, repeat freeze spots and corroded lines need a plumber.</p>\n<p>If you'd like us to look over your plumbing before the deep cold sets in, our <a href=\"/no-drip-club\">No Drip Club</a> includes regular maintenance visits that catch weak spots early. If a pipe bursts in the middle of the night, our <a href=\"/emergency-plumbing\">24/7 emergency plumbing</a> team is ready.</p>",
+   "image": "/images/knowledge-hub/pipe-insulation/hero.webp",
+   "metaTitle": "Pipe Insulation 101",
+   "metaDescription": "Which pipes need it, foam or fiberglass, and how to install it so it actually works. From the plumbers who fixed 186 frozen and burst pipes last winter.",
+   "terms": {
+    "primary": "plumbing-tips",
+    "secondary": [
+     "seasonal"
+    ],
+    "locations": []
+   },
+   "related": [
+    "prepare-your-home-plumbing-for-the-chicago-cold-snap",
+    "5-signs-you-need-to-call-an-emergency-plumber",
+    "how-to-find-and-use-your-shutoff-valve"
+   ],
+   "v2": {
+    "dek": "Which pipes need it, foam or fiberglass, and how to install it so it actually works. From the plumbers who fixed 186 frozen and burst pipes last winter.",
+    "byline_name": "",
+    "image_alt": "Gloved hands fitting a foam insulation sleeve onto a copper pipe along a basement rim joist",
+    "image_caption": "",
+    "takeaways": [
+     "Pipe insulation protects the water lines most likely to freeze: the ones in crawl spaces, unheated basements, garages, attics and outside walls. Foam sleeves work for most exposed pipes. Use fiberglass near heat sources like a gas water heater flue. Size the sleeves right, tape every seam and leave no gaps. If a pipe sits inside a closed outside wall, has frozen before or shows corrosion, insulation alone won't fix it. Call a plumber."
+    ],
+    "office": "",
+    "service_area": "",
+    "service_area_label": "",
+    "faqs": [
+     {
+      "q": "What is the best pipe insulation for winter?",
+      "a": "For most exposed water pipes, closed-cell foam sleeves made of polyethylene or neoprene are the easiest and most effective option. Use fiberglass or mineral wool near heat sources such as a gas water heater flue. The U.S. Department of Energy's field guide calls for pipe insulation rated at least R-3."
+     },
+     {
+      "q": "Is foam or fiberglass pipe insulation better?",
+      "a": "Foam is easier to install and works well on most pipes in basements, crawl spaces and garages. Fiberglass handles heat better, so it's the right choice within 8 inches of a gas water heater flue, according to the Building America Solution Center. Fiberglass must be wrapped loosely, because compressing it lowers its R-value."
+     },
+     {
+      "q": "Can I put pipe insulation over heat tape?",
+      "a": "Only if the heat tape manufacturer says you can. The U.S. Consumer Product Safety Commission advises against covering heat tape with insulation unless the maker allows it, and says to use nonflammable fiberglass, not foam, if you do. Always use UL-listed heat tape plugged into a GFCI-protected outlet."
+     },
+     {
+      "q": "Does pipe insulation stop pipes from freezing?",
+      "a": "Pipe insulation slows heat loss, which lowers the chance a pipe freezes, but it doesn't add heat. In a very cold, drafty space, an insulated pipe can still freeze. That's why it works best combined with sealing drafts, keeping the heat on and, where needed, UL-listed heat cable."
+     },
+     {
+      "q": "When should I call a plumber instead of insulating pipes myself?",
+      "a": "Call a plumber if the pipe is inside a closed outside wall, if the same spot has frozen before, or if you see corrosion, rust or small drips on the pipe or fittings. Insulation won't fix a pipe in the wrong place or a pipe that's wearing out, and it can hide problems that get worse."
+     }
+    ],
+    "components": [],
+    "eyebrow_detail": "Winter prep",
+    "toc_labels": [
+     {
+      "heading": "Why insulate pipes before winter instead of waiting?",
+      "label": "Why insulate before winter"
+     },
+     {
+      "heading": "Which pipes should you insulate first?",
+      "label": "Which pipes come first"
+     },
+     {
+      "heading": "Foam or fiberglass: which pipe insulation should you buy?",
+      "label": "Foam or fiberglass"
+     },
+     {
+      "heading": "How do you insulate pipes the right way?",
+      "label": "How to insulate pipes"
+     },
+     {
+      "heading": "What safety rules matter around water heaters and heat tape?",
+      "label": "Safety near heaters and heat tape"
+     },
+     {
+      "heading": "Should you insulate hot water pipes too?",
+      "label": "Hot water pipes"
+     },
+     {
+      "heading": "When is pipe insulation not enough?",
+      "label": "When insulation isn’t enough"
+     },
+     {
+      "heading": "What's the bottom line on pipe insulation?",
+      "label": "Bottom line"
+     }
+    ],
+    "reviews": [
+     {
+      "quote": "Jake saved us from a frozen pipe and no hot water on the coldest day of the year so far. He was super efficient and thorough. He explained everything and made suggestions on how to avoid the pipes from freezing again.",
+      "author": "Heather S. · Ravenswood · Google review, Jan 2024",
+      "stars": 5
+     },
+     {
+      "quote": "They showed up to an emergency call on a Sunday… cut into a ceiling and thawed a frozen pipe, resolved the issue and cleaned up the mess in about an hour. They did a great job of explaining how to prevent recurrence, too.",
+      "author": "Phil R. · Ravenswood · Google review, Jan 2024",
+      "stars": 5
+     },
+     {
+      "quote": "Called J. Blanton in morning when I realized my kitchen pipes were frozen. They came out promptly at noon… Water still running 16 hours later with it being -10 degrees out!",
+      "author": "Brittany G. · Algonquin · Google review, Jan 2025",
+      "stars": 5
+     }
+    ]
+   },
+   "notes": {
+    "unlinked": [
+     "SA-34: 90-second Straight Answers video on keeping pipes from freezing"
+    ]
+   }
+  },
+  {
+   "slug": "prepare-your-home-plumbing-for-the-chicago-cold-snap",
+   "create": false,
+   "template": "article-p2",
+   "source": "P2-winter-guide.html",
+   "title": "The 2026/2027 Chicago winter plumbing guide: frozen pipes and cold snap prep, stage by stage",
+   "excerpt": "What to do before winter, 48 hours before a cold snap, during the deep freeze and after it passes. From the plumbers who handled 186 frozen and burst pipe jobs last year.",
+   "body": "<p>On January 23, 2026, <a href=\"https://weather.gov/lot/2026_01_23-24_Cold\">O'Hare hit -11°F with a wind chill of -36°F</a>. Mornings like that are when frozen pipes stop being a \"someday\" problem for Chicago homeowners. One caller summed it up perfectly: \"Out of the blue, it just started bursting this morning.\"</p>\n<p>It feels sudden, but it rarely is. A pipe that freezes almost always sits in a cold spot: an exterior wall, a crawl space, an attached garage, or an outdoor faucet nobody shut off in October.</p>\n<p>In the past year, our techs handled 186 jobs tied to frozen or burst pipes. So we built this guide around the questions people actually ask us, in the order they ask them. Jump to the stage you're in. If water is spraying right now, skip to <a href=\"#what-if-the-pipe-breaks-and-water-is-spraying\">the section on broken pipes</a> and call {{phone}}.</p>\n<h2>How cold does a Chicago winter really get for your pipes?</h2>\n<p>Cold enough to freeze pipes in most homes at least a few times a season. Chicago normally sees about six nights a winter with lows below zero, and every few years an arctic blast drops temperatures past -10°F. Those stretches cause most frozen pipes, along with some of the costliest homeowner insurance claims.</p>\n<p>The National Weather Service says Chicago <a href=\"https://www.weather.gov/lot/Chicago_Temperature_Records\">normally gets 6 days of subzero lows per winter</a>. The Illinois State Climatologist's O'Hare normals put it at <a href=\"https://stateclimatologist.isws.illinois.edu/climate-of-illinois/climate-of-chicago/\">6.5 days a year at or below 0°F, with 3.5 of them in January</a>. January is the month to watch.</p>\n<p>Then there are the big ones:</p>\n<ul>\n<li><strong>January 2019:</strong> O'Hare dropped to <a href=\"https://www.weather.gov/lot/RecordColdJan2019\">-23°F, with a -52°F wind chill</a>. That was Chicago's coldest reading in 34 years.</li>\n<li><strong>January 2024:</strong> O'Hare hit <a href=\"https://weather.gov/lot/2024_01_14-17_Cold\">-10°F two mornings in a row, with wind chills in the -30s</a>.</li>\n<li><strong>January 2026:</strong> The -11°F morning mentioned above was the coldest reading of that winter.</li>\n</ul>\n<p>The damage adds up. Water damage and freezing made up <a href=\"https://www.iii.org/fact-statistic/facts-statistics-homeowners-and-renters-insurance\">22.2% of homeowners insurance losses in 2024</a>, according to the Insurance Information Institute, and those claims averaged $17,240 from 2020 to 2024. State Farm reports that <a href=\"https://www.statefarm.com/newsroom/news-releases/winter-water-woes\">Illinois led the country in total frozen-pipe claim costs</a> from 2024 through mid-2025.</p>\n<h2>Why do frozen pipes break, and where do they freeze in Chicagoland homes?</h2>\n<p>Water takes up more room as it turns to ice. Ice is <a href=\"https://www.usgs.gov/water-science-school/science/water-density\">about 9% less dense than liquid water</a>, so a frozen section acts like a plug. Pressure builds between that plug and a closed faucet until the pipe splits, often a few feet away from the ice itself.</p>\n<p>That last part surprises people. Building scientists explain that <a href=\"https://www.jlconline.com/how-to/plumbing/understanding-how-water-pipes-freeze_o\">the break usually happens in the stretch between the ice and a closed valve</a>, because the water there has nowhere to go. It's also why you may not see a drop of water until the ice melts.</p>\n<p>The American Red Cross lists the <a href=\"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html\">pipes most likely to freeze</a>: outdoor hose bibs, lines in unheated basements, crawl spaces, attics and garages, and pipes along exterior walls with little insulation. In Chicagoland, that usually means:</p>\n<ul>\n<li>Kitchen sink lines on an outside wall (very common in bungalows and two-flats)</li>\n<li>Pipes that run through or above an attached garage</li>\n<li>Crawl spaces with vents to the outside</li>\n<li>Outdoor faucets, especially with a hose still attached</li>\n<li>Bathrooms added onto the back of older homes</li>\n</ul>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/winter-guide/emergency-plumbing-10.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Open wall showing copper water pipes and PVC drain pipe behind drywall, above decorative tile, during a plumbing repair\"></figure>\n<p><em>From one of our jobs: an opened wall showing the copper supply lines and PVC drain that usually sit hidden behind drywall and tile.</em></p>\n<h2>What should you do before winter starts?</h2>\n<p>Fall is the calmest time to get ready. Nobody's panicking, and a fix takes minutes instead of hours.</p>\n<p><strong>Find your main shutoff valve.</strong> If a pipe breaks, this is the first thing you'll need. Take five minutes to <a href=\"/knowledge-hub/how-to-find-and-use-your-shutoff-valve\">find and test your main shutoff valve</a> now, and make sure everyone in the house knows where it is. If it's stuck or crusty, have it looked at before January.</p>\n<p><strong>Shut down your outdoor faucets.</strong> Disconnect every hose. A connected hose traps water in the faucet, and that's a classic freeze point. Then close the indoor valve that feeds each outdoor faucet and open the outside faucet so it can drain, which is exactly what the <a href=\"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html\">Red Cross recommends</a>.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/winter-guide/emergency-plumbing-32.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Outdoor faucet on a brick wall with a black garden hose still connected\"></figure>\n<p><em>From one of our jobs: an outdoor faucet on brick with the hose still hooked up. Disconnect it before the first hard freeze.</em></p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/winter-guide/emergency-plumbing-33.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Outdoor faucet on white siding with a hose connected, next to a crawl space vent\"></figure>\n<p><em>From one of our jobs: an outdoor faucet on siding with a hose attached and a crawl space vent right beside it.</em></p>\n<p><strong>Insulate the pipes in cold spots.</strong> Foam sleeves on exposed pipes in basements, crawl spaces and garages are one of the simplest upgrades you can make. We cover materials and how-to in <a href=\"/knowledge-hub/pipe-insulation-101\">Pipe Insulation 101</a>.</p>\n<p><strong>Seal the drafts.</strong> Cold air sneaking in around rim joists and pipe openings can freeze a line even in a heated basement.</p>\n<p><strong>Don't forget the water heater.</strong> If it sits in a cold garage or basement corner, read our guide to <a href=\"/knowledge-hub/45691-cold-weather-protection-step-by-step-residential-water-heater-winterization\">winterizing your water heater</a>.</p>\n<p>If you'd rather have a pro check all of this, our <a href=\"/no-drip-club\">No Drip Club</a> members get a yearly plumbing inspection that's a good fit for fall.</p>\n<h2>What should you do 48 hours before a Chicago cold snap?</h2>\n<p>When the forecast calls for single digits or subzero lows, take a few small steps the day or two before: keep the heat steady day and night, open cabinet doors on outside walls, let at-risk faucets drip, close the garage door and know where your shutoff valve is.</p>\n<p>We keep the quick how-to in our 90-second answer on keeping pipes from freezing. Here's the fuller picture for a cold snap:</p>\n<ul>\n<li><strong>Keep the thermostat steady.</strong> The International Code Council's safety guide says to <a href=\"https://www.iccsafe.org/wp-content/uploads/23-22426_2023_BSM_Water_Safety_Winter_BRO_FINAL_HIRES.pdf\">keep the same setting day and night</a> during very cold weather. Skip the overnight setback until it warms up.</li>\n<li><strong>Open the cabinets.</strong> Under-sink cabinets on outside walls need room air. Move cleaning products somewhere kids and pets can't reach.</li>\n<li><strong>Drip the right faucets.</strong> A slow drip from faucets served by exposed pipes gives pressure somewhere to go.</li>\n<li><strong>Close the garage door.</strong> Especially if water lines run through the garage or the room above it.</li>\n<li><strong>Traveling?</strong> The Red Cross says to <a href=\"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html\">leave the heat at 55°F or higher</a>. No single number protects every house, so a home with pipes in a cold spot may need more. For a long trip, ask someone to check on the house.</li>\n<li><strong>Save our number.</strong> Put {{phone}} in your phone now, not when your hands are wet.</li>\n</ul>\n<h2>What should you check during the deep freeze?</h2>\n<p>During a cold snap, a quick morning walk-through can catch a problem early. Turn on the kitchen and bathroom faucets for a few seconds each. Strong flow is good. A trickle, or nothing at all, is your early warning.</p>\n<p>Also check the rooms you don't use much: the basement laundry area, the guest bath, the room over the garage. Peek in the crawl space if you can do it safely. Look for frost on pipes, water on the floor, or new stains on the ceiling.</p>\n<p>Using a space heater to warm a chilly spot? Follow the Chicago Fire Department's rules: <a href=\"https://www.chicago.gov/city/en/depts/cfd/supp_info/Space_Heater_Safety_Tips.html\">keep it at least 3 feet from anything that can burn, plug it straight into the wall, and turn it off when you leave the room or go to sleep</a>.</p>\n<p>If the furnace goes out, keep cabinets open, let faucets drip and get heating help fast. A house cools quickly when it's -10°F outside.</p>\n<h2>What if your pipes are already frozen?</h2>\n<p>If a faucet gives you only a trickle or no water at all during a cold snap, a pipe is probably frozen. Leave that faucet open, find the cold spot and warm it gently with a hair dryer or heating pad. Never use an open flame. If you can't find or reach the frozen section, call a plumber.</p>\n<p>The Red Cross says to <a href=\"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html\">check pipes near exterior walls and where the water line enters through the foundation</a> first. Then:</p>\n<ol>\n<li><strong>Open the faucet</strong> the frozen pipe feeds. Meltwater needs a way out.</li>\n<li><strong>Use gentle heat:</strong> a hair dryer, an electric heating pad, or towels soaked in hot water. Start at the faucet end and work back toward the cold spot.</li>\n<li><strong>Never use a torch or open flame.</strong> Safety guides specifically warn against <a href=\"https://www.iccsafe.org/wp-content/uploads/23-22426_2023_BSM_Water_Safety_Winter_BRO_FINAL_HIRES.pdf\">blowtorches, kerosene or propane heaters and charcoal stoves</a>.</li>\n<li><strong>Keep going until full pressure returns,</strong> then check your other faucets. One frozen line often means another.</li>\n</ol>\n<p>Stop and call us if the frozen section is inside a wall or ceiling, if you see bulging or a crack in the pipe, or if you've been at it for a while with no luck. Remember, a split may only start leaking once the ice melts.</p>\n<h2>What if the pipe breaks and water is spraying?</h2>\n<p>Shut off the main water valve first, then call a plumber. That's the core of our 90-second answer for what to do in the first few minutes. Everything else (towels, moving belongings, photos for insurance) comes after the water stops.</p>\n<p>This is where knowing your shutoff valve pays off. If water is near electrical outlets or your panel, stay out of the wet area and call for help. Our <a href=\"/emergency-plumbing\">24/7 emergency plumbing</a> team answers at {{phone}}, day or night.</p>\n<p>Many breaks show up during the thaw, when the ice plugging the split melts and water starts moving again. That's why a pipe can seem to go \"out of the blue\" on a milder morning.</p>\n<h2>What does frozen pipe repair in Chicago actually look like?</h2>\n<p>Most frozen pipe repairs in Chicago are smaller than homeowners fear. A plumber finds the damaged section, opens the smallest access possible, replaces the split part of the pipe, and tests the line under pressure. Some calls end with no repair at all because the pipe thawed without damage.</p>\n<p>Our own job records back that up. From November 2025 through October 2026, our techs handled 186 jobs involving frozen or burst pipes:</p>\n<ul>\n<li><strong>52%</strong> were frozen or burst pipe repairs</li>\n<li><strong>17%</strong> were diagnosed with no repair charged that visit</li>\n<li><strong>14%</strong> were leak repairs</li>\n<li><strong>9%</strong> were outdoor faucet (spigot) repairs</li>\n</ul>\n<p>That 17% matters. Sometimes the best outcome is confirming the line thawed cleanly and showing you how to protect it next time.</p>\n<p>When we do have to get into a wall, we try to keep the opening small. On one job, our tech Welhem measured carefully before cutting, so he only had to open a small hole in the drywall. The homeowner mentioned it in a 5-star review. That's the standard we hold everyone to.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/winter-guide/leak-repair-40.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Clean, square cut in drywall revealing copper water pipes inside the wall\"></figure>\n<p><em>From one of our jobs: a clean, square drywall cut that gives access to the copper pipes behind it.</em></p>\n<p>Want to understand the mechanics in more detail? Here's our breakdown of <a href=\"/knowledge-hub/what-causes-pipes-to-burst\">what makes pipes burst</a>.</p>\n<h2>What should you check after the cold snap passes?</h2>\n<p>Once temperatures climb back above freezing, do one more walk-through. Small splits can drip quietly inside a wall for days. Look for:</p>\n<ul>\n<li>Water stains or soft spots on ceilings and walls</li>\n<li>Musty smells in a closet or basement corner</li>\n<li>A water bill or meter that's moving when nothing's running</li>\n<li>Low pressure at one fixture that was fine before</li>\n</ul>\n<p>Our guide to <a href=\"/knowledge-hub/4-signs-you-have-a-hidden-water-leak\">signs of a hidden water leak</a> walks through the meter test step by step. And when spring comes, turn the outdoor faucets back on slowly and watch for drips inside before you hook up a hose.</p>\n<h2>When should you call a plumber about frozen pipes?</h2>\n<p>Call a plumber if you can't find or reach the frozen section, if a pipe is cracked or bulging, if water is leaking anywhere, or if you've tried gentle heat with no results. Also call if your main shutoff valve won't turn. Waiting usually makes a winter plumbing problem bigger.</p>\n<p>Of the 28 recent callers who asked us about frozen pipes, 89% went ahead and booked a visit. Most wanted someone to find the problem before it turned into a ceiling repair.</p>\n<p>You should also call if:</p>\n<ul>\n<li>More than one faucet is frozen at the same time</li>\n<li>The frozen line runs through a ceiling, attached garage or crawl space</li>\n<li>You're out of town and someone reports a problem at the house</li>\n<li>You've had frozen pipes in the same spot before (that spot needs a permanent fix)</li>\n</ul>\n<h2>What goes on a printable winter plumbing checklist?</h2>\n<p>Check items off as you go, or <a href=\"/downloads/winter-plumbing-checklist-2026-2027.pdf\">download the printable PDF</a> and stick it on the fridge or near your water heater.</p>\n<p>[[component:winter-checklist]]</p>\n<h2>Ready to make this the winter nothing freezes?</h2>\n<p>Three things will protect most Chicagoland homes: know where your shutoff valve is, shut down your outdoor faucets before the first hard freeze, and keep the heat steady when a cold snap rolls in. If something still goes wrong, gentle heat and a quick call beat a torch and a guess every time.</p>\n<p>If you want a pro to look over your pipes before January, or a faucet is slowing to a trickle right now, we're here around the clock.</p>",
+   "image": "/images/knowledge-hub/winter-guide/hero.webp",
+   "metaTitle": "The 2026/2027 Chicago Winter Plumbing Guide",
+   "metaDescription": "What to do before winter, 48 hours before a cold snap, during the deep freeze and after it passes. From the plumbers who handled 186 frozen and burst pipe jobs last year.",
+   "terms": {
+    "primary": "plumbing-tips",
+    "secondary": [
+     "seasonal"
+    ],
+    "locations": [
+     "chicagoland"
+    ]
+   },
+   "related": [
+    "pipe-insulation-101",
+    "5-signs-you-need-to-call-an-emergency-plumber",
+    "how-to-find-and-use-your-shutoff-valve"
+   ],
+   "v2": {
+    "dek": "What to do before winter, 48 hours before a cold snap, during the deep freeze and after it passes. From the plumbers who handled 186 frozen and burst pipe jobs last year.",
+    "byline_name": "",
+    "image_alt": "Insulated cover on an outdoor faucet on a snowy brick Chicago bungalow at dusk",
+    "image_caption": "",
+    "takeaways": [
+     "Chicago averages about six subzero nights a winter, and one bad cold snap is all it takes to freeze a pipe. This guide walks you through winter plumbing by stage: what to do in the fall, in the 48 hours before a cold snap, during the deep freeze, if a pipe is frozen, if it breaks, and after the thaw. Find your main shutoff now, protect your outdoor faucets, and save our number before the forecast turns."
+    ],
+    "office": "",
+    "service_area": "",
+    "service_area_label": "",
+    "faqs": [
+     {
+      "q": "How cold does it have to be for pipes to freeze in Chicago?",
+      "a": "There's no single temperature, because it depends on where the pipe runs and how well it's protected. Pipes in exterior walls, crawl spaces and attached garages are most at risk once outdoor lows drop into the single digits or below zero. Chicago normally sees about six subzero nights a winter, according to the <a href=\"https://www.weather.gov/lot/Chicago_Temperature_Records\">National Weather Service</a>."
+     },
+     {
+      "q": "Should I let my faucets drip during a Chicago cold snap?",
+      "a": "Yes, for faucets served by pipes on outside walls or in unheated spaces. The <a href=\"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html\">American Red Cross</a> says even a trickle helps. A small drip also gives pressure a place to go if ice starts to form."
+     },
+     {
+      "q": "What temperature should I leave my house at if I travel in winter?",
+      "a": "The Red Cross recommends keeping the heat at 55°F or higher while you're away. Homes with pipes in cold spots may need a higher setting, since no single number protects every house. Ask someone to check the home during a long trip."
+     },
+     {
+      "q": "Can a frozen pipe thaw without bursting?",
+      "a": "Yes. Many frozen pipes thaw with no damage, especially if you open the faucet and warm the pipe gently. In our records from November 2025 through October 2026, 17% of frozen or burst pipe calls were diagnosed with no repair needed that visit. Watch closely as it thaws, because a hidden split may only leak once the ice melts."
+     },
+     {
+      "q": "Does homeowners insurance cover frozen pipes in Illinois?",
+      "a": "Many policies cover sudden water damage from a frozen pipe, but coverage depends on your policy and whether the home was reasonably heated and maintained. Freeze-related claims are common: water damage and freezing made up 22.2% of homeowners losses in 2024, according to the <a href=\"https://www.iii.org/fact-statistic/facts-statistics-homeowners-and-renters-insurance\">Insurance Information Institute</a>. Check your policy and call your agent with specific questions."
+     }
+    ],
+    "components": [
+     {
+      "type": "checklist",
+      "name": "winter-checklist",
+      "items": [
+       {
+        "title": "Before winter (October to November)",
+        "text": "",
+        "checklist": [
+         "Find and test the main water shutoff valve",
+         "Disconnect all garden hoses",
+         "Close indoor valves to outdoor faucets and drain them",
+         "Insulate exposed pipes in the basement, crawl space and garage",
+         "Seal drafts near pipes, rim joists and vents",
+         "Check the water heater area for cold drafts"
+        ]
+       },
+       {
+        "title": "48 hours before a cold snap",
+        "text": "",
+        "checklist": [
+         "Keep the thermostat at the same setting day and night",
+         "Open sink cabinets on exterior walls",
+         "Drip faucets fed by exposed pipes",
+         "Close the garage door",
+         "Heat at 55°F or higher if you'll be away",
+         "Save {{phone}} in your phone"
+        ]
+       },
+       {
+        "title": "During and after",
+        "text": "",
+        "checklist": [
+         "Run each faucet for a few seconds every morning",
+         "Check little-used rooms and the crawl space",
+         "If a faucet barely runs: open it, warm gently, no open flames",
+         "If water is spraying: shut off the main, then call",
+         "After the thaw: look for stains, smells and a moving water meter"
+        ]
+       }
+      ],
+      "download": {
+       "label": "Download printable PDF",
+       "url": "/downloads/winter-plumbing-checklist-2026-2027.pdf"
+      }
+     }
+    ],
+    "eyebrow_detail": "Winter prep",
+    "toc_labels": [
+     {
+      "heading": "How cold does a Chicago winter really get for your pipes?",
+      "label": "How cold it gets"
+     },
+     {
+      "heading": "Why do frozen pipes break, and where do they freeze in Chicagoland homes?",
+      "label": "Why pipes freeze and break"
+     },
+     {
+      "heading": "What should you do before winter starts?",
+      "label": "Before winter"
+     },
+     {
+      "heading": "What should you do 48 hours before a Chicago cold snap?",
+      "label": "48 hours before a cold snap"
+     },
+     {
+      "heading": "What should you check during the deep freeze?",
+      "label": "During the deep freeze"
+     },
+     {
+      "heading": "What if your pipes are already frozen?",
+      "label": "If pipes are already frozen"
+     },
+     {
+      "heading": "What if the pipe breaks and water is spraying?",
+      "label": "If a pipe bursts"
+     },
+     {
+      "heading": "What does frozen pipe repair in Chicago actually look like?",
+      "label": "What repair looks like"
+     },
+     {
+      "heading": "What should you check after the cold snap passes?",
+      "label": "After the cold snap"
+     },
+     {
+      "heading": "When should you call a plumber about frozen pipes?",
+      "label": "When to call a plumber"
+     },
+     {
+      "heading": "What goes on a printable winter plumbing checklist?",
+      "label": "Printable checklist"
+     },
+     {
+      "heading": "Ready to make this the winter nothing freezes?",
+      "label": "Bottom line"
+     }
+    ],
+    "reviews": [
+     {
+      "quote": "With subzero temps this week, our water main was frozen solid. Although we had a space heater overnight on the main, the pipe would not thaw. Using the correct tools Ronnie was able to get our water running again.",
+      "author": "Ward S. · Arlington Heights · Google review, Jan 2026",
+      "stars": 5
+     },
+     {
+      "quote": "Frozen pipe under our back porch, instant emergency. Fast response, on a Wednesday night… fixed the problem, and was extremely nice, and easy to interact with.",
+      "author": "Brendan M. · Ravenswood · Google review, Dec 2022",
+      "stars": 5
+     },
+     {
+      "quote": "He explained to me the workings of our system, dealt with the burst pipes… and instructed them in best practices for future cold weather snaps.",
+      "author": "Rockwell-Arthur Condo Association · Naperville · Google review, Feb 2025",
+      "stars": 5
+     }
+    ]
+   },
+   "notes": {
+    "unlinked": [
+     "SA-34: our 90-second answer on keeping pipes from freezing",
+     "SA-53: our 90-second answer for what to do in the first few minutes"
+    ]
+   }
+  },
+  {
+   "slug": "5-signs-you-need-to-call-an-emergency-plumber",
+   "create": false,
+   "template": "article-p2",
+   "source": "P2-5-signs.html",
+   "title": "5 signs you’re dealing with a plumbing emergency",
+   "excerpt": "How to tell a true plumbing emergency from a problem that can wait until morning, and what to do in the first few minutes.",
+   "body": "<blockquote>\n<p><strong>Smell gas or rotten eggs?</strong> Stop reading. Get everyone out of the house, don't flip any switches, and call your gas company or 911 once you're outside. Then come back to this page.</p>\n</blockquote>\n<p>A plumbing emergency never waits for a good time. It's the ceiling drip during a dinner party or the floor drain that bubbles up on a Sunday night. In the moment, it's hard to tell if you need help now or if it can wait until Monday.</p>\n<p>We're the plumbers who answer those calls, so we pulled the five signs we see most from our own job records. For each one, you'll get why it matters, what to do first and a link to our 90-second video.</p>\n<p>Water problems are the ones that cost homeowners most often. According to the <a href=\"https://www.iii.org/fact-statistic/facts-statistics-homeowners-and-renters-insurance\">Insurance Information Institute</a>, about 1 in 70 insured homes files a water damage or freezing claim each year, and those claims made up more than a fifth of all homeowners losses in 2024.</p>\n<h2>What counts as a plumbing emergency?</h2>\n<p>A plumbing emergency is a problem that's actively damaging your home, putting your health or safety at risk, or leaving you without usable water, and that will get worse if you wait. Water you can't stop, sewage coming up, a leaking water heater and a gas smell all qualify. A single slow drain usually doesn't.</p>\n<p>Time is the real enemy. The <a href=\"https://www.epa.gov/mold/brief-guide-mold-moisture-and-your-home\">EPA says to dry water-damaged areas within 24 to 48 hours</a> to prevent mold.</p>\n<p>Your gut is usually right, too. When people call us about one of the five signs below, most of them end up booking a visit: about two-thirds of burst-pipe callers and up to 84% of ceiling-leak callers in our recent recorded calls.</p>\n<h2>1. Is water spraying from a pipe you can't shut off?</h2>\n<p>If water is spraying, pouring or pooling and closing the fixture's valve doesn't stop it, you have a plumbing emergency. Shut off your main water valve right away, then call a plumber. Stopping the water limits the damage, but the pipe still needs a real repair before you turn it back on.</p>\n<p>This is when knowing how to <a href=\"/knowledge-hub/how-to-find-and-use-your-shutoff-valve\">find your main shutoff valve</a> pays off.</p>\n<p>Burst pipes aren't just a winter thing. In the past year, our techs handled 212 jobs that started with a burst or broken pipe. The biggest share (42%) were leak repairs, while about 27% were frozen or burst pipes. Corrosion, age, failed fittings and high pressure are all part of <a href=\"/knowledge-hub/what-causes-pipes-to-burst\">what makes pipes burst</a>.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/5-signs/leak-repair-23.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Corroded copper pipe joints between floor joists, a common source of plumbing emergencies\"></figure>\n<p><em>From one of our jobs: heavy green and blue corrosion at the joints of copper pipes between the joists.</em></p>\n<p>Winter raises the stakes. <a href=\"https://www.statefarm.com/newsroom/news-releases/winter-water-woes\">State Farm paid more than $628 million in frozen pipe claims</a> from 2024 through June 2025, and Illinois had the highest total claim costs of any state. If a faucet gives you only a trickle on a cold day, a pipe may be frozen. The <a href=\"https://www.redcross.org/get-help/how-to-prepare-for-emergencies/types-of-emergencies/winter-storm/frozen-pipes.html\">American Red Cross</a> says to call a licensed plumber if you can't find, reach or thaw the frozen section, and never to use an open flame.</p>\n<p><strong>The 90-second answers:</strong> A pipe just burst. What do I do right now? and How do I keep my pipes from freezing this winter?</p>\n<h2>2. Is there a wet spot or drip on your ceiling?</h2>\n<p>Yes, water coming through a ceiling is a plumbing emergency, even if it's just a slow drip. It means water has already traveled through the floor above and is sitting in the space between. Stop using the fixtures upstairs, keep away from any light fixtures in the wet area and call a plumber.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/5-signs/leak-repair-31.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Circular water stain on a drywall ceiling near recessed lights, an early sign of a plumbing emergency\"></figure>\n<p><em>From one of our jobs: a round water stain spreading across a drywall ceiling between recessed lights.</em></p>\n<p>This is the most common emergency on this list. Our techs handled 486 ceiling-leak jobs in the past year. About half were leaks in the water lines themselves, but roughly 1 in 5 traced back to a toilet or a drain pipe upstairs. That's why the source isn't always right above the stain.</p>\n<p>A sagging spot means water has been pooling for a while, so don't wait on it.</p>\n<p><strong>The 90-second answer:</strong> Water dripping from the ceiling: what now?</p>\n<h2>3. Is your basement floor drain backing up?</h2>\n<p>Water or sewage coming up through a basement floor drain is a plumbing emergency. Most of the time it means the main sewer line is blocked, so every flush, shower or load of laundry pushes more wastewater into your basement. Stop using water everywhere in the house and call a plumber.</p>\n<p>Backed-up water isn't just messy. The <a href=\"https://vdh.virginia.gov/content/uploads/sites/196/2024/07/Sewage_Backup_Fact_Sheet.pdf\">Virginia Department of Health</a> warns that sewage carries bacteria, viruses and other germs that can cause stomach illness and skin problems. Keep kids and pets away, and don't touch it with bare hands.</p>\n<p>Here's the reassuring part from our records. Of the 229 floor drain jobs our techs handled in the past year, about two out of three were solved by rodding the main line or cleaning an inside drain. Only 8% needed the line relined. If you've noticed gurgling or slow drains before, read up on the <a href=\"/knowledge-hub/is-your-main-sewer-line-blocked\">signs of a blocked main sewer line</a>.</p>\n<p><strong>The 90-second answer:</strong> Water coming up from your basement floor drain?</p>\n<h2>4. Is your water heater leaking or releasing water?</h2>\n<p>A water heater holds a lot of very hot water under pressure. When water shows up where it shouldn't, it's time to act:</p>\n<ul>\n<li><strong>Water pooling around the base.</strong> It could be a fitting or a failing tank. It won't fix itself.</li>\n<li><strong>Water coming out of the relief valve pipe.</strong> The temperature and pressure (T&amp;P) valve is a safety part. According to <a href=\"https://www.watts.com/resources/references-tools/t-and-p-relief-valves\">Watts, residential T&amp;P valves open at 150 psi or 210°F</a>, and no water should come out during normal use. If it's discharging, something needs a pro's attention. Never cap or plug that pipe.</li>\n<li><strong>A gas smell near a gas water heater.</strong> Treat it as a gas leak and go straight to sign 5.</li>\n</ul>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/5-signs/emergency-plumbing-05.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Tank water heater with its vent pipe in a basement, a common spot for plumbing emergencies\"></figure>\n<p><em>From one of our jobs: a tank water heater and its vent in a basement.</em></p>\n<p>A leak doesn't always mean a new water heater. Our techs handled 318 leaking water heater jobs in the past year, and more than 4 in 10 ended with a <a href=\"/water-heater-repair\">water heater repair</a>, not a replacement. When a tank itself has rusted through, though, replacement is the only safe fix.</p>\n<p><strong>The 90-second answer:</strong> <a href=\"/knowledge-hub/water-heater-leaking-bottom\">Water heater leaking from the bottom?</a></p>\n<h2>5. Is there a rotten egg smell in your home?</h2>\n<p>If you smell gas, leave the house first and call your gas company or 911 from outside. Don't flip switches, use your phone indoors or light anything. Natural gas has an added rotten egg smell so you can catch a leak. A plumber comes after the utility says your home is safe.</p>\n<p>The <a href=\"https://primis.phmsa.dot.gov/stakeholder-comms/emergencyresponse\">U.S. Pipeline and Hazardous Materials Safety Administration</a> says to leave the area and call 911 from a spot well away from the leak. The <a href=\"https://www.puc.pa.gov/pipeline-safety/gas-emergencies/\">Pennsylvania Public Utility Commission</a> adds: call your gas utility too, and don't go back inside until gas company or emergency crews tell you it's safe.</p>\n<p>Sewer gas can smell similar. <a href=\"https://www.cdc.gov/niosh/topics/hydrogensulfide/default.html\">CDC's NIOSH</a> describes hydrogen sulfide, the gas behind sewer smells, as a strong rotten egg odor. You can't safely tell them apart by nose, so treat it as natural gas.</p>\n<p>We take gas calls seriously, and we're honest about what we find. Of the 295 gas smell jobs our techs handled in the past year, about 75% needed <a href=\"/gas-lines\">gas line repair</a> or other gas line work. The other 25% turned out to need no repair at all. That's a good outcome, not a wasted call.</p>\n<p><strong>The 90-second answer:</strong> I smell gas. What should I do?</p>\n<h2>What should you do while you wait for an emergency plumber?</h2>\n<p>Stop the water, then make the area safe. Close the fixture valve or the main shutoff, stay away from water near outlets or wiring, and stop using drains. Then move valuables, soak up clean water and take photos for your insurance company before you clean up.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/5-signs/emergency-plumbing-40.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Open basement ceiling with water pipes and yellow-handled shutoff valves\"></figure>\n<p><em>From one of our jobs: an open basement ceiling with several water lines and yellow-handled shutoff valves.</em></p>\n<p>Here's a quick checklist:</p>\n<ul>\n<li><strong>Stop the source.</strong> Use the valve under the sink or behind the toilet. If there isn't one, or it won't turn, close the main.</li>\n<li><strong>Be careful with electricity.</strong> The <a href=\"https://vdh.virginia.gov/content/uploads/sites/196/2024/07/Sewage_Backup_Fact_Sheet.pdf\">Virginia Department of Health</a> advises turning off power if there's standing water, but only if you can reach the breaker from a dry spot.</li>\n<li><strong>Stop using water.</strong> No flushing, showers, dishwasher or laundry until the problem is fixed.</li>\n<li><strong>Skip chemical drain cleaners.</strong> They won't clear a main line and they make the water dangerous for whoever works in it.</li>\n<li><strong>Document everything.</strong> Photos and video first, cleanup second. Then call your insurance company.</li>\n</ul>\n<h2>What happens when the emergency plumber arrives?</h2>\n<p>A good emergency plumber finds the source first, explains it in plain terms and gives you options with a price before any work starts. The first goal is to stop the damage and make your home safe. The permanent repair can happen right away or be scheduled.</p>\n<figure class=\"art-fig\"><img src=\"/images/knowledge-hub/5-signs/leak-repair-25.webp\" loading=\"lazy\" loading=\"lazy\" decoding=\"async\" alt=\"Opened ceiling showing copper water pipes and joists with water damage\"></figure>\n<p><em>From one of our jobs: an opened ceiling showing copper water lines and water-damaged joists.</em></p>\n<p>That might mean opening a small section of ceiling or running a camera down a drain. And sometimes the honest answer is that nothing needs fixing. Across these emergencies, a real share of our visits end with a diagnosis and no repair: about 1 in 5 ceiling leak calls and 1 in 4 gas smell calls last year. We'd rather tell you that than sell you something you don't need.</p>\n<p>Our <a href=\"/emergency-plumbing\">24/7 emergency plumbing</a> team works nights, weekends and holidays, and you'll get a flat rate before any work begins.</p>\n<h2>Which plumbing problems can wait until morning?</h2>\n<p>If nothing is getting wet, nobody's at risk and you still have working water, it can usually wait for a scheduled visit. That covers one slow drain, a toilet that a plunger clears, a dripping faucet, a running toilet or low pressure at one fixture.</p>\n<p>Just don't let them slide. The <a href=\"https://www.epa.gov/watersense/fix-leak-week\">EPA's WaterSense program</a> says a faucet dripping once per second wastes more than 3,000 gallons a year. And if one slow drain turns into several, that's an early warning for sign 3.</p>\n<h2>Not sure if it's a plumbing emergency?</h2>\n<p>Water you can't stop, water from above, water coming up from below, a leaking water heater and a gas smell all mean act now. Gas means get out first, then call. For the rest, shut off the water, stay safe and call an emergency plumber.</p>\n<p>On the fence? Call us anyway. We'll tell you straight if it can wait until morning. Members of our <a href=\"/no-drip-club\">No Drip Club</a> get regular checkups that catch small problems before they become emergencies.</p>",
+   "image": "/images/knowledge-hub/5-signs/hero.webp",
+   "metaTitle": "5 Signs You’re Dealing with a Plumbing Emergency",
+   "metaDescription": "How to tell a true plumbing emergency from a problem that can wait until morning, and what to do in the first few minutes.",
+   "terms": {
+    "primary": "emergency",
+    "secondary": [
+     "seasonal"
+    ],
+    "locations": []
+   },
+   "related": [
+    "prepare-your-home-plumbing-for-the-chicago-cold-snap",
+    "pipe-insulation-101",
+    "how-to-find-and-use-your-shutoff-valve"
+   ],
+   "v2": {
+    "dek": "How to tell a true plumbing emergency from a problem that can wait until morning, and what to do in the first few minutes.",
+    "byline_name": "",
+    "image_alt": "Water stain on a living room ceiling dripping into a bucket on a hardwood floor",
+    "image_caption": "",
+    "takeaways": [
+     "If you smell gas, leave the house now and call your gas company or 911 from outside. For everything else, a plumbing emergency is any problem that's damaging your home, risking your health or leaving you without water. The five signs we see most: water you can't shut off, a wet or dripping ceiling, a floor drain backing up, a leaking water heater and a gas smell. Shut off the water, stay safe and call an emergency plumber."
+    ],
+    "office": "",
+    "service_area": "",
+    "service_area_label": "",
+    "faqs": [
+     {
+      "q": "When should I call an emergency plumber instead of waiting?",
+      "a": "Call right away if the problem is damaging your home, putting anyone's health or safety at risk or leaving you without water, and it will get worse if you wait. That includes water you can't shut off, a wet ceiling, a backed-up floor drain and a leaking water heater. A single slow drain or dripping faucet can usually wait for a scheduled visit."
+     },
+     {
+      "q": "Is a clogged toilet a plumbing emergency?",
+      "a": "Usually not. If only one toilet is clogged and a plunger clears it, you can handle it yourself or book a visit. It becomes an emergency when the toilet keeps overflowing, or when other drains or the basement floor drain back up at the same time, since that points to a blocked main sewer line."
+     },
+     {
+      "q": "Should I call a plumber or the gas company if I smell gas?",
+      "a": "Call the gas company or 911 first, from outside the house. The U.S. Pipeline and Hazardous Materials Safety Administration advises leaving the area and calling from a spot well away from the leak. Once the utility says your home is safe, a licensed plumber can find and repair the problem in your gas line."
+     },
+     {
+      "q": "What's the most common plumbing emergency?",
+      "a": "In our job records, water coming through a ceiling is the most common of the five signs: our techs handled 486 of those jobs in the past year. About half were leaks in water lines, and about 1 in 5 came from a toilet or drain pipe on the floor above."
+     },
+     {
+      "q": "How do I find my main water shutoff valve?",
+      "a": "It's usually where the water line enters your home, often in the basement, a utility room or near the water meter. Some homes have it in a crawlspace. Turn it clockwise to close it, and find it now, before you ever need it."
+     }
+    ],
+    "components": [],
+    "eyebrow_detail": "Know the signs",
+    "toc_labels": [
+     {
+      "heading": "What counts as a plumbing emergency?",
+      "label": "What counts as an emergency"
+     },
+     {
+      "heading": "1. Is water spraying from a pipe you can't shut off?",
+      "label": "1. A spraying pipe"
+     },
+     {
+      "heading": "2. Is there a wet spot or drip on your ceiling?",
+      "label": "2. A ceiling leak"
+     },
+     {
+      "heading": "3. Is your basement floor drain backing up?",
+      "label": "3. A floor drain backup"
+     },
+     {
+      "heading": "4. Is your water heater leaking or releasing water?",
+      "label": "4. A leaking water heater"
+     },
+     {
+      "heading": "5. Is there a rotten egg smell in your home?",
+      "label": "5. A rotten egg smell"
+     },
+     {
+      "heading": "What should you do while you wait for an emergency plumber?",
+      "label": "While you wait"
+     },
+     {
+      "heading": "What happens when the emergency plumber arrives?",
+      "label": "When the plumber arrives"
+     },
+     {
+      "heading": "Which plumbing problems can wait until morning?",
+      "label": "What can wait"
+     },
+     {
+      "heading": "Not sure if it's a plumbing emergency?",
+      "label": "Not sure?"
+     }
+    ],
+    "reviews": [
+     {
+      "quote": "Broken toilet, shutoff valves too corroded to turn, and water dripping through the ceiling… had someone at my door within two hours. Anthony arrived first, stopped the ceiling leak by shutting off the water.",
+      "author": "Jill W. · Ravenswood · Google review, Aug 2026",
+      "stars": 5
+     },
+     {
+      "quote": "During the freezing cold, I had a burst pipe in my basement… It was an emergency situation and he was at my house almost immediately. He found the damaged pipe, fixed it…",
+      "author": "Debra N. · Northbrook · Google review, Aug 2026",
+      "stars": 5
+     },
+     {
+      "quote": "Checked around in Blanton had the fastest response by far in this emergency no hot water situation.",
+      "author": "Jeffrey K. · Ravenswood · Google review, Jul 2026",
+      "stars": 5
+     }
+    ]
+   },
+   "notes": {
+    "unlinked": [
+     "SA-53: A pipe just burst. What do I do right now?",
+     "SA-34: How do I keep my pipes from freezing this winter?",
+     "SA-14: Water dripping from the ceiling: what now?",
+     "SA-15: Water coming up from your basement floor drain?",
+     "SA-48: I smell gas. What should I do?"
+    ]
+   }
+  },
+  {
+   "slug": "water-heater-leaking-bottom",
+   "create": true,
+   "template": "sa-watch",
+   "source": "water-heater-leaking-bottom.html",
+   "title": "My Water Heater Is Leaking From the Bottom. Do I Need a New One?",
+   "excerpt": "Water pooling under your water heater? We looked at 318 of our own jobs to see what people really needed, a repair or a new heater.",
+   "body": "",
+   "image": "/images/knowledge-hub/water-heater-leaking-bottom/thumb.webp",
+   "metaTitle": "Water Heater Leaking From the Bottom: Repair or Replace?",
+   "metaDescription": "We reviewed 318 jobs with a water heater leaking from the bottom. A repair was the most common fix. See where leaks start and when you need a new one.",
+   "terms": {
+    "primary": "straight-answers",
+    "secondary": [
+     "water-heaters"
+    ],
+    "locations": []
+   },
+   "related": [],
+   "thumbSource": "sa-water-heater-leaking.webp",
+   "v2": {
+    "dek": "",
+    "byline_name": "",
+    "image_alt": "",
+    "image_caption": "",
+    "takeaways": [],
+    "office": "",
+    "service_area": "",
+    "service_area_label": "",
+    "components": [],
+    "faqs": [
+     {
+      "q": "Why does someone need to come out if I already know I need a new one?",
+      "a": "A tech checks where the leak really starts, plus the size, venting and gas line, so the quote fits your home. In our data, a repair was the most common result, not a new heater."
+     },
+     {
+      "q": "What affects the cost to fix or replace it?",
+      "a": "It depends on whether it's a repair or a new heater, the tank size and fuel, tank or tankless, any venting or gas line changes, and how easy the heater is to reach. We give you an upfront price after we see it."
+     },
+     {
+      "q": "Can you come tonight? We have no hot water.",
+      "a": "Call us and our team will tell you the soonest opening we have. Until then, if you can reach it safely, close the cold-water shutoff above the heater and stay clear of wet electrical equipment."
+     }
+    ],
+    "sa": {
+     "video_id": "ylYH4Z9W-i4",
+     "upload_date": "2026-12-09T09:19",
+     "duration": 94,
+     "badge": "70+ calls in 6 weeks",
+     "short_title": "Water Heater Leaking From the Bottom",
+     "category_label": "Water Heaters",
+     "category_url": "",
+     "short_answer": "<strong>Not always.</strong> A leak through the tank wall usually means a new heater, but water at the bottom often comes from the drain valve, a fitting or the relief valve pipe, and those can be fixed. In our jobs, a repair was the most common outcome, so find the source before you replace anything.",
+     "data_source": "318 J. Blanton jobs where this problem came up, November 2025 to October 2026.",
+     "bars": [
+      {
+       "label": "Valve repair or replacement",
+       "pct": 1
+      },
+      {
+       "label": "New tankless water heater",
+       "pct": 9
+      },
+      {
+       "label": "Diagnosed, no repair billed",
+       "pct": 11
+      },
+      {
+       "label": "New tank water heater",
+       "pct": 37
+      },
+      {
+       "label": "Water heater repair",
+       "pct": 42
+      }
+     ],
+     "data_takeaways": [
+      "A puddle under the heater doesn't always mean the tank is done.",
+      "Leaks from valves, fittings and the relief valve pipe are often repairable.",
+      "A leak through the tank wall usually means it's time for a new heater."
+     ],
+     "chapters": [
+      {
+       "t": 0,
+       "label": "The question"
+      },
+      {
+       "t": 10,
+       "label": "The short answer"
+      },
+      {
+       "t": 20,
+       "label": "What 318 jobs show"
+      },
+      {
+       "t": 50,
+       "label": "Where we look first"
+      },
+      {
+       "t": 64,
+       "label": "When you need a new heater"
+      },
+      {
+       "t": 74,
+       "label": "What to do right now"
+      }
+     ],
+     "when_to_call": [
+      "The water is coming from the tank body or from under the tank",
+      "You can't tell where the leak starts",
+      "The relief valve or its discharge pipe is dripping or letting out water",
+      "The leak keeps coming back after you wipe it up",
+      "You have no hot water along with the leak"
+     ],
+     "cta_heading": "Need help with a leaking water heater?",
+     "cta_text": "We'll find where the water starts and give you an upfront price before any work begins.",
+     "cta_button_label": "Water heater repair",
+     "cta_url": "/water-heater-repair",
+     "job_text": "On this job from October 2026, the tank itself had failed. Our team removed the old heater and installed a new 50-gallon natural gas water heater.",
+     "job_photos": [
+      {
+       "url": "/images/knowledge-hub/water-heater-leaking-bottom/job-1.webp",
+       "alt": "New tank water heater installed in a basement, with its expansion tank"
+      },
+      {
+       "url": "/images/knowledge-hub/water-heater-leaking-bottom/job-2.webp",
+       "alt": "Water on the floor around the base of a leaking tank water heater"
+      },
+      {
+       "url": "/images/knowledge-hub/water-heater-leaking-bottom/job-3.webp",
+       "alt": "Bottom of a tank water heater, where the drain valve and fittings sit"
+      }
+     ],
+     "reviews": [
+      {
+       "quote": "Our water heater was leaking and we needed a replacement. We were able to get an appointment first thing the next day. Ty was our plumber and was fantastic. He made sure to explain what he was doing and was very efficient!",
+       "author": "Carolyn A. · Ravenswood · Apr 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "Clayton installed a sump pump and repaired a hot water heater leak. He completed the work in a timely manner, explained his work, and cleaned up everything!",
+       "author": "Patti K. · McHenry · Jun 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "Ty, Tyler and Alex were all fantastic in helping deal with an emergency leak situation in my condo!",
+       "author": "Farren B. · Arlington Heights · Oct 2026",
+       "avatar": ""
+      }
+     ],
+     "transcript": [
+      {
+       "t": 0,
+       "text": "My water heater is leaking from the bottom. Do I need a new one?"
+      },
+      {
+       "t": 3,
+       "text": "Our call center logged 78 calls about it. From J. Blanton Plumbing, this is Straight Answers."
+      },
+      {
+       "t": 10,
+       "text": "A leaking tank usually needs replacing. A leaking valve or fitting may be repairable."
+      },
+      {
+       "t": 15,
+       "text": "Finding the source can save you from replacing a heater that only needs a repair."
+      },
+      {
+       "t": 20,
+       "text": "We checked 318 completed jobs where the notes mentioned this problem."
+      },
+      {
+       "t": 25,
+       "text": "4 were coded as valve work and 28 ended with a new tankless heater."
+      },
+      {
+       "t": 30,
+       "text": "In 35 we diagnosed the issue and billed no repair. A new tank heater was the outcome on 116 jobs."
+      },
+      {
+       "t": 38,
+       "text": "The most common outcome was water heater repair at 135. Here's what one customer wrote after we helped with a water heater leak."
+      },
+      {
+       "t": 50,
+       "text": "Where do we look first? Water can run down from a loose connection at the top."
+      },
+      {
+       "t": 55,
+       "text": "A worn drain valve can drip right where the tank meets the floor."
+      },
+      {
+       "t": 58,
+       "text": "Water can come out of this pipe when the relief valve opens. A plumber can check why it opened."
+      },
+      {
+       "t": 64,
+       "text": "When is a repair off the table? A leak through the tank wall usually means replacement."
+      },
+      {
+       "t": 70,
+       "text": "On this job our crew found a failed tank. We installed a new tank water heater."
+      },
+      {
+       "t": 74,
+       "text": "If you can reach it safely, close the cold-water shutoff above the heater. Stay clear of wet electrical equipment."
+      },
+      {
+       "t": 81,
+       "text": "A plumber can trace that puddle to its source and tell you what actually needs fixing."
+      },
+      {
+       "t": 86,
+       "text": "That's the straight answer. Book water heater service at jblantonplumbing.com."
+      }
+     ],
+     "more": [
+      "sewer-pipe-repair-without-digging",
+      "basement-floods-heavy-rain",
+      "tree-roots-sewer-backup"
+     ]
+    }
+   },
+   "notes": {}
+  },
+  {
+   "slug": "sewer-pipe-repair-without-digging",
+   "create": true,
+   "template": "sa-watch",
+   "source": "sewer-pipe-repair-without-digging.html",
+   "title": "Can You Fix My Sewer Pipe Without Digging Up My Yard?",
+   "excerpt": "We looked at 716 J. Blanton jobs where sewer lining came up. Lining was the fix in 47% of them, and drain cleaning or rodding solved 35%. Here's how lining works and when it can't fix the pipe.",
+   "body": "",
+   "image": "/images/knowledge-hub/sewer-pipe-repair-without-digging/thumb.webp",
+   "metaTitle": "Sewer Pipe Repair Without Digging: When Lining Works",
+   "metaDescription": "We looked at 716 jobs where sewer lining came up. 47% needed a liner, but 35% were solved with drain cleaning or rodding. See when lining works.",
+   "terms": {
+    "primary": "straight-answers",
+    "secondary": [
+     "sewers"
+    ],
+    "locations": []
+   },
+   "related": [],
+   "thumbSource": "sa-trenchless-sewer-repair.webp",
+   "v2": {
+    "dek": "",
+    "byline_name": "",
+    "image_alt": "",
+    "image_caption": "",
+    "takeaways": [],
+    "office": "",
+    "service_area": "",
+    "service_area_label": "",
+    "components": [],
+    "faqs": [
+     {
+      "q": "How do you know if my pipe can be lined?",
+      "a": "We run a camera through the line first. If the pipe still holds its shape, it can usually be lined. If a section has collapsed or has a deep sag, called a belly, a liner would follow that shape, so that part may still need to be dug up."
+     },
+     {
+      "q": "What affects the cost of sewer lining?",
+      "a": "It depends on the length of the line, the pipe size, how much root and buildup has to be cleared first, how many side connections need to be reopened and how easy it is to reach the line. We give you an upfront price after we see it."
+     },
+     {
+      "q": "Do I really need lining, or will cleaning fix it?",
+      "a": "Sometimes cleaning is enough. In our data, 35% of the jobs where lining came up were solved with inside drain cleaning or main sewer rodding. The camera inspection shows which one your line needs."
+     }
+    ],
+    "sa": {
+     "video_id": "nobS5pEheUk",
+     "upload_date": "2026-12-09T09:29",
+     "duration": 108,
+     "badge": "Asked 140+ times",
+     "short_title": "Sewer Pipe Repair Without Digging",
+     "category_label": "Sewer Pipes & Repair",
+     "category_url": "",
+     "short_answer": "<strong>Yes,</strong> if a camera inspection shows your pipe still holds its shape, we can line it without tearing up your yard. But lining isn't always needed: in 35% of the jobs where it came up, drain cleaning or rodding did the job. A collapsed section or a deep sag may still need to be dug up.",
+     "data_source": "716 J. Blanton jobs where this problem came up, November 2025 to October 2026.",
+     "bars": [
+      {
+       "label": "Inside drain cleaning",
+       "pct": 13
+      },
+      {
+       "label": "Main sewer rodding",
+       "pct": 22
+      },
+      {
+       "label": "Sewer lining",
+       "pct": 47
+      },
+      {
+       "label": "Other",
+       "pct": 18
+      }
+     ],
+     "data_takeaways": [
+      "Lining was the fix in about half of these jobs, not all of them.",
+      "In 1 out of 3 jobs, cleaning or rodding the line was enough.",
+      "A camera inspection is how we tell which fix your pipe needs."
+     ],
+     "chapters": [
+      {
+       "t": 0,
+       "label": "The question"
+      },
+      {
+       "t": 14,
+       "label": "The short answer"
+      },
+      {
+       "t": 25,
+       "label": "What 716 jobs needed"
+      },
+      {
+       "t": 45,
+       "label": "How sewer lining works"
+      },
+      {
+       "t": 77,
+       "label": "When lining isn't the answer"
+      },
+      {
+       "t": 90,
+       "label": "Start with a camera inspection"
+      }
+     ],
+     "when_to_call": [
+      "Drains all over the house are slow at the same time",
+      "A floor drain backs up, especially when you run the washer or shower",
+      "You hear gurgling from drains or toilets after water runs elsewhere",
+      "You've had the line cleared before and the backup came back",
+      "You notice sewage odor in the basement or yard"
+     ],
+     "cta_heading": "Need help with your sewer line?",
+     "cta_text": "We start with a camera, show you what's inside the pipe and give you an upfront price before any work begins.",
+     "cta_button_label": "Sewer line repair",
+     "cta_url": "/sewer-repair",
+     "job_text": "On this lining job, our crew set up at an access point to the sewer line and installed a liner inside the old pipe, without digging up the yard.",
+     "job_photos": [
+      {
+       "url": "/images/knowledge-hub/sewer-pipe-repair-without-digging/job-1.webp",
+       "alt": "Sewer lining equipment set up in a front yard, next to the access point to the sewer line"
+      },
+      {
+       "url": "/images/knowledge-hub/sewer-pipe-repair-without-digging/job-2.webp",
+       "alt": "Outdoor cleanout next to a home, used to reach the sewer line"
+      },
+      {
+       "url": "/images/knowledge-hub/sewer-pipe-repair-without-digging/job-3.webp",
+       "alt": "Camera view inside a sewer pipe after lining"
+      }
+     ],
+     "reviews": [
+      {
+       "quote": "Jose Abila took the time to verify that my sewer line was clean. He did a great job installing the liner in my sewer line.",
+       "author": "Fatima M. · Evanston · Sep 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "Brendan and Jacob did a great job installing our sewer liner. They were on-time, thoroughly explained everything and made sure I didn't have any questions. Happy to have peace of mind with our aging sewer.",
+       "author": "Dan C. · Ravenswood · Feb 2024",
+       "avatar": ""
+      },
+      {
+       "quote": "I had old cast iron pipes de-scaled and a liner installed. The team was fast, courteous and did a great job!",
+       "author": "Kathy C. · Evanston · Oct 2026",
+       "avatar": ""
+      }
+     ],
+     "transcript": [
+      {
+       "t": 0,
+       "text": "Can you fix my sewer pipe without digging up my yard? Homeowners asked our call center that exact question more than 140 times in the past year."
+      },
+      {
+       "t": 8,
+       "text": "Most companies answer it with a sales pitch. Here you get Straight Answers from J. Blanton Plumbing."
+      },
+      {
+       "t": 14,
+       "text": "The short answer: yes. If a camera inspection shows your pipe still holds its shape, we can line it without tearing up your yard. But here's the good news: often a simpler, cheaper fix does the job."
+      },
+      {
+       "t": 25,
+       "text": "We looked at real data from 716 jobs in the past year where sewer lining came up."
+      },
+      {
+       "t": 31,
+       "text": "Here's what those homes actually needed. 13% just needed an inside drain cleaned."
+      },
+      {
+       "t": 36,
+       "text": "22% needed the main sewer line rodded. And 47% needed sewer lining."
+      },
+      {
+       "t": 41,
+       "text": "Here's what one homeowner said after their lining job. Here's how lining works step by step."
+      },
+      {
+       "t": 47,
+       "text": "Step one, we check the pipe with a camera and confirm lining is the right fix."
+      },
+      {
+       "t": 51,
+       "text": "Step two, we jet out roots and buildup, then measure the pipe so the liner fits."
+      },
+      {
+       "t": 56,
+       "text": "Step three, a resin-soaked liner goes into a cleanout, turns inside out as it moves down the pipe and hardens in place."
+      },
+      {
+       "t": 63,
+       "text": "That's your new pipe inside the old one. Here's the setup from one of our sewer lining jobs."
+      },
+      {
+       "t": 68,
+       "text": "The crew sets up around an access point to reach the sewer line."
+      },
+      {
+       "t": 71,
+       "text": "Step four, we reopen any side connections and run the camera one last time to check the lined pipe."
+      },
+      {
+       "t": 77,
+       "text": "So when is lining not the answer? When a section has collapsed or has a bad sag, called a belly, a liner follows the old pipe shape so it can't fix those."
+      },
+      {
+       "t": 86,
+       "text": "That section may still need to be dug up. Cleaning, rodding, lining or digging?"
+      },
+      {
+       "t": 90,
+       "text": "The only way to know is to look inside. If you have slow drains or a floor drain that backs up, start with a camera inspection."
+      },
+      {
+       "t": 97,
+       "text": "That way you only pay for the fix you actually need. That's the straight answer."
+      },
+      {
+       "t": 102,
+       "text": "Book your camera inspection and repair estimate at jblantonplumbing.com."
+      }
+     ],
+     "more": [
+      "basement-floods-heavy-rain",
+      "water-heater-leaking-bottom",
+      "tree-roots-sewer-backup"
+     ]
+    }
+   },
+   "notes": {}
+  },
+  {
+   "slug": "tree-roots-sewer-backup",
+   "create": true,
+   "template": "sa-watch",
+   "source": "tree-roots-sewer-backup.html",
+   "title": "Are Tree Roots Why My Sewer Backs Up Every Year?",
+   "excerpt": "Tree roots in your sewer line can back up your basement year after year. We looked at 333 of our own jobs to show what homeowners actually needed.",
+   "body": "",
+   "image": "/images/knowledge-hub/tree-roots-sewer-backup/thumb.webp",
+   "metaTitle": "Tree Roots in Your Sewer Line: Why Backups Keep Coming Back",
+   "metaDescription": "Roots came up in 333 of our sewer jobs. Rodding was the most common fix, but roots can return through the same gap. See when lining can stop it.",
+   "terms": {
+    "primary": "straight-answers",
+    "secondary": [
+     "sewers"
+    ],
+    "locations": []
+   },
+   "related": [],
+   "thumbSource": "sa-tree-roots-sewer.webp",
+   "v2": {
+    "dek": "",
+    "byline_name": "",
+    "image_alt": "",
+    "image_caption": "",
+    "takeaways": [],
+    "office": "",
+    "service_area": "",
+    "service_area_label": "",
+    "components": [],
+    "faqs": [
+     {
+      "q": "Will the roots come back after you clear them?",
+      "a": "They can. Rodding trims the roots so water flows again, but the gap they came through is still there. That's why backups from roots often come back on a schedule. A camera inspection shows where they're getting in and whether that section can be lined."
+     },
+     {
+      "q": "Do I have to cut down my tree?",
+      "a": "Usually not. Roots get in through a gap or a joint in the pipe. Clearing the line restores flow, and sealing the gap with a liner, if the pipe can be lined, stops new roots from getting in at that spot."
+     },
+     {
+      "q": "What affects the cost of fixing a root problem?",
+      "a": "It depends on how far the roots go, the length and condition of the line, whether it needs rodding, jetting, lining or a spot repair, and how easy it is to reach the cleanout. We give you an upfront price after we see it."
+     }
+    ],
+    "sa": {
+     "video_id": "ua7UnjaHMpk",
+     "upload_date": "2026-12-09T09:34",
+     "duration": 91,
+     "badge": "130+ calls in 6 weeks",
+     "short_title": "Tree Roots and Sewer Backups",
+     "category_label": "Sewer Backups & Main Line",
+     "category_url": "",
+     "short_answer": "<strong>Yes,</strong> roots can cause repeat sewer backups. They get in through a gap in the pipe, grow, narrow the opening and catch debris. Rodding clears them, but it leaves the gap they came through, so they can grow back. If the pipe can be lined, a liner can seal that gap from the inside.",
+     "data_source": "333 J. Blanton jobs where this problem came up, November 2025 to October 2026.",
+     "bars": [
+      {
+       "label": "Spot repair",
+       "pct": 6
+      },
+      {
+       "label": "Hydro jetting",
+       "pct": 6
+      },
+      {
+       "label": "Camera only",
+       "pct": 6
+      },
+      {
+       "label": "Diagnosed, no repair billed",
+       "pct": 7
+      },
+      {
+       "label": "Inside drain cleaning",
+       "pct": 17
+      },
+      {
+       "label": "Sewer lining",
+       "pct": 20
+      },
+      {
+       "label": "Main sewer rodding",
+       "pct": 37
+      },
+      {
+       "label": "Outcome not listed",
+       "pct": 1
+      }
+     ],
+     "data_takeaways": [
+      "Main sewer rodding was the most common fix for roots.",
+      "1 in 5 of these jobs ended with a liner to seal where roots get in.",
+      "Rodding clears the roots but not the gap, so backups can come back."
+     ],
+     "chapters": [
+      {
+       "t": 0,
+       "label": "Can roots cause repeat backups?"
+      },
+      {
+       "t": 17,
+       "label": "What 333 jobs needed"
+      },
+      {
+       "t": 49,
+       "label": "How we clear the roots"
+      },
+      {
+       "t": 64,
+       "label": "Why roots come back"
+      },
+      {
+       "t": 76,
+       "label": "Start with a camera inspection"
+      }
+     ],
+     "when_to_call": [
+      "Your sewer backs up around the same time every year",
+      "Several drains slow down or gurgle at once",
+      "Water or sewage comes up through a floor drain",
+      "You've had the line rodded before and the problem came back",
+      "You have large trees between the house and the street"
+     ],
+     "cta_heading": "Need help with roots in your sewer line?",
+     "cta_text": "We find where the roots are getting in, show you the camera footage and give you an upfront price before any work begins.",
+     "cta_button_label": "Sewer camera inspection",
+     "cta_url": "/sewer-camera-inspection",
+     "job_text": "On this job, our plumber cleared roots from the main line and showed the homeowner the camera views of the pipe before and after.",
+     "job_photos": [
+      {
+       "url": "/images/knowledge-hub/tree-roots-sewer-backup/job-1.webp",
+       "alt": "Camera view of tree roots growing into a sewer pipe"
+      },
+      {
+       "url": "/images/knowledge-hub/tree-roots-sewer-backup/job-2.webp",
+       "alt": "Outdoor sewer cleanout in a front lawn, used to reach the main line"
+      },
+      {
+       "url": "/images/knowledge-hub/tree-roots-sewer-backup/job-3.webp",
+       "alt": "Camera view of a sewer pipe after the roots were cleared"
+      }
+     ],
+     "reviews": [
+      {
+       "quote": "Stephen was very knowledgeable and informative. He used a scope to show me the before and after and answered all of my questions.",
+       "author": "Ty H. · Hinsdale · May 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "He was very transparent and allowed me to watch the video showing the condition of the pipes. He explained why the pipes were separating and allowing the tree roots to grow into the pipes. He didn't oversell any services.",
+       "author": "Amin V. · Ravenswood · Nov 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "I've been dealing with recurring sewer line issues since I bought my home, with roots causing clogs almost every year. … Emmanuel and Geo completed the sewer lining, and I couldn't be happier with their work.",
+       "author": "Ariana A. · Mokena · Sep 2026",
+       "avatar": ""
+      }
+     ],
+     "transcript": [
+      {
+       "t": 0,
+       "text": "Are tree roots why my sewer backs up every year? We logged 134 calls about this."
+      },
+      {
+       "t": 6,
+       "text": "This is Straight Answers from J. Blanton Plumbing. Yes, roots can cause repeat sewer backups."
+      },
+      {
+       "t": 11,
+       "text": "They can get in through a gap in the pipe. As they grow, they narrow the opening and can catch debris."
+      },
+      {
+       "t": 17,
+       "text": "We reviewed 333 completed jobs where roots came up in the job notes."
+      },
+      {
+       "t": 22,
+       "text": "Here's what those jobs needed. The records include spot repairs, jetting, camera inspections and diagnosis with no repair billed."
+      },
+      {
+       "t": 31,
+       "text": "55 jobs needed inside drain cleaning. 68 needed sewer lining."
+      },
+      {
+       "t": 37,
+       "text": "Main sewer rodding was the most common outcome at 124 jobs. After a main line clearing, one homeowner told us what the camera showed them."
+      },
+      {
+       "t": 49,
+       "text": "First, a plumber finds a cleanout to reach the sewer line. With rodding, a cutting head trims the roots back so water can flow again."
+      },
+      {
+       "t": 56,
+       "text": "A camera lets the plumber see the condition of the line. On that job, the plumber showed the homeowner the scope views."
+      },
+      {
+       "t": 64,
+       "text": "So why can roots come back? Clearing the line leaves the gap they came through."
+      },
+      {
+       "t": 68,
+       "text": "If the pipe can be lined, a liner can seal that gap from the inside."
+      },
+      {
+       "t": 72,
+       "text": "If sewage is coming up through a drain, stop running water in the house."
+      },
+      {
+       "t": 77,
+       "text": "If the backups keep happening, a camera inspection can show where roots are getting in and what can be done about it. That's the straight answer."
+      },
+      {
+       "t": 84,
+       "text": "Book a sewer camera inspection at jblantonplumbing.com."
+      }
+     ],
+     "more": [
+      "sewer-pipe-repair-without-digging",
+      "basement-floods-heavy-rain",
+      "water-heater-leaking-bottom"
+     ]
+    }
+   },
+   "notes": {}
+  },
+  {
+   "slug": "basement-floods-heavy-rain",
+   "create": true,
+   "template": "sa-watch",
+   "source": "basement-floods-heavy-rain.html",
+   "title": "Why Does My Basement Flood Every Time It Rains Hard?",
+   "excerpt": "Where the water comes in tells you what to check first: a drain backup, the foundation or runoff outside. We also break down 338 J. Blanton basement flooding jobs.",
+   "body": "",
+   "image": "/images/knowledge-hub/basement-floods-heavy-rain/thumb.webp",
+   "metaTitle": "Basement Floods When It Rains Hard? Start With the Entry Point",
+   "metaDescription": "We looked at 338 basement flooding jobs. Where the water comes in tells you what to check first: a drain backup, the foundation or runoff outside.",
+   "terms": {
+    "primary": "straight-answers",
+    "secondary": [
+     "emergency"
+    ],
+    "locations": []
+   },
+   "related": [],
+   "thumbSource": "sa-basement-flooding.webp",
+   "v2": {
+    "dek": "",
+    "byline_name": "",
+    "image_alt": "",
+    "image_caption": "",
+    "takeaways": [],
+    "office": "",
+    "service_area": "",
+    "service_area_label": "",
+    "components": [],
+    "faqs": [
+     {
+      "q": "Is it a plumbing problem or a foundation problem?",
+      "a": "It depends on where the water comes in. Water coming up through a floor drain, shower or toilet is a plumbing problem, usually a sewer or drain backup. Water seeping where the wall meets the floor points to drainage around the house and the sump pump, which we can check too."
+     },
+     {
+      "q": "Will cleaning the drain stop it from happening again?",
+      "a": "If a clog in your own line is the cause, clearing it can solve it. If heavy rain overloads the street sewer and pushes water back toward your house, or water comes in through the foundation, cleaning alone won't stop it. A camera inspection shows what's going on in your line."
+     },
+     {
+      "q": "My basement is flooding right now. What should I do?",
+      "a": "If water is coming up through a drain, stop using water in the house. Stay out of the flooded basement, especially near anything electrical. Then call us and our team will tell you the soonest opening we have."
+     }
+    ],
+    "sa": {
+     "video_id": "v_E4ibhaayA",
+     "upload_date": "2026-12-09T09:39",
+     "duration": 104,
+     "badge": "50 calls in 6 weeks",
+     "short_title": "Basement Floods in Heavy Rain",
+     "category_label": "Basement Flooding",
+     "category_url": "",
+     "short_answer": "<strong>Usually</strong> because heavy rain finds one of three ways in, and the entry point tells you which. Water coming up through a floor drain points to a sewer or drain backup. Water seeping where the wall meets the floor points to rain-soaked soil. Water spilling through a low window or door points to runoff outside.",
+     "data_source": "338 J. Blanton jobs where this problem came up, November 2025 to October 2026.",
+     "bars": [
+      {
+       "label": "Sewer lining",
+       "pct": 6
+      },
+      {
+       "label": "Sewer spot repair",
+       "pct": 6
+      },
+      {
+       "label": "Hydro jetting",
+       "pct": 7
+      },
+      {
+       "label": "Outcome not listed",
+       "pct": 9
+      },
+      {
+       "label": "New sump pump",
+       "pct": 14
+      },
+      {
+       "label": "Inside drain cleaning",
+       "pct": 15
+      },
+      {
+       "label": "Main sewer rodding",
+       "pct": 17
+      },
+      {
+       "label": "Diagnosed, no repair billed",
+       "pct": 26
+      }
+     ],
+     "data_takeaways": [
+      "No single fix covers basement flooding; the cause changes the job.",
+      "About 1 in 4 visits ended with a diagnosis and no repair billed.",
+      "Clearing a drain or the main line solved about a third of these jobs."
+     ],
+     "chapters": [
+      {
+       "t": 0,
+       "label": "The question"
+      },
+      {
+       "t": 12,
+       "label": "Water coming up through a drain"
+      },
+      {
+       "t": 24,
+       "label": "Through the foundation or a window"
+      },
+      {
+       "t": 34,
+       "label": "What 338 jobs show"
+      },
+      {
+       "t": 58,
+       "label": "A real job: a clogged downspout drain"
+      },
+      {
+       "t": 74,
+       "label": "When drain cleaning falls short"
+      },
+      {
+       "t": 85,
+       "label": "What to do right now"
+      }
+     ],
+     "when_to_call": [
+      "Water comes up through a floor drain, shower or toilet in the basement",
+      "The basement floods every time it rains hard, not just once",
+      "Your sump pump runs constantly, doesn't turn on or the pit overflows",
+      "Water seeps in where the wall meets the floor",
+      "A downspout or its drain pipe overflows during rain"
+     ],
+     "cta_heading": "Need help with a flooded basement?",
+     "cta_text": "We find where the water is getting in and give you an upfront price before any work begins.",
+     "cta_button_label": "Basement flooding",
+     "cta_url": "/basement-flooding",
+     "job_text": "On this job, the pipe that carried rainwater away from a downspout was clogged. Our technician cleared it with a mini-jetter, which sends high-pressure water through the pipe.",
+     "job_photos": [
+      {
+       "url": "/images/knowledge-hub/basement-floods-heavy-rain/job-1.webp",
+       "alt": "Basement floor drain next to the laundry area"
+      },
+      {
+       "url": "/images/knowledge-hub/basement-floods-heavy-rain/job-2.webp",
+       "alt": "Outdoor drain pipe opening that carries rainwater away from the house"
+      },
+      {
+       "url": "/images/knowledge-hub/basement-floods-heavy-rain/job-3.webp",
+       "alt": "Jetter hose fed into a drain pipe to clear a clog"
+      }
+     ],
+     "reviews": [
+      {
+       "quote": "This was my first experience with Blanton Plumbing. My technician Stephen was terrific. Very knowledgeable, skilled and helpful. Needed to solve a clogged downspout runoff line, which he did…",
+       "author": "Greg B. · Tinley Park · May 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "We were extremely nervous about the possibility of our basement flooding, but their quick response was absolutely PRICELESS! … He took the time to explain everything that needed to be done.",
+       "author": "Nicole C. · Naperville · Nov 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "Very extensive job digging out the old and outdated flood gate and replacing damaged pipe and installing a new flap. … They checked in to make sure I was kept informed about the work being completed.",
+       "author": "Sean M. · Highland Park · Dec 2026",
+       "avatar": ""
+      }
+     ],
+     "transcript": [
+      {
+       "t": 0,
+       "text": "Why does my basement flood every time it rains hard? Our team logged 50 calls about this."
+      },
+      {
+       "t": 6,
+       "text": "From J. Blanton Plumbing, this is Straight Answers. Where it comes in tells you what to check first."
+      },
+      {
+       "t": 12,
+       "text": "If it comes up through a floor drain or shower, suspect a sewer or drain backup."
+      },
+      {
+       "t": 17,
+       "text": "Heavy rain can overload the street sewer and push water back toward your house."
+      },
+      {
+       "t": 21,
+       "text": "A clog in your own line can cause a backup too. If it seeps in where the wall meets the floor, rain-soaked soil may be pushing water through a gap."
+      },
+      {
+       "t": 30,
+       "text": "If it spills through a low window or door, look for runoff collecting outside."
+      },
+      {
+       "t": 34,
+       "text": "We looked at 338 completed jobs where our notes mentioned this problem."
+      },
+      {
+       "t": 40,
+       "text": "Some jobs were classified as sewer lining, spot repair, or hydro jetting."
+      },
+      {
+       "t": 45,
+       "text": "The breakdown leaves 30 jobs unspecified. 26% had no repair billed, 17% were classified as main sewer rodding, and 15% as inside drain cleaning."
+      },
+      {
+       "t": 58,
+       "text": "On one job, the pipe that carried rainwater away from a downspout was clogged."
+      },
+      {
+       "t": 63,
+       "text": "A customer described what our technician cleared. On that job, we used a mini-jetter which sends high-pressure water through the pipe to clear a clog."
+      },
+      {
+       "t": 74,
+       "text": "When would clearing a drain leave the problem unsolved? If water seeps through the foundation, have the drainage and sump pump checked."
+      },
+      {
+       "t": 81,
+       "text": "If it spills through a window, follow the runoff path outside."
+      },
+      {
+       "t": 85,
+       "text": "If water is coming up through a drain, stop using water in the house."
+      },
+      {
+       "t": 89,
+       "text": "Stay out of the flooded basement. The entry point can help a plumber narrow down what to check first."
+      },
+      {
+       "t": 95,
+       "text": "That's the straight answer. Book an inspection at jblantonplumbing.com to find out where the water's getting in."
+      }
+     ],
+     "more": [
+      "sewer-pipe-repair-without-digging",
+      "water-heater-leaking-bottom",
+      "tree-roots-sewer-backup"
+     ]
+    }
+   },
+   "notes": {}
+  }
+ ]
+}

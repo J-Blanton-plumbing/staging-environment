@@ -168,6 +168,9 @@
 /* Spec §3 row 11 asks for the reviewer's avatar; the prototype shows none */
 .sa-watch .reviews cite{display:flex;align-items:center;gap:8px}
 .sa-watch .reviews cite img{flex:none;width:32px;height:32px;border-radius:50%;object-fit:cover}
-/* Spec §3 row 14: "More Straight Answers" + 2 related articles, the second list in the same card style */
+/* T-002: ONE closing block — the watch-page cards, then 2 articles from the thematic topic in the same card style */
 .sa-watch .more-sec{margin-top:64px}
-.sa-watch .more-sec+.more-sec{margin-top:48px}
+.sa-watch .more+.more-articles{margin-top:32px}
+@media(max-width:860px){.sa-watch .more+.more-articles{margin-top:16px}}
+/* T-002: the prototype's 72px between the last section and the footer */
+.sa-watch{padding-bottom:72px}

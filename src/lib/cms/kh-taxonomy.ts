@@ -557,6 +557,51 @@ export async function getRelatedArticles(articleId: number): Promise<KhArticleCa
   }
 }
 
+/**
+ * T-002: the articles under a watch page's "More Straight Answers" cards — its hand-picks first,
+ * then the newest articles whose PRIMARY topic is one of this page's SECONDARY (thematic) topics.
+ * No "newest of anything" tier: a page with no thematic topic and no hand-pick shows none.
+ * Published articles with a body only (never another watch page). Never throws.
+ */
+export async function getThematicArticles(articleId: number, limit = 2): Promise<KhArticleCard[]> {
+  try {
+    const res = await pool.query<CardRow & { topic_slug: string | null; topic_name: string | null }>(
+      `WITH themes AS (
+         SELECT at.term_id FROM cms_article_terms at
+           JOIN kh_terms t ON t.id = at.term_id AND t.type = 'topic'
+          WHERE at.article_id = $1 AND NOT at.is_primary
+       ),
+       hp AS (SELECT related_article_id AS id, position FROM cms_article_related WHERE article_id = $1),
+       ranked AS (
+         SELECT a.id, a.slug, a.title, a.excerpt, a.image, a.created_at, a.wp_post_id, hp.position,
+                CASE WHEN hp.position IS NOT NULL THEN 1 ELSE 2 END AS tier
+           FROM cms_articles a
+           LEFT JOIN hp ON hp.id = a.id
+          WHERE ${PUBLISHED} AND a.id <> $1
+            AND (hp.position IS NOT NULL
+                 OR EXISTS (SELECT 1 FROM cms_article_terms x WHERE x.article_id = a.id AND x.is_primary
+                               AND x.term_id IN (SELECT term_id FROM themes)))
+          ORDER BY tier, hp.position NULLS LAST, ${HUB_ORDER}
+          LIMIT $2
+       )
+       SELECT r.id, r.slug, r.title, r.excerpt, r.image, pt.slug AS topic_slug, pt.name AS topic_name
+         FROM ranked r
+         LEFT JOIN LATERAL (
+           SELECT t.slug, t.name FROM cms_article_terms x JOIN kh_terms t ON t.id = x.term_id AND t.type = 'topic'
+            WHERE x.article_id = r.id AND x.is_primary LIMIT 1
+         ) pt ON true
+        ORDER BY r.tier, r.position NULLS LAST, r.created_at DESC, r.wp_post_id DESC NULLS LAST, r.id DESC`,
+      [articleId, limit]
+    );
+    return res.rows.map((r) =>
+      toCard(r, r.topic_slug && r.topic_name ? { slug: r.topic_slug, name: r.topic_name } : null)
+    );
+  } catch (err) {
+    console.error('[kh-taxonomy] thematic articles unavailable — rendering none:', (err as Error).message);
+    return [];
+  }
+}
+
 /** For the editor: the article's LIVE hand-picks, as slugs in position order. Throws. */
 export async function getRelatedSelection(articleId: number): Promise<string[]> {
   const res = await pool.query<{ slug: string }>(

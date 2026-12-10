@@ -291,6 +291,34 @@ export default function ArticleV2ComponentsField({
                 onChange={(patch) => setMedia(i, patch)}
               />
             )}
+            {c.type === 'checklist' && (
+              <div style={{ marginTop: '0.75rem' }}>
+                <label style={LABEL} htmlFor={`v2c-${i}-dl-label`}>Download button (optional)</label>
+                <div style={{ display: 'flex', gap: '0.5rem', flexWrap: 'wrap' }}>
+                  <input
+                    id={`v2c-${i}-dl-label`}
+                    className="field"
+                    type="text"
+                    value={c.download?.label ?? ''}
+                    onChange={(e) => setComp(i, { download: { label: e.target.value, url: c.download?.url ?? '' } })}
+                    placeholder="Button label, e.g. Download printable PDF"
+                    style={{ ...INPUT, flex: '1 1 220px' }}
+                  />
+                  <input
+                    className="field"
+                    type="text"
+                    aria-label="Download file URL"
+                    value={c.download?.url ?? ''}
+                    onChange={(e) => setComp(i, { download: { label: c.download?.label ?? '', url: e.target.value } })}
+                    placeholder="/downloads/file.pdf"
+                    style={{ ...INPUT, flex: '1 1 220px' }}
+                  />
+                </div>
+                {(c.download?.label.trim() || c.download?.url.trim()) && !(c.download?.label.trim() && isSafeComponentUrl(c.download?.url ?? '')) ? (
+                  <p style={WARN}>⚠ The download button needs both a label and a file URL (https://… or /downloads/…), or it is not shown.</p>
+                ) : null}
+              </div>
+            )}
 
             <div style={{ marginTop: '0.9rem' }}>
               {c.items.map((it, j) => {

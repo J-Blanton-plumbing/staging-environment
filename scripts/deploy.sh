@@ -1432,6 +1432,17 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # has no E2 template and would render these posts as plain V1 articles.
 # ALREADY-APPLIED from then on. Exit 1 only for a code fault.
 npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/migrate-brief-233-in-the-community-e2.ts commit
+# T-002 (Knowledge Hub phase B): publishes the 3 Seasonal guides on the P2
+# template (Pipe Insulation 101 new; the Cold Snap and "5 Signs" posts
+# REPLACED in their URLs) and the 4 Straight Answers watch pages, from
+# scripts/data/t-002-phase-b.json - Marketing asked for them live with the
+# deploy, not as drafts. One "Version N - Phase B (T-002)" each; earlier
+# versions stay in history (republishing one in /admin is the rollback).
+# Also switches "Show in Google" on for the Seasonal and Straight Answers
+# topics, only in the run that publishes. POST-swap ONLY (the build being
+# replaced lacks the watch-page changes). ALREADY-APPLIED from then on, so
+# later edits in /admin are never overwritten. Exit 1 only for a code fault.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/publish-t-002-phase-b.ts commit
 # Brief 221 (B3): the DAILY sync - one crontab line for this user, replaced
 # (never duplicated) on every deploy, tagged jbp-gbp-ratings-sync. 14:30 UTC is
 # after Mainline's own morning GBP sync. It carries this shell's PATH so cron

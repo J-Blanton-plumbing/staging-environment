@@ -159,7 +159,7 @@ function TocList({ items }: { items: V2TocItem[] }) {
 }
 
 /** P2 (P2-winter-guide.html): the interactive checklist. Ticks are saved in this browser only. */
-function Checklist({ component }: { component: ArticleV2Component }) {
+function Checklist({ component, plain }: { component: ArticleV2Component; plain: (s: string) => string }) {
   const groups = component.items.filter((g) => g.checklist.length > 0);
   if (!groups.length) return null;
   const total = groups.reduce((n, g) => n + g.checklist.length, 0);
@@ -174,19 +174,27 @@ function Checklist({ component }: { component: ArticleV2Component }) {
       </p>
       {groups.map((g, i) => (
         <Fragment key={i}>
-          {g.title && <p className="check-group">{g.title}</p>}
+          {g.title && <p className="check-group">{plain(g.title)}</p>}
           <ul className="checklist">
             {g.checklist.map((c, j) => (
               <li className="check" key={j}>
                 <label>
                   <input type="checkbox" data-ck={`${i + 1}-${j + 1}`} />
-                  <span>{c}</span>
+                  <span>{plain(c)}</span>
                 </label>
               </li>
             ))}
           </ul>
         </Fragment>
       ))}
+      {/* T-002: the prototype's "Download printable PDF" button (optional field of the component) */}
+      {component.download?.label && component.download.url && (
+        <p>
+          <a className="btn btn-line dl-btn" href={component.download.url} download>
+            {component.download.label}
+          </a>
+        </p>
+      )}
     </div>
   );
 }
@@ -536,7 +544,8 @@ export default function EditorialArticleTemplate({
                 if (p.kind === 'office-map') return <Fragment key={j}>{officeMapBlock}</Fragment>;
                 if (p.kind === 'component') {
                   const c = components.get(p.name);
-                  if (c?.type === 'checklist') return p2 ? <Checklist key={j} component={c} /> : null;
+                  if (c?.type === 'checklist') // T-002: {{phone}} resolves in a checklist line too ("Save … in your phone")
+                  return p2 ? <Checklist key={j} component={c} plain={(s) => resolveTokens(s, tokenSettings)} /> : null;
                   return <V2Block key={j} component={c} renderInline={renderInline} />;
                 }
                 return <div key={j} dangerouslySetInnerHTML={{ __html: p.html }} />;

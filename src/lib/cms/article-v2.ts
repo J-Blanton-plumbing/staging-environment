@@ -208,6 +208,24 @@ export interface ArticleV2Component {
   items: V2ComponentItem[];
   /** Brief 201: 'media-text' only (absent on every other type). */
   media?: V2MediaText;
+  /**
+   * T-002: 'checklist' only, optional — the "Download printable PDF" button under the list
+   * (P2-winter-guide.html's a.btn.btn-line.dl-btn). Both a label and a valid URL, or no button.
+   */
+  download?: V2ChecklistDownload;
+}
+
+export interface V2ChecklistDownload {
+  /** Plain text: the button's label. */
+  label: string;
+  /** http(s) URL or a site path ("/downloads/…pdf"). */
+  url: string;
+}
+
+/** Shape any stored value into a V2ChecklistDownload (no sanitizing, no trimming). */
+export function normalizeChecklistDownload(raw: unknown): V2ChecklistDownload {
+  const r = raw && typeof raw === 'object' && !Array.isArray(raw) ? (raw as Record<string, unknown>) : {};
+  return { label: str(r.label), url: str(r.url) };
 }
 
 export const V2_MAX_COMPONENTS = 20;
@@ -390,6 +408,10 @@ export function normalizeArticleV2(raw: unknown): ArticleV2Content {
               : [],
             // Brief 201: only the Image + text type carries `media`.
             ...(c.type === 'media-text' ? { media: normalizeMediaText(c.media) } : {}),
+            // T-002: only the checklist carries `download`, and only when one was stored.
+            ...(c.type === 'checklist' && c.download && typeof c.download === 'object'
+              ? { download: normalizeChecklistDownload(c.download) }
+              : {}),
           }))
       : [],
   };

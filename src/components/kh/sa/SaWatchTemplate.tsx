@@ -32,7 +32,8 @@ import type { SaCard } from '@/lib/cms/kh-straight-answers';
  *   red band (lockup · crumbs · badge · H1) → video → meta line
  *   → in this video (chapters) → the short answer → what our data shows → when to call
  *   → a real job → what homeowners say → FAQs + transcript (closed)   [these three are .sec.sub]
- *   → service CTA → more Straight Answers (≤3) → related articles (2; not in the prototype)
+ *   → service CTA → more Straight Answers (≤3 watch pages, then 2 articles from the thematic topic
+ *     in the same block — T-002) → 72px before the footer (the prototype's)
  * Empty sections are omitted.
  *
  * Every field is structured (v2.sa, straight-answers.ts) and rendered by React; the short answer and
@@ -64,7 +65,6 @@ const UI = {
   faqHeading: 'Questions callers ask us',
   transcript: 'Read the transcript',
   moreHeading: 'More Straight Answers',
-  relatedHeading: 'Related articles',
   answering: 'Answering 24/7',
 } as const;
 
@@ -336,41 +336,41 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
         </div>
       </section>
 
-      {more.length > 0 && (
+      {/* T-002: ONE closing block — the other watch pages, then (same section, no second heading)
+          two articles from this page's thematic topic. */}
+      {(more.length > 0 || related.length > 0) && (
         <section className="wrap more-sec">
           <h2>{UI.moreHeading}</h2>
-          <div className="more">
-            {more.map((m) => (
-              <article key={m.href}>
-                <Link href={m.href}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={m.image || FALLBACK_ARTICLE_IMAGE} alt="" loading="lazy" />
-                  {(m.category || m.duration > 0) && (
-                    <small>{[m.category, m.duration > 0 ? formatClock(m.duration) : ''].filter(Boolean).join(' · ')}</small>
-                  )}
-                  <h3>{m.title}</h3>
-                </Link>
-              </article>
-            ))}
-          </div>
-        </section>
-      )}
-
-      {related.length > 0 && (
-        <section className="wrap more-sec">
-          <h2>{UI.relatedHeading}</h2>
-          <div className="more">
-            {related.map((r) => (
-              <article key={r.href}>
-                <Link href={r.href}>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img src={r.image || FALLBACK_ARTICLE_IMAGE} alt="" loading="lazy" />
-                  {r.topic && <small>{r.topic.name}</small>}
-                  <h3>{r.title}</h3>
-                </Link>
-              </article>
-            ))}
-          </div>
+          {more.length > 0 && (
+            <div className="more">
+              {more.map((m) => (
+                <article key={m.href}>
+                  <Link href={m.href}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={m.image || FALLBACK_ARTICLE_IMAGE} alt="" loading="lazy" />
+                    {(m.category || m.duration > 0) && (
+                      <small>{[m.category, m.duration > 0 ? formatClock(m.duration) : ''].filter(Boolean).join(' · ')}</small>
+                    )}
+                    <h3>{m.title}</h3>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
+          {related.length > 0 && (
+            <div className="more more-articles">
+              {related.map((r) => (
+                <article key={r.href}>
+                  <Link href={r.href}>
+                    {/* eslint-disable-next-line @next/next/no-img-element */}
+                    <img src={r.image || FALLBACK_ARTICLE_IMAGE} alt="" loading="lazy" />
+                    {r.topic && <small>{r.topic.name}</small>}
+                    <h3>{r.title}</h3>
+                  </Link>
+                </article>
+              ))}
+            </div>
+          )}
         </section>
       )}
 

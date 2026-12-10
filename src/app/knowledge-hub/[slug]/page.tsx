@@ -10,7 +10,7 @@ import { getSession } from '@/lib/auth/session';
 import { sanitizeCmsHtml } from '@/lib/cms/sanitize';
 import { canonicalUrlFor, normalizePath, pageTitle } from '@/lib/seo';
 import { getCanonicalOverridesCached } from '@/lib/cms/canonical-overrides';
-import { getArticleTermsDisplay, getRelatedArticles } from '@/lib/cms/kh-taxonomy';
+import { getArticleTermsDisplay, getRelatedArticles, getThematicArticles } from '@/lib/cms/kh-taxonomy';
 import { articleCrumbs, saWatchCrumbs } from '@/lib/cms/kh-crumbs';
 import ArticleTermChips, { hasArticleTerms } from '@/components/kh/ArticleTermChips';
 import RelatedArticles from '@/components/kh/RelatedArticles';
@@ -60,12 +60,30 @@ async function getArticleFromDb(slug: string, allowDraft: boolean) {
               -- — so it was live since created_at, and a later publish is a modification, not its debut.
               EXISTS (SELECT 1 FROM page_drafts d
                        WHERE d.page_type = 'article' AND d.page_slug = a.slug
-                         AND d.published_at IS NOT NULL AND d.label = $2) AS baseline_published
+                         AND d.published_at IS NOT NULL AND d.label = $2) AS baseline_published,
+              -- T-002: the first time a Guide (P2) version of this article was published.
+              (SELECT min(d.published_at) FROM page_drafts d
+                WHERE d.page_type = 'article' AND d.page_slug = a.slug
+                  AND d.published_at IS NOT NULL AND d.content->>'template' = 'article-p2') AS first_p2_published_at
        FROM cms_articles a WHERE a.slug = $1 ${allowDraft ? '' : "AND a.status = 'published'"} LIMIT 1`,
       [slug, BASELINE_VERSION_LABEL]
     );
     if (!res.rows.length) return null;
     const row = res.rows[0];
+    // T-002 (Marketing, 2026-12-10): a WordPress import REWRITTEN as a Guide (P2) is new content, so it
+    // carries a date — the first publish of its P2 version (byline and BlogPosting, the one rule in
+    // blogPostingDates). Every other import keeps no date (its created_at is the import's timestamp),
+    // including the Brief 233 posts that only changed template to E2.
+    const rewrittenAt =
+      row.wp_post_id != null && row.template === 'article-p2' && row.first_p2_published_at
+        ? new Date(row.first_p2_published_at)
+        : null;
+    if (rewrittenAt) {
+      row.wp_post_id = null;
+      row.created_at = rewrittenAt;
+      row.first_published_at = rewrittenAt;
+      row.baseline_published = false;
+    }
     return {
       id: row.id as number,
       slug: row.slug as string,
@@ -198,10 +216,12 @@ export default async function ArticlePage({
   if (template === 'sa-watch') {
     const v2 = sanitizeArticleV2Content(article.v2);
     const sa = normalizeSa(v2.sa);
-    const [settings, regionalPhones, more] = await Promise.all([
+    // T-002: the articles under the watch-page cards come from the thematic (secondary) topic.
+    const [settings, regionalPhones, more, thematic] = await Promise.all([
       getGlobalSettingsCached(),
       getRegionalPhonesCached(),
       getSaCards(sa.more, article.slug),
+      getThematicArticles(article.id, 2),
     ]);
     return (
       <>
@@ -213,7 +233,7 @@ export default async function ArticlePage({
           terms={terms}
           crumbs={saWatchCrumbs(article, sa.short_title)}
           more={more}
-          related={related.slice(0, 2)}
+          related={thematic}
           settings={settings}
           regionalPhones={regionalPhones}
         />
