@@ -8,8 +8,9 @@ import { isoDuration, parseYouTubeId, uploadDateIso, youTubeThumbnail, type SaCo
  * uploadDate = the YouTube publish time with Chicago's offset (-06:00 Nov–Mar, -05:00 otherwise —
  * the prototype's -08:00 was a defect); duration ISO 8601; embedUrl; publisher = the site's one
  * Organization node (ORG_ID, the BlogPosting publisher). Returns null when the page has no valid
- * video id or upload date (the editor refuses to publish such a page). NEVER Review, AggregateRating,
- * FAQPage or BlogPosting on a watch page (validate-jsonld.ts checks).
+ * video id or upload date (the editor refuses to publish such a page). NEVER Review, AggregateRating
+ * or BlogPosting on a watch page (validate-jsonld.ts checks). T-004: the page's FAQPage is separate
+ * (kh-faq-page.ts).
  *
  * The page's BreadcrumbList is emitted separately (the crumbs nav, as on every Knowledge Hub page), so
  * the post-deploy F4 check — which reads a top-level BreadcrumbList — covers watch pages too.

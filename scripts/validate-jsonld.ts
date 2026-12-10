@@ -19,7 +19,8 @@
  */
 import { buildBlogPosting, HEADLINE_MAX, type BlogPostingInput } from '../src/lib/schema/blog-posting';
 import { breadcrumbListJsonLd } from '../src/lib/schema/breadcrumb-list';
-import { aggregateRatingProblems, checkJsonLd, CITY_PAGE_FORBIDDEN_TYPES, HOMEPAGE_FORBIDDEN_TYPES } from '../src/lib/schema/jsonld-assert';
+import { aggregateRatingProblems, checkJsonLd, CITY_PAGE_FORBIDDEN_TYPES, HOMEPAGE_FORBIDDEN_TYPES, KH_FAQ_FORBIDDEN_TYPES } from '../src/lib/schema/jsonld-assert';
+import { khFaqPageJsonLd, khFaqPageScript } from '../src/lib/schema/kh-faq-page';
 import { aggregateRatingJsonLd } from '../src/lib/schema/aggregate-rating';
 import { renderRatingField, ratingShownIn } from '../src/lib/cms/tokens';
 import { faqPageJsonLd, schemaPhone } from '../src/lib/schema/city-pages';
@@ -123,7 +124,7 @@ expect(plainTrail.map((c) => c.label).join(' › ') === 'Home › Knowledge Hub 
 
 // Brief 233 (Track D): a Straight Answers watch page — exactly one VideoObject (publisher = the site's
 // Organization, ORG_ID) + exactly one BreadcrumbList (Home › Knowledge Hub › Straight Answers › short
-// title, ending at the page), and NO BlogPosting / Review / AggregateRating / FAQPage. Built by the same
+// title, ending at the page), and NO BlogPosting / Review / AggregateRating. (Its FAQPage: T-004 below.) Built by the same
 // builders the page calls; uploadDate carries Chicago's offset (the prototype's -08:00 was a defect).
 {
   const sa = normalizeSa({
@@ -146,7 +147,7 @@ expect(plainTrail.map((c) => c.label).join(' › ') === 'Home › Knowledge Hub 
     const r = checkJsonLd([JSON.stringify(video), JSON.stringify(crumbs)]);
     for (const e of r.errors) fail.push(`sa-watch: ${e}`);
     expect((r.tally.VideoObject ?? 0) === 1 && (r.tally.BreadcrumbList ?? 0) === 1, 'watch page: exactly one VideoObject + one BreadcrumbList');
-    for (const t of ['BlogPosting', 'Review', 'AggregateRating', 'FAQPage']) expect(!r.allTypes.includes(t), `watch page must not carry ${t}`);
+    for (const t of ['BlogPosting', 'Review', 'AggregateRating']) expect(!r.allTypes.includes(t), `watch page must not carry ${t}`);
   }
   expect(
     trail.map((c) => c.label).join(' › ') === 'Home › Knowledge Hub › Straight Answers › Water Heater Leaking From the Bottom' &&
@@ -158,6 +159,45 @@ expect(plainTrail.map((c) => c.label).join(' › ') === 'Home › Knowledge Hub 
   expect(uploadDateIso('2026-03-08T01:59') === '2026-03-08T01:59:00-06:00' && uploadDateIso('2026-03-08T03:00') === '2026-03-08T03:00:00-05:00', 'DST starts the 2nd Sunday of March');
   expect(uploadDateIso('2026-11-01T01:00') === '2026-11-01T01:00:00-05:00' && uploadDateIso('2026-11-01T02:00') === '2026-11-01T02:00:00-06:00', 'DST ends the 1st Sunday of November');
   expect(saVideoObject({ title, description: '', sa: normalizeSa({ upload_date: '2026-12-09T10:00' }) }) === null, 'no video id → no VideoObject');
+}
+
+// T-004: Knowledge Hub pages that show an FAQ (E2 / P2 articles, watch pages) carry exactly one FAQPage
+// built from it, next to their existing blocks: the visible question, and the answer's rendered inline
+// HTML reduced to its visible words. A page whose FAQ shows nothing emits none.
+{
+  const shown = [
+    { q: 'Do I need to  insulate pipes in a heated basement?', a: 'Usually no. <strong>Rim joists</strong> &amp; crawl spaces are the exception. Call <a href="tel:+17735550100">(773) 555-0100</a>.' },
+    { q: 'Question with no answer on the page', a: '' },
+    { q: '', a: 'An answer with no question.' },
+    { q: 'Is 1 < 2 inches enough?', a: 'Use at least 1&quot; of foam &lt; R-4 is thin.' },
+  ];
+  const faq = khFaqPageJsonLd(shown);
+  expect(!!faq && faq.mainEntity.length === 2, 'KH FAQPage: only rows showing a question AND an answer count');
+  if (faq) {
+    expect(faq.mainEntity[0].name === 'Do I need to insulate pipes in a heated basement?', 'KH FAQPage question = the visible question');
+    expect(
+      faq.mainEntity[0].acceptedAnswer.text === 'Usually no. Rim joists & crawl spaces are the exception. Call (773) 555-0100.',
+      `KH FAQPage answer = the visible words, no tags (${faq.mainEntity[0].acceptedAnswer.text})`
+    );
+    expect(!/<[a-z/]/i.test(JSON.stringify(faq)), 'KH FAQPage carries no HTML tags');
+    const script = khFaqPageScript(faq);
+    expect(!script.includes('<') && JSON.stringify(JSON.parse(script)) === JSON.stringify(faq), 'KH FAQPage script escapes "<" and still parses to the same node');
+    // an E2 / P2 article: BlogPosting + BreadcrumbList + FAQPage
+    const artBlocks = [JSON.stringify(a1), JSON.stringify(breadcrumbListJsonLd(articleCrumbs({ slug: 'example', title: 'X' }, { slug: 'seasonal', name: 'Seasonal' }), SITE.baseUrl)), script];
+    const art = checkJsonLd(artBlocks, KH_FAQ_FORBIDDEN_TYPES);
+    for (const e of art.errors) fail.push(`article + FAQ: ${e}`);
+    expect(art.tally.BlogPosting === 1 && art.tally.BreadcrumbList === 1 && art.tally.FAQPage === 1, 'E2 / P2 article with an FAQ: one BlogPosting + one BreadcrumbList + one FAQPage');
+    // a watch page: VideoObject + BreadcrumbList + FAQPage
+    const sa = normalizeSa({ video_id: 'ylYH4Z9W-i4', upload_date: '2026-12-09T10:00', duration: 94, short_title: 'Short' });
+    const video = saVideoObject({ title: 'T', description: '', sa });
+    const watch = checkJsonLd([JSON.stringify(video), JSON.stringify(breadcrumbListJsonLd(saWatchCrumbs({ slug: 's', title: 'T' }, 'Short'), SITE.baseUrl)), script], KH_FAQ_FORBIDDEN_TYPES);
+    for (const e of watch.errors) fail.push(`watch page + FAQ: ${e}`);
+    expect(watch.tally.VideoObject === 1 && watch.tally.BreadcrumbList === 1 && watch.tally.FAQPage === 1, 'watch page with an FAQ: one VideoObject + one BreadcrumbList + one FAQPage');
+    expect(checkJsonLd([script, script], KH_FAQ_FORBIDDEN_TYPES).errors.some((e) => e.includes('duplicate FAQPage')), 'two FAQPage nodes on one page are rejected');
+    expect(checkJsonLd([script]).errors.some((e) => e.includes('forbidden type present: FAQPage')), 'FAQPage stays forbidden under the default rule (V1 / V2 articles, topic and area pages)');
+  }
+  expect(khFaqPageJsonLd([]) === null && khFaqPageJsonLd([{ q: 'Only a question', a: '  ' }]) === null, 'no visible question + answer → no FAQPage');
+  for (const t of ['Review', 'AggregateRating', 'SearchAction']) expect(KH_FAQ_FORBIDDEN_TYPES.includes(t as never), `the KH FAQ allowance still forbids ${t}`);
 }
 
 // A negative control, so the checker itself is proven to catch what it claims to.

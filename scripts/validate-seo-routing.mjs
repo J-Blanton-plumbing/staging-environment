@@ -345,7 +345,9 @@ async function checkRedirects() {
  * sitemap means content state cannot fail this check — every run finds a URL.
  */
 const JSONLD_FORBIDDEN = ['AggregateRating', 'Review', 'FAQPage', 'Question', 'Answer', 'SearchAction'];
-function jsonLdCheck(html) {
+/** T-004: Knowledge Hub pages that show an FAQ (E2 / P2 articles, watch pages) carry one FAQPage built from it. */
+const JSONLD_FAQ_TYPES = ['FAQPage', 'Question', 'Answer'];
+function jsonLdCheck(html, { allowFaq = false } = {}) {
   const errors = [];
   const tally = {};
   const all = new Set();
@@ -380,7 +382,8 @@ function jsonLdCheck(html) {
     }
     collect(doc);
   });
-  for (const t of JSONLD_FORBIDDEN) if (all.has(t)) errors.push(`forbidden type ${t}`);
+  for (const t of JSONLD_FORBIDDEN) if (all.has(t) && !(allowFaq && JSONLD_FAQ_TYPES.includes(t))) errors.push(`forbidden type ${t}`);
+  if ((tally.FAQPage ?? 0) > 1) errors.push(`more than one FAQPage (${tally.FAQPage})`);
   return { errors, tally, docs };
 }
 
@@ -391,7 +394,7 @@ async function checkKnowledgeHubJsonLd() {
   const article = locs.map(toPath).find((p) => /^\/knowledge-hub\/[^/]+$/.test(p));
   const topic = locs.map(toPath).find((p) => p.startsWith('/knowledge-hub/topic/')) ?? '/knowledge-hub/topic/plumbing-tips';
   const pages = [
-    ...(article ? [{ path: article, expect: ['BlogPosting', 'BreadcrumbList'] }] : []),
+    ...(article ? [{ path: article, expect: ['BlogPosting', 'BreadcrumbList'], allowFaq: true }] : []),
     { path: topic, expect: ['BreadcrumbList'] },
     { path: '/knowledge-hub/area/chicagoland', expect: ['BreadcrumbList'] },
     { path: '/knowledge-hub/area/evanston', expect: ['BreadcrumbList'] },
@@ -401,7 +404,7 @@ async function checkKnowledgeHubJsonLd() {
     const res = await fetch(`${BASE}${p.path}`, { redirect: 'manual' });
     if (res.status !== 200) { fail(`JSON-LD: ${p.path} returned ${res.status}`); continue; }
     const html = await res.text();
-    const { errors, tally, docs } = jsonLdCheck(html);
+    const { errors, tally, docs } = jsonLdCheck(html, { allowFaq: p.allowFaq === true });
     for (const e of errors) fail(`JSON-LD: ${p.path}: ${e}`);
     for (const t of p.expect) if ((tally[t] ?? 0) !== 1) fail(`JSON-LD: ${p.path} must carry exactly one ${t} (found ${tally[t] ?? 0})`);
     // F4: the trail's last item is the page itself, on the canonical origin.

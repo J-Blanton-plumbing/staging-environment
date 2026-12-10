@@ -42,6 +42,12 @@ export const WATER_HEATER_FORBIDDEN_TYPES = FORBIDDEN_TYPES.filter((t) => t !== 
  */
 export const EMERGENCY_FORBIDDEN_TYPES = WATER_HEATER_FORBIDDEN_TYPES;
 
+/**
+ * T-004 (Marketing 2026-12-10): Knowledge Hub pages that SHOW an FAQ — the E2 / P2 article templates and
+ * the Straight Answers watch page — emit one FAQPage built from it. Review / AggregateRating stay forbidden.
+ */
+export const KH_FAQ_FORBIDDEN_TYPES = FORBIDDEN_TYPES.filter((t) => t !== 'FAQPage' && t !== 'Question' && t !== 'Answer');
+
 type Json = null | boolean | number | string | Json[] | { [k: string]: Json };
 
 /** Every JSON-LD script body in an HTML document, in order. */

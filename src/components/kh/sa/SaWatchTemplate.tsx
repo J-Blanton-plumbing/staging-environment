@@ -9,6 +9,7 @@ import type { GlobalSettings, RegionalPhones } from '@/lib/cms/global-settings';
 import { FALLBACK_ARTICLE_IMAGE } from '@/lib/cms/related-articles';
 import { breadcrumbListJsonLd } from '@/lib/schema/breadcrumb-list';
 import { saVideoObject, YOUTUBE_PLAYER_ORIGIN } from '@/lib/schema/straight-answers';
+import { khFaqPageJsonLd, khFaqPageScript } from '@/lib/schema/kh-faq-page';
 import {
   SA_DEFAULT_CATEGORY_URL,
   formatClock,
@@ -43,8 +44,8 @@ import type { SaCard } from '@/lib/cms/kh-straight-answers';
  * CTA's service button is not rendered without a URL, a More card only for a published watch page.
  *
  * PHONES: PhoneLink/PhoneNumber with the Brief 192 regional rule; the root is data-wc-ignore.
- * SCHEMA: one VideoObject (saVideoObject) + the one BreadcrumbList; never BlogPosting, Review,
- * AggregateRating or FAQPage.
+ * SCHEMA: one VideoObject (saVideoObject) + the one BreadcrumbList + (T-004) one FAQPage built from the
+ * visible FAQ when the page shows one; never BlogPosting, Review or AggregateRating.
  */
 
 const UI = {
@@ -116,7 +117,9 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
     sa.duration > 0 ? <span key="l">{UI.video(formatClock(sa.duration))}</span> : null,
   ].filter(Boolean);
 
-  const faqs = v2.faqs.filter((f) => f.q);
+  const faqs = v2.faqs.filter((f) => f.q).map((f) => ({ q: f.q, a: f.a ? inline(f.a) : '' }));
+  // T-004: one FAQPage from the FAQ as rendered below (null when no row shows a question and an answer).
+  const faqJsonLd = schema ? khFaqPageJsonLd(faqs) : null;
   const hasData = sa.data_source || sa.bars.length || sa.data_takeaways.length;
   const hasJob = sa.job_text || sa.job_photos.length;
 
@@ -141,6 +144,7 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
                 );
               })}
               {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbJsonLd) }} />}
+              {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: khFaqPageScript(faqJsonLd) }} />}
             </nav>
             {sa.badge && <span className="badge">{sa.badge}</span>}
             <h1>{article.title}</h1>
@@ -291,7 +295,7 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
                   {faqs.map((f, i) => (
                     <details key={i}>
                       <summary>{f.q}</summary>
-                      {f.a && <p dangerouslySetInnerHTML={{ __html: inline(f.a) }} />}
+                      {f.a && <p dangerouslySetInnerHTML={{ __html: f.a }} />}
                     </details>
                   ))}
                 </div>

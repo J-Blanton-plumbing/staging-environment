@@ -13,6 +13,7 @@ import { formatOfficeAddress, officeRegion, type CmsOffice } from '@/lib/cms/off
 import type { GlobalSettings, RegionalPhones } from '@/lib/cms/global-settings';
 import { FALLBACK_ARTICLE_IMAGE } from '@/lib/cms/related-articles';
 import { breadcrumbListJsonLd } from '@/lib/schema/breadcrumb-list';
+import { khFaqPageJsonLd, khFaqPageScript } from '@/lib/schema/kh-faq-page';
 import { isLiveBreadcrumbRoute } from '@/lib/content/service-taxonomy';
 import { CHICAGOLAND, CHICAGOLAND_GROUPS, COLUMBUS_REGION, OHIO_GROUPS, type CityGroup } from '@/lib/content/locations-regions';
 import { NDC_RAIL_CARD } from '@/lib/content/ndc';
@@ -267,6 +268,8 @@ export default function EditorialArticleTemplate({
   const renderInline = (html: string) => renderCmsInline(sanitizeCmsInlineHtml(html), tokenSettings);
   const components = new Map(v2.components.map((c) => [c.name, c]));
   const faqs = v2.faqs.map((f) => ({ q: f.q, a: renderCmsInline(sanitizeCmsInlineHtml(f.a), tokenSettings) }));
+  // T-004: one FAQPage from the FAQ as rendered below (null when no row shows a question and an answer).
+  const faqJsonLd = schema ? khFaqPageJsonLd(faqs) : null;
   // Brief 233 fallback: fewer than 2 body H2s → no table of contents at all (an FAQ alone is not a TOC).
   const toc: V2TocItem[] = body.toc.length >= 2 ? [...body.toc, ...(faqs.length ? [{ id: 'faq', label: UI.faqToc }] : [])] : [];
   const reviews = p2 ? v2.reviews ?? [] : [];
@@ -381,6 +384,7 @@ export default function EditorialArticleTemplate({
         ))}
       </ol>
       {schema && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(crumbJsonLd) }} />}
+      {faqJsonLd && <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: khFaqPageScript(faqJsonLd) }} />}
     </nav>
   );
 
