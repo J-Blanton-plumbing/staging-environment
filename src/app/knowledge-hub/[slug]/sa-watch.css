@@ -174,3 +174,11 @@
 @media(max-width:860px){.sa-watch .more+.more-articles{margin-top:16px}}
 /* T-002: the prototype's 72px between the last section and the footer */
 .sa-watch{padding-bottom:72px}
+/* T-002: CTA buttons - 16px apart; on mobile stacked, both the full width of the block */
+.sa-watch .cta-btns{display:flex;flex-wrap:wrap;justify-content:center;gap:16px;margin-top:24px}
+.sa-watch .cta-btns .btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;text-align:center}
+@media(max-width:600px){
+  .sa-watch .cta{padding-left:20px;padding-right:20px}
+  .sa-watch .cta-btns{flex-direction:column;gap:12px}
+  .sa-watch .cta-btns .btn{width:100%}
+}

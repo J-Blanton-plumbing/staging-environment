@@ -321,18 +321,17 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
           <div className="label">{UI.ctaEyebrow}</div>
           <h2>{sa.cta_heading || UI.ctaHeadingFallback}</h2>
           <p>{sa.cta_text || UI.ctaTextFallback}</p>
-          <PhoneLink className="btn p" href={phoneHref} display={phoneDisplay}>
-            {UI.call} <PhoneNumber value={phoneDisplay} />
-          </PhoneLink>
-          {sa.cta_url && sa.cta_button_label && (
-            <>
-              {' '}
-              &nbsp;{' '}
+          {/* T-002: the two buttons in a row with a real gap; stacked, same width, on mobile */}
+          <div className="cta-btns">
+            <PhoneLink className="btn p" href={phoneHref} display={phoneDisplay}>
+              {UI.call} <PhoneNumber value={phoneDisplay} />
+            </PhoneLink>
+            {sa.cta_url && sa.cta_button_label && (
               <Link className="btn o" href={sa.cta_url}>
                 {sa.cta_button_label}
               </Link>
-            </>
-          )}
+            )}
+          </div>
         </div>
       </section>
 
