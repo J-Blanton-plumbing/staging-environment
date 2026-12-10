@@ -114,9 +114,10 @@ function toCard(r: CardRow): HubCard {
   };
 }
 
-/** Latest Articles leaves out what has its own section: In the Community and the watch pages. */
+/** Latest Articles leaves out what has its own section: In the Community, the watch pages and anything tagged Seasonal. */
 const LATEST_EXCLUDED = [KH_TOPIC_IN_THE_COMMUNITY, KH_TOPIC_STRAIGHT_ANSWERS];
-const LATEST_WHERE = `${PUBLISHED} AND NOT ${primaryIn('$2')}`;
+const LATEST_SEASONAL = 'seasonal';
+const latestWhere = (excluded: string, seasonal: string) => `${PUBLISHED} AND NOT ${primaryIn(excluded)} AND NOT ${taggedWith(seasonal)}`;
 
 export function hubPageCount(total: number): number {
   return total <= HUB_FIRST_PAGE_SIZE ? 1 : 1 + Math.ceil((total - HUB_FIRST_PAGE_SIZE) / HUB_PAGE_SIZE);
@@ -131,10 +132,10 @@ export async function listHubLatest(page: number): Promise<HubLatestPage> {
   const offset = page <= 1 ? 0 : HUB_FIRST_PAGE_SIZE + (page - 2) * HUB_PAGE_SIZE;
   const [rows, count] = await Promise.all([
     pool.query<CardRow>(
-      `SELECT ${CARD_COLUMNS} FROM cms_articles a WHERE ${LATEST_WHERE} ORDER BY ${HUB_ORDER} LIMIT $3 OFFSET $4`,
-      [BASELINE_VERSION_LABEL, LATEST_EXCLUDED, limit, offset]
+      `SELECT ${CARD_COLUMNS} FROM cms_articles a WHERE ${latestWhere('$2', '$5')} ORDER BY ${HUB_ORDER} LIMIT $3 OFFSET $4`,
+      [BASELINE_VERSION_LABEL, LATEST_EXCLUDED, limit, offset, LATEST_SEASONAL]
     ),
-    pool.query<{ n: string }>(`SELECT count(*) AS n FROM cms_articles a WHERE ${PUBLISHED} AND NOT ${primaryIn('$1')}`, [LATEST_EXCLUDED]),
+    pool.query<{ n: string }>(`SELECT count(*) AS n FROM cms_articles a WHERE ${latestWhere('$1', '$2')}`, [LATEST_EXCLUDED, LATEST_SEASONAL]),
   ]);
   const total = Number(count.rows[0].n) || 0;
   return { articles: rows.rows.map(toCard), total, page, pageCount: hubPageCount(total) };

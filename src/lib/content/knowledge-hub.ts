@@ -40,8 +40,7 @@ export const KNOWLEDGE_HUB: KnowledgeHubContent = {
     cta: 'VIEW SERVICES',
     ctaHref: '/services',
   },
-  // T-003: the prototype's cover story (In the Community is never the featured article).
-  featuredArticleSlug: 'sewer-replacement-old-homes-chicagoland',
+  featuredArticleSlug: 'now-serving-columbus-central-ohio',
   faqs: {
     label: 'FAQ',
     body: "Got questions? Whether you're curious about our services, need tips for maintaining your plumbing, or want to know what sets J. Blanton Plumbing apart, you'll find the answers right here.",
@@ -99,7 +98,7 @@ export const KH_HUB = {
     reviews: (rating: string, count: string) => `${rating}★ from ${count} Google reviews`,
   },
   season: {
-    eyebrow: 'Right Now · Winter',
+    eyebrow: 'Seasonal · Winter',
     heading: 'Is Your Plumbing Ready for Winter?',
     startHere: 'Start Here',
     /** The prototype's order; each shows only while published and tagged Seasonal. */
@@ -119,7 +118,6 @@ export const KH_HUB = {
   browse: {
     eyebrow: 'Browse by Problem',
     heading: "What's Going On at Your House?",
-    count: (n: number) => `${n} ${n === 1 ? 'guide' : 'guides'}`,
     cards: [
       { title: 'Sewer Backups & Main Line', blurb: 'Water coming up through floor drains, gurgling toilets, every drain slow at once.', topic: 'sewers' },
       { title: 'Sewer Pipes & Repair', blurb: 'Cracked, sagging or root-filled sewer lines, and the ways to fix them.', topic: 'sewers' },

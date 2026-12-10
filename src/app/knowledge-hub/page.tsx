@@ -362,7 +362,7 @@ export default async function KnowledgeHubPage({ searchParams }: PageProps) {
                     <Link key={c.title} className="khh-bp-card" href={khTopicHref(c.topic)}>
                       <h3 className="khh-h4">{c.title}</h3>
                       <span className="khh-small">{c.blurb}</span>
-                      <span className="khh-cnt">{KH_HUB.browse.count(counts.get(c.topic) ?? 0)} →</span>
+                      <span className="khh-cnt" aria-hidden="true">→</span>
                     </Link>
                   ))}
                 </div>
