@@ -504,8 +504,6 @@ export default function EditorialArticleTemplate({
     </aside>
   ) : null;
 
-  const callbarLabel = office ? `${UI.answering} · ${office.name} ${UI.officeSuffix}` : `${UI.answering} · ${UI.bothRegions}`;
-
   return (
     <div className={root} data-wc-ignore="">
       <a className="skip" href="#content">
@@ -632,8 +630,13 @@ export default function EditorialArticleTemplate({
 
       <div className="callbar" id="callbar" aria-label={office ? UI.callbarOfficeLabel(office.name) : UI.callbarLabel} role="region">
         <span className="cb-label">
-          <span className="cb-dot" aria-hidden="true"></span>
-          {callbarLabel}
+          {/* T-002: two centred lines in the mobile bar (dot + "Answering 24/7", then the place); one line on desktop */}
+          <span className="cb-line">
+            <span className="cb-dot" aria-hidden="true"></span>
+            {UI.answering}
+          </span>
+          <span className="cb-sep"> · </span>
+          <span className="cb-where">{office ? `${office.name} ${UI.officeSuffix}` : UI.bothRegions}</span>
         </span>
         <Phone className="btn btn-fill">
           {UI.call} <PhoneNumber value={phoneDisplay} />
