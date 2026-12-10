@@ -150,11 +150,11 @@ export const SITEMAP_LASTMOD_SOURCES = {
    * its cities' articles, the same query-time rule the pages use). Page 1 only.
    * A non-indexable or empty term is simply absent: never a failure. <lastmod>
    * is the later of the term's own edit and its newest article's.
-   * "Published" matches src/lib/cms/kh-taxonomy.ts's PUBLISHED exactly.
+   * The filter matches src/lib/cms/kh-taxonomy.ts's TERM_LISTED exactly (a watch page has no body).
    */
   khTerms: `WITH pub AS (
              SELECT a.id, COALESCE(a.updated_at, a.created_at) AS ts FROM cms_articles a
-              WHERE a.status = 'published' AND (a.body->>'html') IS NOT NULL AND (a.body->>'html') <> ''
+              WHERE a.status = 'published' AND (((a.body->>'html') IS NOT NULL AND (a.body->>'html') <> '') OR to_jsonb(a) ->> 'template' = 'sa-watch')
            ),
            links AS (
              SELECT at.term_id, pub.ts FROM cms_article_terms at JOIN pub ON pub.id = at.article_id

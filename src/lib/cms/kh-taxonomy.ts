@@ -38,6 +38,14 @@ import {
 } from '@/lib/cms/kh-taxonomy-types';
 
 export const PUBLISHED = `a.status = 'published' AND (a.body->>'html') IS NOT NULL AND (a.body->>'html') <> ''`;
+/**
+ * What a TOPIC / AREA page lists and counts: a published article, or a published Straight Answers
+ * watch page. A watch page has no body (its content is structured fields, v2.sa), so `PUBLISHED`
+ * alone would leave /knowledge-hub/topic/straight-answers empty. The hub grid, related articles and
+ * city picks keep `PUBLISHED` (unchanged). The sitemap's khTerms query repeats this text.
+ */
+export const TERM_LISTED = `
+  a.status = 'published' AND (((a.body->>'html') IS NOT NULL AND (a.body->>'html') <> '') OR to_jsonb(a) ->> 'template' = 'sa-watch')`;
 export const HUB_ORDER = `a.created_at DESC, a.wp_post_id DESC NULLS LAST, a.id DESC`;
 
 /** A card on the hub / topic / area / city pages: the shared card shape plus its primary topic chip. */
@@ -64,7 +72,7 @@ type TermRow = {
 };
 
 const TERM_SELECT = `
-  WITH pub AS (SELECT a.id FROM cms_articles a WHERE ${PUBLISHED}),
+  WITH pub AS (SELECT a.id FROM cms_articles a WHERE ${TERM_LISTED}),
   links AS (
     SELECT at.term_id, at.article_id
       FROM cms_article_terms at JOIN pub ON pub.id = at.article_id
@@ -240,13 +248,13 @@ export async function listTermArticles(term: KhTerm, page: number): Promise<KhAr
       `${scope}
        SELECT a.id, a.slug, a.title, a.excerpt, a.image
          FROM cms_articles a JOIN m ON m.article_id = a.id
-        WHERE ${PUBLISHED}
+        WHERE ${TERM_LISTED}
         ORDER BY m.prim DESC, ${HUB_ORDER}
         LIMIT $3 OFFSET $4`,
       [term.id, includeChildren, KH_PAGE_SIZE, (page - 1) * KH_PAGE_SIZE]
     ),
     pool.query<{ n: string }>(
-      `${scope} SELECT count(*) AS n FROM cms_articles a JOIN m ON m.article_id = a.id WHERE ${PUBLISHED}`,
+      `${scope} SELECT count(*) AS n FROM cms_articles a JOIN m ON m.article_id = a.id WHERE ${TERM_LISTED}`,
       [term.id, includeChildren]
     ),
   ]);
@@ -311,7 +319,7 @@ export async function getArticleTermsDisplay(articleId: number): Promise<Article
       // Brief 188 (Track E): the primary topic carries its service link.
       primary: primary ? { ...ref(primary), serviceHref: primary.service_href, serviceCtaText: primary.service_cta_text } : null,
       secondary: secondary.map(ref),
-      locations: locations.map(ref),
+      locations: locations.map((r) => ({ ...ref(r), isCity: r.parent_id !== null })),
     };
   } catch (err) {
     console.error('[kh-taxonomy] article terms unavailable — rendering no chips:', (err as Error).message);

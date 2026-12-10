@@ -27,12 +27,13 @@ import type { SaCard } from '@/lib/cms/kh-straight-answers';
  * Brief 233 (Track D) — the Straight Answers watch page ('sa-watch').
  *
  * Design: Prototipos/Straight Answers Template/pages/water-heater-leaking-bottom.html (+ sa.css).
- * Section ORDER: Specs/SA_Page_Spec.md §3 (as the brief asks), which differs from the prototype's:
+ * Section ORDER: the PROTOTYPE's (Marketing rule, 2026-12-09: an approved HTML prototype outranks any
+ * spec, SA_Page_Spec.md §3 included — follow it as is; ask before departing from it):
  *   red band (lockup · crumbs · badge · H1) → video → meta line
- *   → 5 the short answer → 6 what our data shows → 7 in this video (chapters) → 8 when to call
- *   → 9 service CTA → 10 a real job → 11 what homeowners say → 12 FAQs → 13 transcript (closed)
- *   → 14 more Straight Answers (≤3) + related articles (2)
- * Sections 10–13 sit one level lower (.sec.sub). Empty sections are omitted.
+ *   → in this video (chapters) → the short answer → what our data shows → when to call
+ *   → a real job → what homeowners say → FAQs + transcript (closed)   [these three are .sec.sub]
+ *   → service CTA → more Straight Answers (≤3) → related articles (2; not in the prototype)
+ * Empty sections are omitted.
  *
  * Every field is structured (v2.sa, straight-answers.ts) and rendered by React; the short answer and
  * the FAQ answers are the inline subset (bold/italic/link) — the body allow-list is not involved.
@@ -176,6 +177,22 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
 
       <div className="wrap">
         <div className="col">
+          {sa.chapters.length > 0 && (
+            <section className="sec">
+              <div className="label" style={{ color: 'var(--muted)' }}>
+                {UI.chapters}
+              </div>
+              <ol className="chap">
+                {sa.chapters.map((c, i) => (
+                  <li key={i} className={i === 0 ? 'on' : undefined} data-t={c.t} tabIndex={0} role="button">
+                    <b>{formatClock(c.t)}</b>
+                    {c.label}
+                  </li>
+                ))}
+              </ol>
+            </section>
+          )}
+
           {sa.short_answer && (
             <section className="sec">
               <div className="answer">
@@ -212,22 +229,6 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
             </section>
           ) : null}
 
-          {sa.chapters.length > 0 && (
-            <section className="sec">
-              <div className="label" style={{ color: 'var(--muted)' }}>
-                {UI.chapters}
-              </div>
-              <ol className="chap">
-                {sa.chapters.map((c, i) => (
-                  <li key={i} className={i === 0 ? 'on' : undefined} data-t={c.t} tabIndex={0} role="button">
-                    <b>{formatClock(c.t)}</b>
-                    {c.label}
-                  </li>
-                ))}
-              </ol>
-            </section>
-          )}
-
           {sa.when_to_call.length > 0 && (
             <section className="sec">
               <h2>{UI.whenHeading}</h2>
@@ -238,31 +239,7 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
               </ul>
             </section>
           )}
-        </div>
-      </div>
 
-      <section className="cta">
-        <div>
-          <div className="label">{UI.ctaEyebrow}</div>
-          <h2>{sa.cta_heading || UI.ctaHeadingFallback}</h2>
-          <p>{sa.cta_text || UI.ctaTextFallback}</p>
-          <PhoneLink className="btn p" href={phoneHref} display={phoneDisplay}>
-            {UI.call} <PhoneNumber value={phoneDisplay} />
-          </PhoneLink>
-          {sa.cta_url && sa.cta_button_label && (
-            <>
-              {' '}
-              &nbsp;{' '}
-              <Link className="btn o" href={sa.cta_url}>
-                {sa.cta_button_label}
-              </Link>
-            </>
-          )}
-        </div>
-      </section>
-
-      <div className="wrap">
-        <div className="col">
           {hasJob ? (
             <section className="sec sub">
               <div className="label" style={{ color: 'var(--muted)' }}>
@@ -338,6 +315,26 @@ export default function SaWatchTemplate({ article, sa, v2, terms, crumbs, more, 
           )}
         </div>
       </div>
+
+      <section className="cta">
+        <div>
+          <div className="label">{UI.ctaEyebrow}</div>
+          <h2>{sa.cta_heading || UI.ctaHeadingFallback}</h2>
+          <p>{sa.cta_text || UI.ctaTextFallback}</p>
+          <PhoneLink className="btn p" href={phoneHref} display={phoneDisplay}>
+            {UI.call} <PhoneNumber value={phoneDisplay} />
+          </PhoneLink>
+          {sa.cta_url && sa.cta_button_label && (
+            <>
+              {' '}
+              &nbsp;{' '}
+              <Link className="btn o" href={sa.cta_url}>
+                {sa.cta_button_label}
+              </Link>
+            </>
+          )}
+        </div>
+      </section>
 
       {more.length > 0 && (
         <section className="wrap more-sec">

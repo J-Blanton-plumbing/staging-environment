@@ -380,6 +380,14 @@
 .article-e2 .more::after,.article-e2 .related i::after{font-family:"JBP V2 Arrow",system-ui,sans-serif}
 /* the live header sits at z-index 50; the call bar stays under it (article-v2.css) */
 .article-e2 .callbar{z-index:45}
-/* Brief 233: the Brief 187 tag chips, moved to the end of the article column (no label) */
-.article-e2 .ed-terms{margin:var(--s6) 0 0}
-.article-e2 .ed-terms .kh-chip{text-decoration:none}
+/* Brief 233: the masthead chips (topic + location / topic), above the H1 where the text eyebrow was.
+   Scoped on purpose: the template's own `a` and `ul` rules outrank the base .kh-chip rules in globals.css.
+   Contrast (measured): Cream #F9F3EC on Carmine #BC0E0E 5.94:1; Midnight #0A1B2E on the page bg > 15:1. */
+.article-e2 .ed-chips{display:flex;flex-wrap:wrap;justify-content:center;gap:var(--s2);margin:0;padding:0;list-style:none}
+.article-e2 .ed-chips li{margin:0;padding:0}
+.article-e2 .ed-chips .kh-chip{text-decoration:none}
+.article-e2 .ed-chips .kh-chip--primary{background:#BC0E0E;border-color:#BC0E0E;color:#F9F3EC}
+.article-e2 .ed-chips .kh-chip--primary:hover{background:#0A1B2E;border-color:#0A1B2E;color:#F9F3EC}
+.article-e2 .ed-chips .kh-chip--location{background:transparent;border-color:#0A1B2E;color:#0A1B2E}
+.article-e2 .ed-chips .kh-chip--location:hover{background:#0A1B2E;border-color:#0A1B2E;color:#F9F3EC}
+.article-e2 .ed-chips + h1{margin-top:var(--s4)}

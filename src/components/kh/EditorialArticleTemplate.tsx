@@ -1,6 +1,5 @@
 import Link from 'next/link';
 import { Fragment } from 'react';
-import ArticleTermChips, { hasArticleTerms } from '@/components/kh/ArticleTermChips';
 import TopicServiceLink from '@/components/kh/TopicServiceLink';
 import EditorialArticleClient from '@/components/kh/EditorialArticleClient';
 import V2Block, { Check } from '@/components/kh/v2-blocks/V2Blocks';
@@ -26,17 +25,23 @@ import {
   type ArticleV2Content,
 } from '@/lib/cms/article-v2';
 import { crumbTopic, type KhCrumb } from '@/lib/cms/kh-crumbs';
-import type { ArticleTermsDisplay } from '@/lib/cms/kh-taxonomy-types';
+import {
+  KH_TOPIC_IN_THE_COMMUNITY,
+  KH_TOPIC_SEASONAL,
+  khAreaHref,
+  khTopicHref,
+  type ArticleTermsDisplay,
+} from '@/lib/cms/kh-taxonomy-types';
 import type { KhArticleCard } from '@/lib/cms/kh-taxonomy';
 
 /**
  * Brief 233 (Tracks B + C) — the two new Knowledge Hub article designs, one server template:
  *
  *   'e2'  In the Community (E2) — Prototipos/Article Template/05_iterations/variantes/E2-lectura-continua.html
- *         masthead (crumbs · eyebrow · H1 · dek · byline · hero) → one reading column
- *         (key takeaways · "On this page" · body · FAQ · tags) → final CTA → related → call pill
+ *         masthead (crumbs · chips · H1 · dek · byline · hero) → one reading column
+ *         (key takeaways · "On this page" · body · FAQ) → final CTA → related → call pill
  *   'p2'  Guide (P2)            — …/P2-portada.html (+ P2-winter-guide.html's checklist, P2-5-signs.html)
- *         cover masthead (photo + panel) → TOC | column (short answer · body · FAQ · reviews · tags) | rail
+ *         cover masthead (photo + panel) → TOC | column (short answer · body · FAQ · reviews) | rail
  *         → final CTA → related → mobile call bar
  *
  * Both render the Article V2 fields (cms_articles.v2, Brief 190) — switching a post between V2,
@@ -50,8 +55,10 @@ import type { KhArticleCard } from '@/lib/cms/kh-taxonomy';
  * Ohio, else the main phone. The root carries data-wc-ignore (the vendor DOM fallback never reads
  * a regional number as the default). The prototypes' hard-coded numbers are never printed.
  *
- * TAGS (Marketing decision 1): the Brief 187 chips sit at the END of the article column (after the
- * FAQ / reviews, before the final CTA), with no label; the masthead shows a text eyebrow instead.
+ * TAGS (Marketing, 2026-12-09 — replaces decision 1): two chips sit ABOVE the H1, where the text
+ * eyebrow was, and nowhere else. E2: "In the Community" + one location (city, else region). P2:
+ * Seasonal (else the primary topic) + the other topic. Styled by `.ed-chips` in the two CSS files.
+ * P2's `eyebrow_detail` field is still stored but no longer printed.
  *
  * The CSS (article-e2.css / article-p2.css) is code-split through EditorialArticleClient (gotcha 25).
  */
@@ -71,6 +78,7 @@ const UI = {
   faqHeading: 'Frequently asked questions',
   faqToc: 'FAQ',
   inTheCommunity: 'In the Community',
+  chipsLabel: 'Article topics and locations',
   reviewsHeading: 'What homeowners say',
   /** Brief 221 tokens: no company row → the line is omitted, never a raw {{…}}. */
   reviewsRating: '{{company_rating}} stars · {{company_review_count}} Google reviews across all locations',
@@ -281,13 +289,30 @@ export default function EditorialArticleTemplate({
     <time dateTime={ISO_DAY_FMT.format(shownDate)}>{DATE_FMT.format(shownDate)}</time>
   ) : null;
 
-  // ── Eyebrow ──
-  // E2: "In the Community · {first location}"; P2: "{Seasonal, else the primary topic} · {eyebrow detail}".
-  const firstLocation = terms.locations[0]?.name ?? '';
-  const eyebrowTopic = crumbTopic(terms.primary, terms.secondary)?.name ?? '';
-  const eyebrow = p2
-    ? [eyebrowTopic, v2.eyebrow_detail ?? ''].filter(Boolean).join(' · ')
-    : [UI.inTheCommunity, firstLocation].filter(Boolean).join(' · ');
+  // ── Masthead chips (above the H1, where the text eyebrow was) ──
+  // E2: "In the Community" + one location (a city when the post has one, else its region).
+  // P2: Seasonal when the post carries it, else the primary topic + the post's other (thematic) topic.
+  const mainTopic = crumbTopic(terms.primary, terms.secondary);
+  const otherTopic =
+    [terms.primary, ...terms.secondary].find((t) => t && t.slug !== mainTopic?.slug && t.slug !== KH_TOPIC_SEASONAL) ?? null;
+  const location = terms.locations.find((l) => l.isCity) ?? terms.locations[0] ?? null;
+  const chips: { href: string; label: string }[] = p2
+    ? [mainTopic, otherTopic].filter((t): t is NonNullable<typeof t> => !!t).map((t) => ({ href: khTopicHref(t.slug), label: t.name }))
+    : [
+        { href: khTopicHref(KH_TOPIC_IN_THE_COMMUNITY), label: UI.inTheCommunity },
+        ...(location ? [{ href: khAreaHref(location.slug), label: location.name }] : []),
+      ];
+  const chipList = chips.length ? (
+    <ul className="ed-chips" aria-label={UI.chipsLabel}>
+      {chips.map((c, i) => (
+        <li key={c.href}>
+          <a href={c.href} className={i === 0 ? 'kh-chip kh-chip--primary' : 'kh-chip kh-chip--location'}>
+            {c.label}
+          </a>
+        </li>
+      ))}
+    </ul>
+  ) : null;
 
   // ── Office map + service-area list (Article V2's block, unchanged) ──
   const area = v2.service_area ? SERVICE_AREAS[v2.service_area] : null;
@@ -386,7 +411,7 @@ export default function EditorialArticleTemplate({
       )}
       <div className="panel">
         {crumbNav}
-        {eyebrow && <span className="eyebrow">{eyebrow}</span>}
+        {chipList}
         <h1>{article.title}</h1>
         {dek && <p className="dek">{dek}</p>}
         {byline}
@@ -396,7 +421,7 @@ export default function EditorialArticleTemplate({
     <header className={article.image ? 'masthead' : 'masthead masthead--no-frame'}>
       <div className="masthead-text">
         {crumbNav}
-        <span className="eyebrow">{eyebrow}</span>
+        {chipList}
         <h1>{article.title}</h1>
         {dek && <p className="dek">{dek}</p>}
       </div>
@@ -557,12 +582,6 @@ export default function EditorialArticleTemplate({
           )}
 
           <TopicServiceLink href={terms.primary?.serviceHref} text={terms.primary?.serviceCtaText} />
-
-          {hasArticleTerms(terms) && (
-            <div className="ed-terms">
-              <ArticleTermChips terms={terms} />
-            </div>
-          )}
         </article>
 
         {rail}

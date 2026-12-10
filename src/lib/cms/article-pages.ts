@@ -1,8 +1,8 @@
 import pool from '@/lib/db';
 import { sanitizeArticleBodyHtml } from '@/lib/cms/sanitize';
 import { NotFoundError } from '@/lib/cms/errors';
-import { clearKhTaxonomyCache, writeArticleRelated, writeArticleTerms } from '@/lib/cms/kh-taxonomy';
-import { normalizeRelatedSelection, normalizeTermSelection } from '@/lib/cms/kh-taxonomy-types';
+import { clearKhTaxonomyCache, getArticleTermSelectionTx, writeArticleRelated, writeArticleTerms } from '@/lib/cms/kh-taxonomy';
+import { normalizeRelatedSelection, normalizeTermSelection, withStraightAnswersTopic } from '@/lib/cms/kh-taxonomy-types';
 import { DEFAULT_ARTICLE_TEMPLATE, isArticleV2Object, parseArticleTemplate } from '@/lib/cms/article-v2';
 import { sanitizeArticleV2Content } from '@/lib/cms/article-v2-sanitize';
 
@@ -127,12 +127,16 @@ export async function updateArticleCmsContent(
         [template, v2 ? JSON.stringify(v2) : null, res.rows[0].id]
       );
     }
-    if (terms) {
+    // Brief 233: a watch page is always filed under Straight Answers (its primary topic), tagged by
+    // hand or not. A version with no `terms` key starts from the article's live tags.
+    const finalTerms =
+      template === 'sa-watch' ? withStraightAnswersTopic(terms ?? (await getArticleTermSelectionTx(client, res.rows[0].id))) : terms;
+    if (finalTerms) {
       // Same transaction as the content: a publish can never land the body
       // without its tags, or the tags without the body. Unknown slugs (a term
       // renamed or a location de-registered since the version was saved) are
       // dropped and logged — content state must not fail a publish.
-      const { unknown } = await writeArticleTerms(client, res.rows[0].id, terms);
+      const { unknown } = await writeArticleTerms(client, res.rows[0].id, finalTerms);
       if (unknown.length) console.warn(`[article publish] ${slug}: ignored unknown term(s) ${unknown.join(', ')}`);
     }
     if (related) {

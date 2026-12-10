@@ -70,7 +70,8 @@ export interface ArticleTermsDisplay {
   /** Brief 188: the primary topic also carries its service link (Track E), when it has one. */
   primary: (KhTermRef & { serviceHref?: string | null; serviceCtaText?: string | null }) | null;
   secondary: KhTermRef[];
-  locations: KhTermRef[];
+  /** Regions first, then cities. `isCity` tells them apart (the E2 masthead prefers a city chip). */
+  locations: (KhTermRef & { isCity?: boolean })[];
 }
 
 /** Brief 188 (Track B2): hand-picked related articles, at most this many. */
@@ -188,6 +189,21 @@ export function normalizeTermSelection(raw: unknown): ArticleTermSelection | nul
     .slice(0, KH_MAX_SECONDARY_TOPICS);
   const locations = Array.from(new Set(asSlugList(r.locations)));
   return { primary, secondary, locations };
+}
+
+/**
+ * Brief 233: a Straight Answers watch page is ALWAYS filed under the Straight Answers topic, as its
+ * primary topic — its breadcrumb leads there, so the topic page must list it without anyone tagging
+ * it by hand. Whatever primary it had becomes its first secondary topic. Applied when a watch-page
+ * version is saved (drafts.ts) and when it is published (article-pages.ts).
+ */
+export function withStraightAnswersTopic(sel: ArticleTermSelection | null): ArticleTermSelection {
+  const s = sel ?? { primary: null, secondary: [], locations: [] };
+  if (s.primary === KH_TOPIC_STRAIGHT_ANSWERS) return s;
+  const secondary = [s.primary, ...s.secondary]
+    .filter((t): t is string => !!t && t !== KH_TOPIC_STRAIGHT_ANSWERS)
+    .slice(0, KH_MAX_SECONDARY_TOPICS);
+  return { primary: KH_TOPIC_STRAIGHT_ANSWERS, secondary, locations: s.locations };
 }
 
 export function sameTermSelection(a: ArticleTermSelection, b: ArticleTermSelection): boolean {

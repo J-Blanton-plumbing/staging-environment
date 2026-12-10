@@ -9,6 +9,7 @@ import { updateArticleCmsContent } from '@/lib/cms/article-pages';
 import { sanitizeArticleV2Content } from '@/lib/cms/article-v2-sanitize';
 import { isArticleV2Object, normalizeArticleTemplate } from '@/lib/cms/article-v2';
 import { normalizeSa, saPublishProblems } from '@/lib/cms/straight-answers';
+import { normalizeTermSelection, withStraightAnswersTopic } from '@/lib/cms/kh-taxonomy-types';
 import { writeChangelog } from '@/lib/cms/changelog';
 import { ConflictError, NotFoundError, ValidationError } from '@/lib/cms/errors';
 import {
@@ -161,8 +162,12 @@ async function getLivePageState(
 function sanitizeVersionContent(pageType: string, content: unknown): unknown {
   if (pageType !== 'article' || !content || typeof content !== 'object' || Array.isArray(content)) return content;
   const c = content as Record<string, unknown>;
-  if (!('v2' in c) || !isArticleV2Object(c.v2)) return content;
-  return { ...c, v2: sanitizeArticleV2Content(c.v2) };
+  // Brief 233: a watch-page version is always filed under Straight Answers (kh-taxonomy-types.ts), so
+  // the editor shows the tag the publish writer is going to write.
+  const out: Record<string, unknown> =
+    normalizeArticleTemplate(c.template) === 'sa-watch' ? { ...c, terms: withStraightAnswersTopic(normalizeTermSelection(c.terms)) } : c;
+  if (!('v2' in out) || !isArticleV2Object(out.v2)) return out;
+  return { ...out, v2: sanitizeArticleV2Content(out.v2) };
 }
 
 /**

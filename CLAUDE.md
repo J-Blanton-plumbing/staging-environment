@@ -255,6 +255,17 @@ That branch (`a6c1adb`, *"Brief 100: remove septic service language from 6 Knowl
 
 Nothing on the branch was touched. The Brief 181 session found it only because the working tree's HEAD had moved to it mid-task; the extraction that briefly swept its deploy step into `scripts/deploy.sh` was caught by a fidelity check and reverted, and `scripts/deploy.sh` on `main` contains **no** Brief 100 content.
 
+## Dev server — Claude owns it (rule from Marketing, 2026-12-09)
+
+The dev server is Claude's responsibility, not the user's. The user reads the site from it (also from another machine, hence `-H 0.0.0.0`).
+
+- **Where it runs:** from `C:\b233`, port **3000**, inside a detached psmux session named **`dev`**, so it does not depend on any Claude session:
+  `psmux new-session -d -s dev -c C:\b233` (only if `psmux ls` shows no `dev`), then
+  `psmux send-keys -t dev 'cd C:\b233; npx next dev -H 0.0.0.0 -p 3000' Enter`
+- **Never stop it.** To verify something (a build, a second server, a byte gate), use **another port** and another dist dir (`NEXT_DIST_DIR=.next-…`), never port 3000 and never the `.next` folder the dev server is using.
+- **Before saying "done" / "listo" on ANY task:** check that `http://localhost:3000/knowledge-hub` answers **200**. If it does not, restart it yourself in the `dev` session (look at the pane first: `psmux capture-pane -p -t dev`), re-check, and only then report.
+- If `npx` offers to download `next`, answer **n**: it means `C:\b233\node_modules` is missing or incomplete (it is a real copy of `C:\staging-environment\node_modules` since 2026-12-09; re-copy with `robocopy … /E`).
+
 ## Verification checklist (run after every brief)
 
 Claude Code should always self-verify before reporting done:
