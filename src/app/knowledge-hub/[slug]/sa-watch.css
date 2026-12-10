@@ -182,3 +182,10 @@
   .sa-watch .cta-btns{flex-direction:column;gap:12px}
   .sa-watch .cta-btns .btn{width:100%}
 }
+/* T-002: mobile card rows - the card's content sits inside its link, so the link is the grid (thumbnail left, label and title filling the rest); on the article it squeezed everything into the 120px column */
+@media(max-width:860px){
+  .sa-watch .more article{display:block}
+  .sa-watch .more article a{display:grid;grid-template-columns:120px 1fr;grid-template-rows:auto 1fr;gap:4px 14px;align-items:start}
+  .sa-watch .more article img{grid-row:1/3}
+  .sa-watch .more article small,.sa-watch .more article h3{grid-column:2}
+}
