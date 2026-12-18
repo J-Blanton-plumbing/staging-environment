@@ -14,7 +14,7 @@ import YouTubeFacade from '@/components/home/YouTubeFacade';
 import OfficeFinder, { type FinderOffice } from '@/components/home/OfficeFinder';
 import { IMAGE_HOSTS, OG_IMAGE, STATIC_META } from '@/components/home/ClassicHome';
 import { sanitizeHome2026Content } from '@/lib/cms/sanitize';
-import { HOME_2026_SLUG, fill, resolveHome2026Content } from '@/lib/cms/home-2026-content';
+import { HOME_2026_SLUG, fill, heroMp4For, resolveHome2026Content } from '@/lib/cms/home-2026-content';
 import { getMainPageContent } from '@/lib/cms/main-pages';
 import { getHome2026Preview } from '@/lib/cms/preview';
 import { getMainPageMeta } from '@/lib/cms/page-meta';
@@ -166,7 +166,7 @@ export default async function Home2026() {
       <Home2026Root>
         {/* 1. HERO */}
         <section className="hub-hero hub-hero--video">
-          <HomeHeroVideo desktopSrc={c.hero.videoDesktop} mobileSrc={c.hero.videoMobile} poster={c.hero.poster} className="hero-video" scrim={false} />
+          <HomeHeroVideo desktopSrc={c.hero.videoDesktop} mobileSrc={c.hero.videoMobile} desktopMp4={heroMp4For(c.hero.videoDesktop)} mobileMp4={heroMp4For(c.hero.videoMobile)} poster={c.hero.poster} className="hero-video" scrim={false} />
           <div className="hub-hero-in">
             <span className="t-eyebrow pv-in h26-on-dark" style={{ ['--i' as string]: 0 }}>
               {c.hero.eyebrow}

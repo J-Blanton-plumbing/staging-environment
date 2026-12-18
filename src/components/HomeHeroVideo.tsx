@@ -20,6 +20,8 @@ const MOBILE_QUERY = '(max-width: 780px)';
 export default function HomeHeroVideo({
   desktopSrc = DESKTOP_SRC,
   mobileSrc = MOBILE_SRC,
+  desktopMp4,
+  mobileMp4,
   poster = '/images/hero-poster.webp',
   className,
   scrim = true,
@@ -27,6 +29,12 @@ export default function HomeHeroVideo({
   /** Brief 219: the two sources and the poster, from /admin/home. */
   desktopSrc?: string;
   mobileSrc?: string;
+  /**
+   * T-002: optional H.264 MP4 twins of the two sources. When the chosen size has one, the video gets
+   * <source> children (WebM first, then MP4) so Safari / iOS, which may not play the WebM, falls back.
+   */
+  desktopMp4?: string;
+  mobileMp4?: string;
   poster?: string;
   /**
    * Brief 220 (Homepage 2026): the <video>'s class instead of the Classic hero's Tailwind classes,
@@ -38,11 +46,14 @@ export default function HomeHeroVideo({
 } = {}) {
   const videoRef = useRef<HTMLVideoElement>(null);
   const [src, setSrc] = useState<string | null>(null);
+  const [mp4, setMp4] = useState<string | undefined>(undefined);
   const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
-    setSrc(window.matchMedia(MOBILE_QUERY).matches ? mobileSrc : desktopSrc);
-  }, [desktopSrc, mobileSrc]);
+    const mobile = window.matchMedia(MOBILE_QUERY).matches;
+    setSrc(mobile ? mobileSrc : desktopSrc);
+    setMp4(mobile ? mobileMp4 : desktopMp4);
+  }, [desktopSrc, mobileSrc, desktopMp4, mobileMp4]);
 
   useEffect(() => {
     // Safety net: src arrives after hydration, and some browsers won't
@@ -53,6 +64,7 @@ export default function HomeHeroVideo({
   return (
     <>
       <video
+        key={mp4 ? `${src}|${mp4}` : undefined}
         ref={videoRef}
         autoPlay
         loop
@@ -60,11 +72,14 @@ export default function HomeHeroVideo({
         playsInline
         preload="metadata"
         poster={poster}
-        src={src ?? undefined}
+        src={mp4 ? undefined : (src ?? undefined)}
         onPlaying={() => setPlaying(true)}
         className={className ?? 'absolute inset-0 w-full h-full object-cover z-[1]'}
         aria-hidden={className ? true : undefined}
-      />
+      >
+        {mp4 && src && <source src={src} type="video/webm" />}
+        {mp4 && <source src={mp4} type="video/mp4" />}
+      </video>
       {/* Legibility scrim replicating the live site's look. The live hero has
           no CSS overlay — its darkness is baked into the old export's color
           grade (measured avg RGB [62,49,50] vs the new export's [121,89,90],

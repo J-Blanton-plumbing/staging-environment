@@ -450,6 +450,22 @@ const RETIRED_CARD_IMAGES: Record<string, string> = {
 const retiredCardImage = (src: string): string => RETIRED_CARD_IMAGES[src] ?? src;
 
 /**
+ * T-002: the hero video with J (AI) and its poster, swapped the same way (only the exact old values).
+ * Each AI WebM has an H.264 MP4 twin for Safari / iOS: `heroMp4For` gives it to the player.
+ */
+const RETIRED_HERO_MEDIA: Record<string, string> = {
+  '/videos/homepage-hero-desktop.webm': '/videos/homepage-hero-desktop-ai.webm',
+  '/videos/homepage-hero-mobile.webm': '/videos/homepage-hero-mobile-ai.webm',
+  '/images/hero-poster.webp': '/images/hero-poster-ai.webp',
+};
+const retiredHeroMedia = (src: string): string => RETIRED_HERO_MEDIA[src] ?? src;
+const HERO_MP4: Record<string, string> = {
+  '/videos/homepage-hero-desktop-ai.webm': '/videos/homepage-hero-desktop-ai.mp4',
+  '/videos/homepage-hero-mobile-ai.webm': '/videos/homepage-hero-mobile-ai.mp4',
+};
+export const heroMp4For = (src: string): string | undefined => HERO_MP4[src];
+
+/**
  * Stored content → render values. Never throws and never returns undefined: a blank, missing or
  * unusable value falls back to its default, so a half-filled row, a malformed array or a bad URL
  * can't break the page. `imageHosts` = the https hosts next.config allows for next/image.
@@ -579,9 +595,9 @@ export function resolveHome2026Content(
       h1: v('hero_h1'),
       intro: v('hero_intro'),
       ctaLabel: v('hero_cta'),
-      poster: v('hero_poster'),
-      videoDesktop: v('hero_video_desktop'),
-      videoMobile: v('hero_video_mobile'),
+      poster: retiredHeroMedia(v('hero_poster')),
+      videoDesktop: retiredHeroMedia(v('hero_video_desktop')),
+      videoMobile: retiredHeroMedia(v('hero_video_mobile')),
     },
     rating,
     reviewCount,
