@@ -206,12 +206,12 @@ export const H26_LIST_DEFAULTS: {
   ],
   services_cards: [
     { id: 'emergency', title: 'Emergency', href: '/emergency-plumbing', description: 'We offer fast drain and plumbing services for emergencies.', image: `${IMG}/cards/svc-emergency.webp`, alt: 'Homeowner on the phone while water leaks from the pipe under her kitchen sink into a bucket' },
-    { id: 'plumbing', title: 'Plumbing', href: '/services/plumbing', description: 'Our Illinois-certified plumbers are trained and skilled for complex plumbing tasks.', image: `${IMG}/cards/plumbing.webp`, alt: 'J. Blanton plumber working on the faucet of a basement utility sink' },
-    { id: 'sewer', title: 'Sewer', href: '/services/sewer', description: 'Sewer services ensure clogs are resolved and plumbing stays smooth.', image: `${IMG}/cards/sewer.webp`, alt: 'J. Blanton plumber running sewer lining equipment in a backyard' },
-    { id: 'drain', title: 'Drain', href: '/services/drain', description: 'Drain services keep your home’s plumbing running smoothly.', image: `${IMG}/cards/drains.webp`, alt: 'J. Blanton plumber working on the drain under a kitchen sink' },
-    { id: 'water-heater', title: 'Water Heater', href: '/services/water-heater', description: 'Ensure consistent hot water with J. Blanton Plumbing’s water heater services.', image: `${IMG}/cards/water-heater.webp`, alt: 'J. Blanton plumber measuring for a water heater installation' },
+    { id: 'plumbing', title: 'Plumbing', href: '/services/plumbing', description: 'Our Illinois-certified plumbers are trained and skilled for complex plumbing tasks.', image: `${IMG}/cards/plumbing-ai.webp`, alt: 'J. Blanton plumber working on the faucet of a basement utility sink' },
+    { id: 'sewer', title: 'Sewer', href: '/services/sewer', description: 'Sewer services ensure clogs are resolved and plumbing stays smooth.', image: `${IMG}/cards/sewer-ai.webp`, alt: 'J. Blanton plumber running sewer lining equipment in a backyard' },
+    { id: 'drain', title: 'Drain', href: '/services/drain', description: 'Drain services keep your home’s plumbing running smoothly.', image: `${IMG}/cards/drains-ai.webp`, alt: 'J. Blanton plumber working on the drain under a kitchen sink' },
+    { id: 'water-heater', title: 'Water Heater', href: '/services/water-heater', description: 'Ensure consistent hot water with J. Blanton Plumbing’s water heater services.', image: `${IMG}/cards/water-heater-ai.webp`, alt: 'J. Blanton plumber measuring for a water heater installation' },
     { id: 'water-quality', title: 'Water Quality', href: '/services/water-quality', description: 'Water filtration ensures clean, safe water and protects your health and plumbing.', image: `${IMG}/cards/svc-water-quality.webp`, alt: 'Under-sink water filtration system installed by J. Blanton Plumbing' },
-    { id: 'commercial', title: 'Commercial', href: '/services/commercial', description: 'Reliable and efficient plumbing solutions tailored to meet the needs of your business.', image: `${IMG}/cards/commercial.webp`, alt: 'J. Blanton plumber checking a commercial pump system' },
+    { id: 'commercial', title: 'Commercial', href: '/services/commercial', description: 'Reliable and efficient plumbing solutions tailored to meet the needs of your business.', image: `${IMG}/cards/commercial-ai.webp`, alt: 'J. Blanton plumber checking a commercial pump system' },
   ],
   jobs: [
     {
