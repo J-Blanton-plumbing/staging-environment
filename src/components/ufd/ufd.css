@@ -1,0 +1,47 @@
+/* UFD-01: the "Unclogs for Dogs" bar (1A) and the Bathrooms card. Scoped under each page root so the ID-scoped page rules (#city-hub-v2 h2, #sewer-v2 …) cannot restyle it. Loaded only via UfdStyles (next/dynamic). */
+.ufd-scope{--c-carmine:#BC0E0E;--c-midnight:#0A1B2E;--c-cream:#F9F3EC;--c-glaucous:#8CB0EC;--c-sand-300:#E8DCCC;--c-sand-200:#F1E8DC;--c-rosewood:#540606;--c-cerulean:#1560E6;--r-pill:999px;--r-panel:14px;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd{--ufd-pad:clamp(22px,4vw,48px);font-family:var(--font-nunito),'Nunito',system-ui,sans-serif;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd img{display:block;width:100%;height:100%;object-fit:cover;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-eyebrow{font-family:var(--font-industry),'Arial',sans-serif;font-weight:700;font-size:14px;letter-spacing:.14em;text-transform:uppercase;margin:0 0 12px;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-title{font-family:var(--font-industry),'Arial',sans-serif;font-weight:700;font-size:clamp(26px,2.7vw,38px);line-height:1.12;margin:0 0 12px;max-width:30ch;text-wrap:balance;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-pill{display:inline-flex;align-items:center;min-height:32px;padding:0 16px;margin:0 0 16px;border-radius:var(--r-pill);font-family:var(--font-industry),'Arial',sans-serif;font-weight:500;font-size:13px;letter-spacing:1px;text-transform:uppercase;background:var(--c-midnight);color:var(--c-cream);}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a .ufd-pill{background:var(--c-carmine);}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-text{font-size:clamp(16px,1.35vw,18px);line-height:1.5;margin:0 0 22px;max-width:46ch;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;white-space:nowrap;padding:15px 28px;border-radius:10px;font-family:var(--font-industry),'Arial',sans-serif;font-weight:500;font-size:15px;letter-spacing:1px;text-transform:uppercase;text-decoration:none;border:1px solid transparent;transition:background .15s,color .15s,border-color .15s;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-btn:focus-visible{outline:3px solid var(--c-cerulean);outline-offset:3px;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-btn--cream{background:var(--c-cream);color:var(--c-carmine);}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-btn--cream:hover{background:var(--c-sand-300);}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-btn--red{background:var(--c-carmine);color:var(--c-cream);}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-btn--red:hover{background:var(--c-rosewood);}
+
+/* A: Barra. Full-bleed Midnight bar, photo on the right fading into it. */
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a{background:var(--c-midnight);color:var(--c-cream);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,54%);min-height:300px;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-copy{padding:36px var(--ufd-pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:760px;justify-self:end;width:100%;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a .ufd-eyebrow{color:var(--c-glaucous);}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo{position:relative;min-height:300px;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo img{position:absolute;inset:0;object-position:50% 60%;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-midnight) 0%,rgba(10,27,46,0) 22%);}
+@media(max-width:900px){
+  :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a{grid-template-columns:1fr;}
+  :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo{order:-1;min-height:0;aspect-ratio:3/2;}
+  :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo::after{background:linear-gradient(0deg,var(--c-midnight) 0%,rgba(10,27,46,0) 25%);}
+  :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-copy{max-width:none;padding:24px var(--ufd-pad) 32px;}
+  :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a .ufd-btn{width:100%;}
+}
+
+
+/* Bathrooms card ("Bath B"): same box geometry as the sibling cards; the navy is a backdrop that extends below the card. */
+:is(#city-hub-v2,.home-2026) .bath-b{--c-midnight:#0A1B2E;--c-cream:#F9F3EC;--c-carmine:#BC0E0E;--c-sand-300:#E8DCCC;position:relative;background:none;}
+:is(#city-hub-v2,.home-2026) .bath-b::before{content:"";position:absolute;left:0;right:0;top:0;bottom:-22px;background:#0A1B2E;border-radius:14px;z-index:0;}
+:is(#city-hub-v2,.home-2026) .bath-b>*{position:relative;z-index:1;}
+:is(#city-hub-v2,.home-2026) .bath-b .bath-panel{width:100%;aspect-ratio:16/10;display:flex;align-items:center;justify-content:center;}
+:is(#city-hub-v2,.home-2026) .bath-b .bath-panel img{width:58%;max-width:240px;height:auto;display:block;}
+:is(#city-hub-v2,.home-2026) .bath-b .bath-b-body{padding:0 18px;flex:1;display:flex;flex-direction:column;}
+:is(#city-hub-v2,.home-2026) .bath-b .svc-title a{color:#F9F3EC;}
+:is(#city-hub-v2,.home-2026) .bath-b .svc-desc{color:#E8DCCC;}
+:is(#city-hub-v2,.home-2026) .bath-b .bath-btn{margin-top:auto;box-sizing:border-box;height:48px;padding:0 14px;display:inline-flex;align-items:center;justify-content:center;gap:8px;align-self:flex-start;max-width:100%;white-space:nowrap;background:#F9F3EC;color:#BC0E0E;border:1px solid #F9F3EC;border-radius:10px;font-family:var(--font-industry),Arial,sans-serif;font-weight:500;font-size:14px;letter-spacing:.5px;text-transform:uppercase;text-decoration:none;}
+:is(#city-hub-v2,.home-2026) .bath-b .bath-btn:hover{background:#E8DCCC;border-color:#E8DCCC;}
+:is(#city-hub-v2,.home-2026) .bath-b .bath-btn:focus-visible{outline:3px solid #1560E6;outline-offset:3px;}
+:is(#city-hub-v2,.home-2026) .bath-b .bath-ext{display:inline-flex;line-height:0;}
+@media(max-width:1320px){:is(#city-hub-v2,.home-2026) .bath-b .bath-btn{font-size:13px;letter-spacing:.2px;padding:0 10px;gap:6px;}}
+@media(max-width:640px){:is(#city-hub-v2,.home-2026) .bath-b .bath-panel{aspect-ratio:2.2/1;}:is(#city-hub-v2,.home-2026) .bath-b .bath-btn{align-self:stretch;width:100%;font-size:14px;letter-spacing:.5px;padding:0 14px;}}

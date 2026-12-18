@@ -32,6 +32,9 @@ import { orderLocatorOffices } from '@/lib/content/locator';
 import { resolveOfficeOverrides } from '@/lib/content/cities';
 import { formatOfficeAddress } from '@/lib/cms/offices';
 import { homeServiceDirectory } from '@/lib/content/home-service-directory';
+import UnclogsBanner from '@/components/ufd/UnclogsBanner';
+import BathroomsCard from '@/components/ufd/BathroomsCard';
+import { UFD_BATHROOMS_CARD_ENABLED } from '@/lib/ufd';
 
 /*
  * Brief 220 — Homepage 2026 (Real Jobs, no Elfsight), the second homepage record (main_pages row
@@ -224,6 +227,7 @@ export default async function Home2026() {
                   </Link>
                 </article>
               ))}
+              {UFD_BATHROOMS_CARD_ENABLED ? <BathroomsCard /> : null}
             </div>
             <details className="svc-dir">
               <summary className="svc-dir-head">
@@ -324,6 +328,9 @@ export default async function Home2026() {
             <JobStories jobs={c.reviews.jobs} label={c.reviews.jobsLabel} photosLabel={c.reviews.photosLabel} readOnGoogle={c.reviews.readOnGoogle} />
           </div>
         </section>
+
+        {/* UFD-01: "Unclogs for Dogs" bar (src/lib/ufd.ts is the master switch). */}
+        <UnclogsBanner />
 
         {/* 6. WHY J. BLANTON + BRAND VIDEO (click-to-load) */}
         <section className="sec h26-bg-sand" id="why-us">

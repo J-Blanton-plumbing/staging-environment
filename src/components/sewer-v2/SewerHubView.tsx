@@ -5,6 +5,7 @@ import type { SewerSharedContent } from '@/lib/content/sewer-v2/types';
 import { SewerIcon } from './icons';
 import { parseStyle as s, type SewerPhone } from './SewerNodes';
 import SewerV2Root from './SewerV2Root';
+import UnclogsBanner from '@/components/ufd/UnclogsBanner';
 import { SewerHubServices } from './SewerServices';
 import SewerNdc from './SewerNdc';
 import SewerFaqList from './SewerFaqList';
@@ -74,6 +75,9 @@ export default function SewerHubView({ hub, shared, phone }: { hub: SewerHubCont
           <SewerHubServices shared={shared} />
         </div>
       </section>
+
+      {/* UFD-01: "Unclogs for Dogs" bar — the sewer hub only (src/lib/ufd.ts is the master switch). */}
+      <UnclogsBanner />
 
       <section className="sec" style={s('background:#F1E8DC')}>
         <div className="wrap hub-split">

@@ -1094,6 +1094,10 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 #    from their rows (scripts/check-city-pages-live.mjs --compare, deploy.yml).
 #    Best-effort: an unreachable page is logged, never fatal.
 node scripts/check-city-pages-live.mjs --snapshot --base=http://localhost:3000 --out=.city-pages-snapshot
+# -- UFD-01: the "Unclogs for Dogs" bar + Bathrooms card change the Tier 1 hubs and /services/sewer ON PURPOSE.
+#    Declared (only where the live build and the new code disagree) so the two live checks below do not
+#    fail a markup delta that is exactly what shipped. Never fatal. See the script's header.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/ufd-01-mark-expected-changes.ts || true
 # 2. Seeds (write-once per page: a row that already holds hub / V2 content is
 #    "already loaded, no change" - runs every deploy, never overwrites a
 #    Marketing edit). Each existing row is archived first, every column

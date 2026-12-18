@@ -3,6 +3,9 @@ import { PhoneLink, PhoneNumber } from '@/components/PhoneLink';
 import ScheduleTrigger from '@/components/schedule/ScheduleTrigger';
 import type { CityHubRender, CityHubShared, HubPhoto } from '@/lib/city-hub-cms/model';
 import { fillPattern, hubPlumberJsonLd } from '@/lib/city-hub-cms/model';
+import UnclogsBanner from '@/components/ufd/UnclogsBanner';
+import BathroomsCard from '@/components/ufd/BathroomsCard';
+import { ufdBarOnHub, ufdBathCardOnHub } from '@/lib/ufd';
 import type { AggregateRatingNode } from '@/lib/schema/aggregate-rating';
 import { faqPageJsonLd, hubBreadcrumbJsonLd, ldJson, schemaPhone } from '@/lib/schema/city-pages';
 import CityHubRoot from './CityHubRoot';
@@ -276,6 +279,8 @@ export default function CityHubView({
           </a>
         </article>
       ))}
+      {/* UFD-01: rendered in the grid's last slot only on Tier 1 hubs (the ternary keeps the slot stable when off). */}
+      {ufdBath ? <BathroomsCard /> : null}
     </div>
   );
   const breadcrumbJsonLd = bc ?hubBreadcrumbJsonLd(bc.trail, bc.current, `https://jblantonplumbing.com/${hub.slug}`) : null;
@@ -305,6 +310,10 @@ export default function CityHubView({
   // Brief 229 — the Tier 1 template v7 (the 3 pilot hubs only): its services and office sections each
   // render in the JSX slot of the section they replace, so every other hub renders exactly as before.
   const v7 = hub.tier1 === 'v7';
+  // UFD-01: Tier 1 hubs only (src/lib/ufd.ts). The bar sits between Services and the Office/map block; the
+  // Bathrooms card joins the card grid, except on the v7 layout (Mokena / Tinley Park / Skokie): bar only.
+  const ufdBar = ufdBarOnHub(hub.slug);
+  const ufdBath = ufdBathCardOnHub(hub.slug, v7);
   const areasPanel = hub.office.serviceAreas;
   const faqJsonLd = hub.faq.items.length ? faqPageJsonLd(hub.faq.items) : null;
   const heroPhoto = hub.hero.photo === 'standard' ? SH.vanPhoto : hub.hero.photo;
@@ -508,6 +517,9 @@ export default function CityHubView({
           )}
         </div>
       </section>
+
+      {/* UFD-01: "Unclogs for Dogs" bar — after Services, before the Office / map block (Tier 1 hubs only). */}
+      {ufdBar ? <UnclogsBanner /> : null}
 
       {/* 4. OFFICE — Brief 229: a v7 hub's map band + office card + service-areas panel in this slot */}
       {v7 && areasPanel ? (
