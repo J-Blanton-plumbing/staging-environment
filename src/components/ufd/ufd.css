@@ -19,11 +19,12 @@
 :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-copy{padding:36px var(--ufd-pad);display:flex;flex-direction:column;justify-content:center;align-items:flex-start;max-width:760px;justify-self:end;width:100%;}
 :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a .ufd-eyebrow{color:var(--c-glaucous);}
 :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo{position:relative;min-height:300px;}
-:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo img{position:absolute;inset:0;object-position:50% 60%;}
+:is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo img{position:absolute;inset:0;object-position:50% 35%;}
 :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--c-midnight) 0%,rgba(10,27,46,0) 22%);}
 @media(max-width:900px){
   :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a{grid-template-columns:1fr;}
   :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo{order:-1;min-height:0;aspect-ratio:3/2;}
+  :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo img{object-position:60% 35%;}
   :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-photo::after{background:linear-gradient(0deg,var(--c-midnight) 0%,rgba(10,27,46,0) 25%);}
   :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a-copy{max-width:none;padding:24px var(--ufd-pad) 32px;}
   :is(#city-hub-v2,#sewer-v2,.home-2026) .ufd-scope .ufd-a .ufd-btn{width:100%;}

@@ -7,10 +7,10 @@ const UfdStyles = dynamic(() => import('./UfdStyles'));
 
 /*
   UFD-01 — the approved "1A" bar. Copy is exact, supplied by Marketing. The photo is the CloudFront file as is
-  (plain <img>, no re-optimisation); the crop is CSS only. Reused as-is on the home page, the Tier 1 city hubs
+  (plain <img>, no re-optimisation; file served from /public as supplied); the crop is CSS only. Reused as-is on the home page, the Tier 1 city hubs
   and the sewer hub; the master switch is UFD_BANNER_ENABLED (src/lib/ufd.ts).
 */
-const IMG = 'https://d1rplazj5a80fb.cloudfront.net/images/articles/dog2.webp';
+const IMG = '/images/ufd/employees-pickup-truck.jpg';
 const HREF = 'https://i.jblantonplumbing.com/clogs-for-dogs';
 const ALT = 'Two J. Blanton team members and a colleague standing beside a truck bed loaded with bags of dog food';
 
