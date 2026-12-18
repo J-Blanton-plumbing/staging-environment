@@ -430,6 +430,26 @@ const obj = (v: unknown) => (v && typeof v === 'object' && !Array.isArray(v) ? (
 const arr = (v: unknown) => (Array.isArray(v) ? v : []);
 
 /**
+ * T-001: the home shows no real people. The five Services card photos stored in the CMS record (the
+ * Brief 220 uploads, and the committed originals) are swapped for their AI versions at render. Only
+ * these exact old values are swapped, so a photo an editor picks later in /admin/home still wins.
+ */
+const CDN_CMS = 'https://d1ze053a37fps5.cloudfront.net/uploads/cms';
+const RETIRED_CARD_IMAGES: Record<string, string> = {
+  [`${CDN_CMS}/1793136294829-plumbing.webp`]: `${IMG}/cards/plumbing-ai.webp`,
+  [`${CDN_CMS}/1793136294890-sewer.webp`]: `${IMG}/cards/sewer-ai.webp`,
+  [`${CDN_CMS}/1793136294952-drains.webp`]: `${IMG}/cards/drains-ai.webp`,
+  [`${CDN_CMS}/1793136294990-water-heater.webp`]: `${IMG}/cards/water-heater-ai.webp`,
+  [`${CDN_CMS}/1793136295070-commercial.webp`]: `${IMG}/cards/commercial-ai.webp`,
+  [`${IMG}/cards/plumbing.webp`]: `${IMG}/cards/plumbing-ai.webp`,
+  [`${IMG}/cards/sewer.webp`]: `${IMG}/cards/sewer-ai.webp`,
+  [`${IMG}/cards/drains.webp`]: `${IMG}/cards/drains-ai.webp`,
+  [`${IMG}/cards/water-heater.webp`]: `${IMG}/cards/water-heater-ai.webp`,
+  [`${IMG}/cards/commercial.webp`]: `${IMG}/cards/commercial-ai.webp`,
+};
+const retiredCardImage = (src: string): string => RETIRED_CARD_IMAGES[src] ?? src;
+
+/**
  * Stored content → render values. Never throws and never returns undefined: a blank, missing or
  * unusable value falls back to its default, so a half-filled row, a malformed array or a bad URL
  * can't break the page. `imageHosts` = the https hosts next.config allows for next/image.
@@ -496,7 +516,7 @@ export function resolveHome2026Content(
         title: str(c.title).trim(),
         href: usable('url', str(c.href)) ?? '',
         description: str(c.description).trim(),
-        image: usable('image', str(c.image)) ?? '',
+        image: retiredCardImage(usable('image', str(c.image)) ?? ''),
         alt: str(c.alt).trim(),
       };
     })
