@@ -1,0 +1,239 @@
+{
+ "template": "city-hub",
+ "hub": {
+  "schema": 1,
+  "tier1": "v7",
+  "serviceHub": "columbus",
+  "breadcrumb": {
+   "trail": [
+    {
+     "label": "Locations",
+     "href": "/locations"
+    },
+    {
+     "label": "Ohio",
+     "href": "/locations/ohio"
+    }
+   ],
+   "current": "Worthington"
+  },
+  "hero": {
+   "eyebrow": "24/7 Local Plumbers",
+   "h1": "Plumbers in Worthington, OH",
+   "sub": "Our Worthington office is on North High Street, and our phone line is open 24/7. Call us for anything from a slow drain to a sewer backup. Upfront pricing on every job.",
+   "photo": "standard",
+   "crop": "standard"
+  },
+  "trust": [
+   "Serving homeowners 30+ years",
+   "Local office on N. High Street",
+   "{{company_rating}} stars · {{company_review_count}} Google reviews across all locations"
+  ],
+  "services": {
+   "h2": "Plumbing Services in Worthington",
+   "intro": "From a kitchen drain that won’t clear to a sewer line that keeps backing up, our plumbers handle it day or night. Pick a service to see how we handle it.",
+   "featured": {
+    "eyebrow": "Same-Day Service Available",
+    "title": "Drain Cleaning in Worthington",
+    "href": "/columbus/drain-cleaning",
+    "intro": "Slow, gurgling or backed-up drains, cleared at the source. If a clog keeps coming back, we can run a camera down the line and show you why.",
+    "cta": "Learn more about drain cleaning",
+    "image": {
+     "src": "/images/city-hubs/drain-cleaning-outdoor-drain.webp",
+     "alt": "J. Blanton plumber clearing an outdoor drain"
+    }
+   },
+   "list": [
+    {
+     "title": "Water Heaters",
+     "href": "/columbus/water-heater-repair",
+     "desc": "Repair and replacement for tank and tankless units that leak, rumble or run out of hot water.",
+     "image": {
+      "src": "/images/city-hubs/water-heater-tank-service.webp",
+      "alt": "J. Blanton plumber checking the controls at the base of a basement water heater"
+     }
+    },
+    {
+     "title": "Sump Pumps",
+     "href": "/columbus/sump-pumps",
+     "desc": "Repair, replacement and battery backups to help keep your basement dry in heavy rain.",
+     "image": {
+      "src": "/images/city-hubs/sump-pump-pit-repair.webp",
+      "alt": "J. Blanton plumber working on the wiring of a basement sump pump pit"
+     }
+    },
+    {
+     "title": "Emergency Plumbing",
+     "href": "/columbus/emergency-plumbing",
+     "desc": "Burst pipes, sewer backups and no hot water, any time of day or night.",
+     "image": {
+      "src": "/images/city-hubs/emergency-leak-under-kitchen-sink.webp",
+      "alt": "Homeowner on the phone while water leaks from the pipe under her kitchen sink into a bucket"
+     }
+    },
+    {
+     "title": "Sewer Repair",
+     "href": "/columbus/sewer-repair",
+     "desc": "Roots, cracks and repeat backups in the line from your house to the street.",
+     "image": {
+      "src": "/images/city-hubs/sewer-repair-lining-machine.webp",
+      "alt": "J. Blanton plumbers working a sewer lining machine connected to the cleanout at a residential sewer repair"
+     }
+    },
+    {
+     "title": "Toilets & Fixtures",
+     "href": "/columbus/toilet-installation-repair",
+     "desc": "Running toilets, dripping faucets and new fixtures for kitchens and baths.",
+     "image": {
+      "src": "/images/city-hubs/toilet-fill-valve-repair.webp",
+      "alt": "J. Blanton plumber leaning over an open toilet tank to check the fill valve during a toilet repair"
+     }
+    },
+    {
+     "title": "Burst & Frozen Pipes",
+     "href": "/columbus/burst-pipe-repair",
+     "desc": "Repair for pipes that freeze and split in outside walls, crawl spaces and garages.",
+     "image": {
+      "src": "/images/city-hubs/burst-copper-pipe-basement.webp",
+      "alt": "Water spraying from a burst copper pipe in a basement"
+     }
+    }
+   ],
+   "cards": []
+  },
+  "office": {
+   "eyebrow": "On North High Street",
+   "h2": "Our Worthington Office",
+   "body": "Our plumbers work close to homes in Worthington and the neighborhoods around it. We’ve been serving homeowners for more than 30 years, and our phone line is open 24/7.",
+   "address": "5655 N. High Street, Suite 6, Worthington, OH 43085",
+   "areasH3": "",
+   "areas": [],
+   "more": "/locations/ohio",
+   "gbpUrl": "https://maps.app.goo.gl/d6vtxaiCdsxXdLfM9",
+   "mapCid": "606387652416717597",
+   "license": "Ohio plumbing license PL.12313",
+   "serviceAreas": {
+    "h3": "Communities We Serve Near Worthington",
+    "towns": [
+     {
+      "label": "Beechwold"
+     },
+     {
+      "label": "Broadmeadows"
+     },
+     {
+      "label": "Linworth"
+     },
+     {
+      "label": "Old Clintonville"
+     },
+     {
+      "label": "Riverlea"
+     },
+     {
+      "label": "Whetstone"
+     }
+    ],
+    "closing": "Don’t see your neighborhood listed? We may still serve it. Call us 24/7 and we’ll let you know.",
+    "stateUrl": "/locations/ohio",
+    "stateName": "Ohio"
+   },
+   "schemaTelephone": "+1-614-758-9446"
+  },
+  "depth": {
+   "h2": "What Worthington Homes Need From a Plumber",
+   "intro": "[Worthington was founded in 1803](https://www.worthington.org/81/About-Worthington), but most of its homes are much newer than that. According to U.S. Census Bureau data, [more than half were built in the 1950s and 60s](https://censusreporter.org/data/table/?table=B25034&geo_ids=16000US3986604&primary_geo_id=16000US3986604). Homes that age tend to run into the same few plumbing problems.",
+   "tiles": [
+    {
+     "title": "Plumbing From the 1950s and 60s",
+     "body": "[Galvanized pipe was common before the 1960s](https://www.ebmud.com/water/about-your-water/water-quality/lead-information/galvanized-iron-pipes), so some of Worthington’s older homes may still have it. Once its zinc coating wears away, the pipe rusts from the inside. The first signs are easy to miss: weaker water pressure or rusty water. If your home still has its original pipes, we can check them, [fix the leaks](/columbus/leak-repairs) and tell you what can wait. For homes that are older still, see our guide to [plumbing problems in older Columbus-area homes](/knowledge-hub/old-house-plumbing-problems-grandview-worthington-german-village)."
+    },
+    {
+     "title": "The Sewer Line Is Yours, All the Way to the Main",
+     "body": "In Worthington, [the sewer line from your house is your responsibility](https://www.worthington.org/317/Sewer), including the connection at the city’s main. [Tree roots follow the moisture](https://www.clevelandohio.gov/sites/clevelandohio/files/2023-06/TreeRootsInSewers2022.pdf) that escapes from a cracked line and grow into the pipe. If more than one drain is slow, or the toilet gurgles when you run the washer, start with a [camera inspection](/columbus/video-camera-sewer-inspections). You’ll see the inside of the line before you decide on a [sewer repair](/columbus/sewer-repair)."
+    },
+    {
+     "title": "Heavy Rain and Wet Basements",
+     "body": "Heavy rain has caused [sewer overflows and basement backups in the southern part of Worthington](https://www.worthington.org/2138/Northbrook-Sewer-Project). The city finished a larger sewer line there in January 2026, but what happens inside your basement still depends on your own equipment. A [sump pump](/columbus/sump-pumps) with a battery backup keeps running if the power goes out, and a backflow valve helps stop sewer water from coming up through a floor drain."
+    },
+    {
+     "title": "Minerals in the Water and Your Water Heater",
+     "body": "Worthington’s water [comes from the City of Columbus](https://www.worthington.org/319/Water). In 2025, Columbus water averaged [98 to 125 milligrams per liter of hardness](https://www.columbus.gov/files/sharedassets/city/v/1/utilities/ccr/consumer-confidence-report-2025.pdf), depending on the treatment plant. Over time, [sediment collects in the tank](https://basc.pnnl.gov/diy-guides/flush-water-heater-tank) and makes it harder to heat the water. Regular flushing clears it out, and we can [check or repair the unit](/columbus/water-heater-repair) if it’s already acting up."
+    }
+   ]
+  },
+  "whyH2": "Why Worthington Homeowners Choose J. Blanton",
+  "reviews": {
+   "eyebrow": "What Our Customers Say",
+   "h2": "Real Reviews From Central Ohio",
+   "intro": "",
+   "rating": "",
+   "ratingSub": "",
+   "items": [
+    {
+     "name": "Spiro Veria",
+     "url": "https://maps.app.goo.gl/gyNNhZcWitEEdEJk7",
+     "text": "Brave was exceptionally kind, professional and informed about the various aspects of the sewer line issue we were dealing with. We were able to see with our own eyes the different problems in our sewer system. Brave provided multiple different options at different price points without trying to upsell."
+    },
+    {
+     "name": "Jayne Henry",
+     "url": "https://maps.app.goo.gl/ekvxpJpGKa3J38A76",
+     "text": "Jarrod Grimm was verv professional and able to answer all our questions. The camera technology leaves all the guesswork out of what is going on in the drains. Great service. I would recommend J Blanton Plumbing"
+    },
+    {
+     "name": "nita",
+     "url": "https://maps.app.goo.gl/uTMtdzP5wHnSBZnQ9",
+     "text": "Daniel was amazing!! He walked us through every step of the process. He was educational with no pressure on our next steps. Fantastic service!"
+    }
+   ]
+  },
+  "faq": {
+   "h2": "Plumbing Questions From Worthington Homeowners",
+   "items": [
+    {
+     "q": "What does a plumber charge per hour in Ohio?",
+     "preview": "It varies by company, and an hourly rate won’t tell you what the whole job will cost.",
+     "a": "It varies by company, and an hourly rate won’t tell you what the whole job will cost. We don’t bill by the hour. The price depends on what’s wrong, how hard it is to reach, the parts needed and the age of your plumbing. You get one flat price before we start, and it stays the same if the work takes longer than expected."
+    },
+    {
+     "q": "How to find a good plumber?",
+     "preview": "Start with three checks: an Ohio license number, recent reviews that describe real jobs, and a local address.",
+     "a": "Start with three checks: an Ohio license number, recent reviews that describe real jobs, and a local address. Then notice how they talk to you on the phone. A good plumber answers your questions clearly and doesn’t push you to decide on the spot."
+    },
+    {
+     "q": "Can you repair a sewer line without digging it up?",
+     "preview": "Often, yes.",
+     "a": "Often, yes. If the pipe still holds its shape, [trenchless sewer repair](/columbus/trenchless-sewer-repair) can fix it from the inside with little digging. A line that has collapsed or sagged usually has to be dug up. A camera inspection shows which one you have."
+    },
+    {
+     "q": "What is the typical lifespan of a sump pump?",
+     "preview": "Around 7 to 10 years with good care, though a pump that runs often can wear out sooner.",
+     "a": "[Around 7 to 10 years](https://www.bobvila.com/articles/how-long-do-sump-pumps-last/) with good care, though a pump that runs often can wear out sooner. Loud noise, constant cycling or a pump that hums without moving water all mean it’s time to have it checked. Pour a bucket of water into the pit before storm season to make sure it kicks on."
+    },
+    {
+     "q": "Who is responsible for the sewer line in Worthington?",
+     "preview": "You are, if you own the home.",
+     "a": "You are, if you own the home. The [City of Worthington](https://www.worthington.org/317/Sewer) says the sewer line to the main, including the connection itself, belongs to the property owner. The city takes care of the main. If sewage is backing up and you’re not sure which side it’s on, the city can check the main, and we can check your line."
+    },
+    {
+     "q": "Are you licensed in Ohio?",
+     "preview": "Yes.",
+     "a": "Yes. J. Blanton Plumbing is a licensed plumbing contractor in Ohio, and our technicians are fully insured. You’ll find our license number with our office address above."
+    },
+    {
+     "q": "Which communities do you serve from Worthington?",
+     "preview": "Along with Worthington, our office serves Beechwold, Broadmeadows, Linworth, Old Clintonville, Riverlea and Whetstone.",
+     "a": "Along with Worthington, our office serves Beechwold, Broadmeadows, Linworth, Old Clintonville, Riverlea and Whetstone. Our phone line is open 24/7 for all of them. For other parts of Columbus, see our [Columbus office](/columbus)."
+    }
+   ]
+  },
+  "ndc": "Most plumbing problems in Worthington start small, like roots in a sewer line or sediment in a water heater. The [No Drip Club](/no-drip-club) brings a plumber to your home for regular maintenance, so issues get caught early.",
+  "final": {
+   "eyebrow": "Ready When You Are",
+   "h2": "Your Worthington Plumber, Day or Night",
+   "body": "Small leaks and slow drains don’t fix themselves. Call us early, and we’ll keep a small problem from turning into a big one."
+  }
+ },
+ "metaTitle": "Plumber in Worthington, OH",
+ "metaDescription": "Local plumbers on N. High Street in Worthington, OH. Drain, sewer and water heater help for older homes. Call 24/7 for a price before any work starts."
+}

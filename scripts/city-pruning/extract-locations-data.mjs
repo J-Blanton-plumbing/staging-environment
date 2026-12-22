@@ -160,7 +160,16 @@ for (const [name, st, address, phone, lat, lng, page] of supRows) {
   const slug = page.replace(/^\//, '');
   const gs = gsRecords.find((r) => r.slug === slug);
   if (!gs) throw new Error(`supplement office "${name}": no Global Settings record with slug "${slug}" in scripts/add-*-office.ts`);
-  const want = { name: gs.name, st: gs.state, address: `${gs.streetAddress}, ${gs.city}, ${gs.state} ${gs.zip}`, phone: gs.phone, lat: gs.lat, lng: gs.lng };
+  const hubFile = fs
+    .readdirSync(path.join(ROOT, 'data', 'city-batches'))
+    .map((d) => path.join(ROOT, 'data', 'city-batches', d, slug, 'hub.json'))
+    .find((p) => fs.existsSync(p));
+  if (!hubFile) throw new Error(`supplement office "${name}": no data/city-batches/*/${slug}/hub.json`);
+  const hub = JSON.parse(fs.readFileSync(hubFile, 'utf8')).hub ?? {};
+  // T-024: an office without its own Global Settings phone (Worthington's page shows the Central Ohio number)
+  // still lists its Google number here: the one its page's schema carries (`office.schemaTelephone`).
+  const schemaPhone = (hub.office?.schemaTelephone ?? '').replace(/^\+1-(\d{3})-(\d{3}-\d{4})$/, '($1) $2');
+  const want = { name: gs.name, st: gs.state, address: `${gs.streetAddress}, ${gs.city}, ${gs.state} ${gs.zip}`, phone: gs.phone ?? schemaPhone, lat: gs.lat, lng: gs.lng };
   const got = { name, st, address, phone, lat: Number(lat), lng: Number(lng) };
   for (const k of Object.keys(want)) if (want[k] !== got[k]) throw new Error(`supplement office "${name}": ${k} is "${got[k]}", its Global Settings record (${gs.file}) says "${want[k]}"`);
   if ([...index.offices, ...illinois.offices, ...ohio.offices].some((o) => o.name === name || o.key === name || o.url === page)) throw new Error(`supplement office "${name}" is already in the package data`);
@@ -171,12 +180,13 @@ for (const [name, st, address, phone, lat, lng, page] of supRows) {
   if (!zip) throw new Error(`supplement office "${name}": no ZIP at the end of its address`);
 
   // Its office page's "Neighborhoods We Serve" list → those towns move to it in the finder.
-  const hubFile = fs
-    .readdirSync(path.join(ROOT, 'data', 'city-batches'))
-    .map((d) => path.join(ROOT, 'data', 'city-batches', d, slug, 'hub.json'))
-    .find((p) => fs.existsSync(p));
-  if (!hubFile) throw new Error(`supplement office "${name}": no data/city-batches/*/${slug}/hub.json`);
-  const nbhd = (JSON.parse(fs.readFileSync(hubFile, 'utf8')).hub?.office?.neighborhoods?.names ?? []).filter((n) => n !== name);
+  // (T-024: a v7 office page lists them as `serviceAreas.towns`. Of those, only the ones the package's town
+  // index knows can move; the rest have no row anywhere on /locations and are reported, not added.)
+  const listed = (hub.office?.neighborhoods?.names ?? []).filter((n) => n !== name);
+  const v7Towns = (hub.office?.serviceAreas?.towns ?? []).map((t) => t.label).filter((n) => n !== name);
+  const known = (n) => index.towns.some((t) => t.name === n && t.st === st);
+  const nbhd = [...listed, ...v7Towns.filter(known)];
+  const notIndexed = v7Towns.filter((n) => !known(n));
   const stateData = st === 'IL' ? illinois : st === 'OH' ? ohio : null;
   if (!stateData) throw new Error(`supplement office "${name}": unknown state ${st}`);
   for (const target of [index, stateData]) {
@@ -188,10 +198,11 @@ for (const [name, st, address, phone, lat, lng, page] of supRows) {
     }
     // Its own ZIP → it, in the package's "@office" form (as the Chicago ZIPs split between the two Chicago offices).
     const was = target.zips[zip] ?? [];
-    if (was.some((x) => x !== gs.city)) throw new Error(`supplement office "${name}": ZIP ${zip} already lists ${was.join(', ')} — decide by hand`);
+    // (T-024: or its service hub's name — ZIP 43085 is the Columbus office's in the package.)
+    if (was.some((x) => x !== gs.city && x.toLowerCase() !== hub.serviceHub)) throw new Error(`supplement office "${name}": ZIP ${zip} already lists ${was.join(', ')} — decide by hand`);
     target.zips[zip] = [`@${office.key}`];
   }
-  console.log(`[extract-locations] + ${name} (${st}) from offices-supplement.csv — towns: ${nbhd.join(', ')}; ZIP ${zip}`);
+  console.log(`[extract-locations] + ${name} (${st}) from offices-supplement.csv — towns: ${nbhd.join(', ')}; ZIP ${zip}${notIndexed.length ? `; not in the town index: ${notIndexed.join(', ')}` : ''}`);
 }
 
 const out = { index, illinois, ohio };

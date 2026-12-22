@@ -2,7 +2,7 @@ import { Fragment, type CSSProperties, type ReactNode } from 'react';
 import { PhoneLink, PhoneNumber } from '@/components/PhoneLink';
 import ScheduleTrigger from '@/components/schedule/ScheduleTrigger';
 import type { CityHubRender, CityHubShared, HubPhoto } from '@/lib/city-hub-cms/model';
-import { fillPattern, hubPlumberJsonLd } from '@/lib/city-hub-cms/model';
+import { fillPattern, hubPlumberJsonLd, isV7OfficePage } from '@/lib/city-hub-cms/model';
 import UnclogsBanner from '@/components/ufd/UnclogsBanner';
 import BathroomsCard from '@/components/ufd/BathroomsCard';
 import { ufdBarOnHub, ufdBathCardOnHub } from '@/lib/ufd';
@@ -10,7 +10,7 @@ import type { AggregateRatingNode } from '@/lib/schema/aggregate-rating';
 import { faqPageJsonLd, hubBreadcrumbJsonLd, ldJson, schemaPhone } from '@/lib/schema/city-pages';
 import CityHubRoot from './CityHubRoot';
 import HubHeroVideo from './HubHeroVideo';
-import { pilotServiceHref, pruneHref } from '@/lib/city-pruning/phase1';
+import { pilotServiceHref, pruneHref, serviceFoldHref } from '@/lib/city-pruning/phase1';
 // Brief 229: plain server markup — CityHubRoot wires the search and links pruning.css on a `.pruned` root
 // (no new client component on the [city] route, so every other city page keeps its exact chunks).
 import SearchBox from '@/components/city-pruning/SearchBox';
@@ -61,7 +61,7 @@ function s(css: string): CSSProperties {
 }
 
 /** `[label](/href)` → <a>; everything else is text. The only markup the content files carry. */
-function Rich({ text, linkStyle }: { text: string; linkStyle?: CSSProperties }) {
+function Rich({ text, linkStyle, newTab }: { text: string; linkStyle?: CSSProperties; newTab?: boolean }) {
   const parts: ReactNode[] = [];
   const re = /\[([^\]]+)\]\(([^)\s]+)\)/g;
   let last = 0;
@@ -70,7 +70,8 @@ function Rich({ text, linkStyle }: { text: string; linkStyle?: CSSProperties }) 
     if (m.index > last) parts.push(text.slice(last, m.index));
     // Brief 229 (Track F): a link to a page the City Pruning pilot redirects → its final target.
     parts.push(
-      <a key={m.index} href={pruneHref(m[2])} style={linkStyle}>
+      // T-024: `newTab` (the v7 office page only) opens links to other sites in a new tab.
+      <a key={m.index} href={pruneHref(m[2])} style={linkStyle} {...(newTab && /^https?:/.test(m[2]) ? { rel: 'noopener', target: '_blank' } : {})}>
         {m[1]}
       </a>
     );
@@ -288,7 +289,9 @@ export default function CityHubView({
   // Brief 227: an office page's "Explore all our plumbing services" dropdown lists its service hub's
   // pages (/columbus/…), so its links, count and label name that city. Every other hub: its own.
   const dirSlug = hub.serviceHub || hub.slug;
-  const dirCity = hub.serviceHubName || hub.name;
+  // T-024: the v7 office page (Worthington) names its own town there, and links past Columbus's folds.
+  const v7Office = isV7OfficePage(hub);
+  const dirCity = v7Office ? hub.name : hub.serviceHubName || hub.name;
   const [r1, r2, r3] = hub.reviews.items;
   const STARS = <Stars label={L.reviewStars} />;
   const city = hub.name;
@@ -505,7 +508,7 @@ export default function CityHubView({
                       {items.map(({ label, slug }) => (
                         <li key={slug}>
                           {/* Brief 229: a pilot hub's fold slugs link to the page they live on (they 301); every other hub: unchanged. */}
-                          <a href={pilotServiceHref(dirSlug, slug)}>{label}</a>
+                          <a href={v7Office ? serviceFoldHref(dirSlug, slug) : pilotServiceHref(dirSlug, slug)}>{label}</a>
                         </li>
                       ))}
                     </ul>
@@ -567,7 +570,7 @@ export default function CityHubView({
               </div>
               {areasPanel.towns.length >= 12 ? <SearchBox /> : null}
             </div>
-            <ul className="cb-list" data-cb-list="">
+            <ul className={v7Office ? 'cb-list is-short' : 'cb-list'} data-cb-list="">
               {areasPanel.towns.map((t) => (
                 <li key={t.label}>{t.href ? <a href={t.href}>{t.label}</a> : t.label}</li>
               ))}
@@ -641,7 +644,7 @@ export default function CityHubView({
           <div className="hub-sticky">
             <span className="t-eyebrow" style={s('color:#BC0E0E')}>{SH.depthEyebrow}</span>
             <h2 className="hub-h2 t-h2" style={s('margin:12px 0 18px')}>{hub.depth.h2}</h2>
-            <p className="t-body pv-mute" style={s('margin:0')}>{hub.depth.intro}</p>
+            <p className="t-body pv-mute" style={s('margin:0')}>{v7Office ? <Rich newTab text={hub.depth.intro} /> : hub.depth.intro}</p>
           </div>
           <div className="hub-tiles">
             {hub.depth.tiles.map((t, i) => (
@@ -650,7 +653,7 @@ export default function CityHubView({
                 <div>
                   <h3 className="t-label" style={s('color:#BC0E0E;margin:0 0 10px')}>{t.title}</h3>
                   <p className="t-body-sm pv-mute" style={s('margin:0')}>
-                    <Rich text={t.body} />
+                    <Rich text={t.body} {...(v7Office ? { newTab: true } : {})} />
                   </p>
                 </div>
               </div>
@@ -820,7 +823,7 @@ export default function CityHubView({
                 <div className="faq-panel">
                   <p className="faq-preview">{f.preview}</p>
                   <p className="faq-full">
-                    <Rich text={f.a} />
+                    <Rich text={f.a} {...(v7Office ? { newTab: true } : {})} />
                   </p>
                 </div>
               </div>
@@ -854,7 +857,7 @@ export default function CityHubView({
                   </li>
                 ))}
               </ul>
-              <a className="btn btn-primary t-btn ndc-btn" href={SH.ndc.href}>{ndcBox ? ndcBox.cta : SH.ndc.cta}</a>
+              <a className="btn btn-primary t-btn ndc-btn" href={v7Office ? SH.ndc.href.replace(/(.)\/$/, '$1') : SH.ndc.href}>{ndcBox ? ndcBox.cta : SH.ndc.cta}</a>
             </div>
             <div className="ndc-figure">
               {/* eslint-disable-next-line @next/next/no-img-element */}

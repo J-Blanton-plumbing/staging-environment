@@ -37,7 +37,8 @@ export function textGates(content: unknown): string[] {
   for (const [p, s] of stringLeaves(content)) {
     if (/(^|\.)(src|href|url)$/.test(p) || /provider\./.test(p) || /serviceSchema\.(url|@context|@type)/.test(p)) continue;
     for (const t of PLACEHOLDER_TOKENS) if (s.includes(t)) out.push(`${p}: placeholder "${t}"`);
-    if (hasLiteralPhone(s)) out.push(`${p}: literal phone number`);
+    // T-024: `office.schemaTelephone` is the one schema-only number (Brief 229, conform.ts checks its form).
+    if (hasLiteralPhone(s) && !/(^|\.)office\.schemaTelephone$/.test(p)) out.push(`${p}: literal phone number`);
     for (const [re, what] of BANNED) if (re.test(s)) out.push(`${p}: ${what} — "${s.slice(Math.max(0, s.search(re) - 30), s.search(re) + 30)}"`);
   }
   return out;
@@ -68,7 +69,9 @@ export function linkProblem(
   if (STATIC_OK.has(href)) return { ok: true, kind: 'static' };
   if (office) {
     if (/^https:\/\/[^\s"<>]+$/.test(href)) return { ok: true, kind: 'static' };
-    if (href === '/locations') return { ok: true, kind: 'static' };
+    if (href === '/locations' || href === '/locations/ohio') return { ok: true, kind: 'static' };
+    // T-024: an office page may point at a Knowledge Hub article (Worthington → the older-homes guide).
+    if (/^\/knowledge-hub\/[a-z0-9-]+$/.test(href)) return { ok: true, kind: 'static' };
     if (href === `/${office.serviceHub}#services`) return { ok: true, kind: 'anchor' };
     const s = href.match(/^\/([a-z0-9-]+)\/([a-z0-9-]+)$/);
     if (s && s[1] === office.serviceHub) return linkProblem(href, office.serviceHub, new Set(), serviceLayout);

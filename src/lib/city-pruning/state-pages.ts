@@ -34,7 +34,7 @@ export const STATE_COPY: Record<'illinois' | 'ohio', StatePageCopy & { title: st
     eyebrow: 'Serving Homeowners for 30+ Years',
     h1: 'Plumbers in Ohio',
     intro:
-      'Our offices in Columbus and German Village serve homeowners across the city and Central Ohio, so the plumber who comes to your door works in your area. Check if we serve your town below, or call us any time, day or night.',
+      'Our offices in Columbus, German Village and Worthington serve homeowners across the city and Central Ohio, so the plumber who comes to your door works in your area. Check if we serve your town below, or call us any time, day or night.',
     // Identical file to the /locations Ohio card photo (state-ohio.webp = the package's hero-columbus-skyline.webp).
     photo: { src: '/images/locations/state-ohio.webp', width: 6000, height: 4000, alt: 'The downtown Columbus skyline and a bridge over the Scioto River' },
     licensed: 'Licensed Ohio plumbers',
@@ -44,6 +44,6 @@ export const STATE_COPY: Record<'illinois' | 'ohio', StatePageCopy & { title: st
       'J. Blanton Plumbing serves homeowners in Columbus and Central Ohio, from the city’s neighborhoods to Westerville, Dublin, Hilliard and Lancaster. Search the list below to check your town. Looking for Chicagoland? See our [Illinois locations](/locations/illinois).',
     title: pageTitle('Plumbers in Ohio | Columbus & Central Ohio | J. Blanton Plumbing'),
     description:
-      'J. Blanton Plumbing serves Columbus and Central Ohio from our Columbus and German Village offices, with plumbers available 24/7. Search by town or ZIP.',
+      'J. Blanton Plumbing serves Columbus and Central Ohio from our Columbus, German Village and Worthington offices, with plumbers available 24/7. Search by town or ZIP.',
   },
 };

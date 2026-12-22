@@ -71,7 +71,7 @@ const NO_BRAND_SUFFIX = new Set(['/tinley-park-il', '/joliet', '/columbus']);
  * `officePage`). Their hub is checked like every hub; every `/{slug}/{service}` must 404, and the legacy
  * page each one replaced must 301 to it in ONE hop (src/lib/redirects/office-pages.ts).
  */
-const OFFICE_PAGES = [{ slug: 'columbus-german-village-oh', legacy: '/columbus-german-village' }];
+const OFFICE_PAGES = [{ slug: 'columbus-german-village-oh', legacy: '/columbus-german-village' }, { slug: 'worthington-oh' /* T-024: a new page, it replaced none */ }];
 const SEWER_PAGES = ['/services/sewer', '/hydro-jetting', '/sewer-rodding', '/sewer-repair', '/sewer-camera-inspection', '/sewer-line-replacement', '/sewer-maintenance', '/overhead-sewer-systems', '/trenchless-sewer-repair', '/sewer-line-installation'];
 /**
  * Brief 217: pages outside the two city templates that must keep the footer's office graph. Brief 218
@@ -82,7 +82,7 @@ const OTHER_PAGES = ['/services', '/services/plumbing', '/services/sewer', '/fin
 /** Brief 188 / 218: the ONE Organization `@id` (src/lib/schema/organization-ref.ts). */
 const ORG_ID = `${SITE}/#organization`;
 /** Brief 218: the homepage Organization's department count (the package's 19 offices). */
-const HOME_DEPARTMENTS = 20; // Brief 227: + German Village (the 20th office)
+const HOME_DEPARTMENTS = 21; // Brief 227: + German Village (the 20th office); T-024: + Worthington (the 21st)
 /** JSON-LD types Brief 216 adds to these pages (allowed once as an addition — see 5. above). */
 const NEW_LD_TYPES = ['FAQPage', 'Plumber'];
 const SERVICES = ['basement-flooding', 'burst-pipe-repair', 'catch-basin', 'commercial-water-heater', 'drain-cleaning', 'ejector-pump', 'emergency-plumbing', 'faucet-installation-repair', 'garbage-disposal-installation-repair', 'gas-fireplace', 'gas-line-installation', 'gas-line-repair', 'hydro-jetting', 'leak-repairs', 'overhead-sewer-systems', 'plumbing-maintenance', 'sewage-line-backup-services', 'sewer-maintenance', 'sewer-repair', 'sewer-rodding', 'shower-repair', 'sump-pumps', 'tankless-water-heater', 'toilet-installation-repair', 'trenchless-sewer-repair', 'video-camera-sewer-inspections', 'water-filtration-systems', 'water-heater-installation', 'water-heater-repair'];
@@ -343,7 +343,7 @@ function firstDiff(a, b) {
 async function sitemapCounts() {
   const index = (await get('/sitemap.xml')).text;
   const children = [...index.matchAll(/<loc>([^<]+)<\/loc>/g)].map((m) => new URL(m[1]).pathname);
-  const counts = Object.fromEntries([...PAGES, ...OFFICE_PAGES.map((o) => o.legacy), ...PILOT_NOINDEX].map((p) => [p, 0]));
+  const counts = Object.fromEntries([...PAGES, ...OFFICE_PAGES.flatMap((o) => o.legacy ?? []), ...PILOT_NOINDEX].map((p) => [p, 0]));
   for (const c of children) {
     const xml = (await get(c)).text;
     for (const m of xml.matchAll(/<loc>([^<]+)<\/loc>/g)) {
@@ -428,6 +428,7 @@ async function compare() {
       const r = await get(`/${o.slug}/${svc}`).catch((e) => ({ status: 0, text: '' }));
       if (r.status !== 404) failures.push(`/${o.slug}/${svc}: answered ${r.status} — an office page has no service pages (expected 404)`);
     }
+    if (!o.legacy) continue;
     const res = await fetch(BASE + o.legacy, { redirect: 'manual', headers: { 'User-Agent': 'jbp-city-pages-check' } }).catch(() => null);
     const loc = res?.headers.get('location') ?? '';
     if (!res || res.status !== 301 || new URL(loc, BASE).pathname !== `/${o.slug}`) failures.push(`${o.legacy}: expected one 301 to /${o.slug}, got ${res?.status ?? 'no answer'} ${loc}`);

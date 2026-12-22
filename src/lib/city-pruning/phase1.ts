@@ -60,6 +60,15 @@ export function pilotServiceHref(hubSlug: string, service: string): string {
 }
 
 /**
+ * T-024 — a `/{hub}/{service}` link of an office page's directory, with that hub's service folds applied
+ * (`/columbus/clogged-drains` → `/columbus/drain-cleaning`), so it never links to a redirect.
+ */
+export function serviceFoldHref(hubSlug: string, service: string): string {
+  const p = `/${hubSlug}/${service}`;
+  return (CITY_SERVICE_FOLD_REDIRECTS as Record<string, string>)[p] ?? p;
+}
+
+/**
  * Brief 229 — any internal href with this release's redirects applied: a pilot hub's fold slug → the
  * page it lives on (`PILOT_DERIVED_REDIRECTS`), a pilot redirect source → its target (`pruneHref`), else
  * the same string. For link lists built from the registry (the legacy city / service menus).

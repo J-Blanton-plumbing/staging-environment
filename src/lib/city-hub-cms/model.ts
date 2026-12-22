@@ -496,6 +496,11 @@ export function applyHubRatings<T extends CityHubStored>(hub: T, ctx: RatingToke
 export const HUB_MEDIA_URL_RE = /^https:\/\/(?:[a-z0-9-]+\.cloudfront\.net|[a-z0-9.-]+\.s3[.-][a-z0-9.-]*amazonaws\.com)\/[^\s"<>]+$/i;
 export const HUB_MEDIA_MESSAGE = 'Use an https address on the site’s CloudFront or S3 storage (e.g. https://d1rplazj5a80fb.cloudfront.net/videos/…).';
 
+/** T-024 — an office page (`serviceHub`, no service pages of its own) on the Tier 1 v7 layout: Worthington. */
+export function isV7OfficePage(hub: { tier1?: string; serviceHub?: string }): boolean {
+  return hub.tier1 === 'v7' && !!hub.serviceHub;
+}
+
 /**
  * Per-city fields a City Hub can't go live without (Brief 206 decision 4): every text, image, link and
  * list item except a review's Google link (null = no "Read on Google" line). Returns their paths.
@@ -594,7 +599,10 @@ export function requiredEmptyFields(hub: CityHubStored, metaTitle: string, metaD
     need(`depth.tiles[${i}].body`, t?.body);
   });
   need('whyH2', hub.whyH2);
-  for (const k of ['eyebrow', 'h2', 'intro', 'rating', 'ratingSub'] as const) need(`reviews.${k}`, hub.reviews?.[k]);
+  // T-024: an office page on the v7 layout (Worthington) may go live before its Google profile has enough
+  // reviews to show a rating: the view already hides an empty intro / rating card. Every other hub needs them.
+  const ratingOptional = isV7OfficePage(hub) && !['intro', 'rating', 'ratingSub'].some((k) => (hub.reviews?.[k as 'intro'] ?? '').trim() !== '');
+  for (const k of ratingOptional ? (['eyebrow', 'h2'] as const) : (['eyebrow', 'h2', 'intro', 'rating', 'ratingSub'] as const)) need(`reviews.${k}`, hub.reviews?.[k]);
   (hub.reviews?.items ?? []).forEach((r: HubReview, i: number) => {
     need(`reviews.items[${i}].name`, r?.name);
     need(`reviews.items[${i}].text`, r?.text);

@@ -22,6 +22,8 @@ export const CITY_PAGE_BATCHES: readonly CityPageBatch[] = [
   { id: 4, label: 'Highland Park (Brief 217, Oct 2026)', cities: ['highland-park'] },
   // Brief 227: the 20th hub — the German Village OFFICE PAGE (hub only, no service pages; data/city-batches/german-village).
   { id: 5, label: 'German Village office page (Brief 227, Nov 2026)', cities: ['columbus-german-village-oh'] },
+  // T-024: the 21st hub — the Worthington OFFICE PAGE (Tier 1 v7, hub only; data/city-batches/worthington).
+  { id: 6, label: 'Worthington office page (T-024, Dec 2026)', cities: ['worthington-oh'] },
 ];
 
 export const CITY_PAGE_BATCH_CITIES: readonly string[] = CITY_PAGE_BATCHES.flatMap((b) => b.cities);

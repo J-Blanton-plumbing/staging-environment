@@ -611,6 +611,15 @@ const OFFICE_PAGES: RegistryEntry[] = [
     state: OHIO_STATE,
     officePage: { serviceHub: 'columbus' },
   },
+  // T-024: the Worthington office page — the same kind of page, on the Tier 1 v7 layout.
+  {
+    slug: 'worthington-oh',
+    name: 'Worthington',
+    type: 'coverage-area',
+    hasOffice: true,
+    state: OHIO_STATE,
+    officePage: { serviceHub: 'columbus' },
+  },
 ];
 
 /**

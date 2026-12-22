@@ -445,7 +445,8 @@ export function conformHub(raw: unknown, slug: string, crop: HubCrop, checks: Hu
     },
     depth: {
       h2: ctx.text(depth.h2, 'depth.h2'),
-      intro: ctx.text(depth.intro, 'depth.intro'),
+      // T-024: the v7 office page's intro cites its sources with links; every other hub's is plain text.
+      intro: ctx.text(depth.intro, 'depth.intro', { rich: tier1 === 'v7' && !!serviceHub }),
       tiles: ctx.list(depth.tiles, 'depth.tiles').map((t, i) => {
         const o = ctx.obj(t, `depth.tiles[${i}]`);
         return { title: ctx.text(o.title, `depth.tiles[${i}].title`), body: ctx.text(o.body, `depth.tiles[${i}].body`, { rich: true }) };

@@ -236,6 +236,13 @@ npx ts-node --project tsconfig.scripts.json scripts/add-highland-park-office.ts 
 # live check stays byte-identical (its link 404s on that build until the swap,
 # minutes). No town changes office. Exit 1 only for a code/schema fault.
 npx ts-node --project tsconfig.scripts.json scripts/add-german-village-office.ts commit
+# T-024: append the Worthington, OH office - the 21st - the same way (slug
+# worthington-oh = its office page; no office phone and no rating source: the
+# page shows the Central Ohio number and no office rating). Backup to
+# t024_row_backup, append-only, ALREADY-APPLIED once present. Its footer link
+# 404s on the still-live build until the swap (minutes). Exit 1 only for a
+# code/schema fault.
+npx ts-node --project tsconfig.scripts.json scripts/add-worthington-office.ts commit
 # Brief 158 (Track A): create the ONE missing `city_pages` row - columbus -
 # pre-filled verbatim from src/lib/content/cities/columbus.ts, so
 # /admin/city/columbus opens a POPULATED editor instead of the "No CMS
@@ -1180,6 +1187,12 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
   scripts/import-city-batch.ts --from-json data/city-batches/german-village --publish --create-missing --brief=227 \
   --changed-file .city-pages-snapshot/changed.txt
+# 6c. T-024: publish the Worthington OFFICE PAGE - the 21st hub, /worthington-oh,
+#    hub ONLY on the Tier 1 v7 layout - from data/city-batches/worthington, exactly
+#    like 6b (row CREATED by this run, write-once). Do NOT add `|| true`.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
+  scripts/import-city-batch.ts --from-json data/city-batches/worthington --publish --create-missing --brief=24 \
+  --changed-file .city-pages-snapshot/changed.txt
 # 7. Brief 219 (Track B): the Northbrook office address "1945 Techny Road,
 #    Suite 11" -> "#11" on the Northbrook hub and its 29 service pages (one new
 #    published version per page, the editor's own checks; read back). Pages
@@ -1261,6 +1274,13 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
 # 10 new pilot slugs included - has a city_pages row).
 npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
   scripts/city-pruning/apply-phase1-pilot.ts commit --changed-file .city-pages-snapshot/changed.txt
+# T-024: the links to /worthington-oh from /columbus (communities line) and
+# /columbus-german-village-oh (one FAQ sentence): one new published version each,
+# only while the text is still the expected one. AFTER the pilot step above (it
+# publishes /columbus too). ALREADY-APPLIED from then on. Exit 1 only when a
+# write did not land. Do NOT add `|| true`.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register \
+  scripts/update-t024-worthington-links.ts commit --changed-file .city-pages-snapshot/changed.txt
 # Brief 147 (Track D) + Brief 158 (Track C): validate the database against
 # what the checked-in code assumes, BEFORE the swap below.
 #  - every sitemap <lastmod> source query runs against the real schema.
@@ -1366,6 +1386,10 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/u
 # datePublished when it is republished (the old build would show today's date
 # until the swap). ALREADY-APPLIED from then on. Exit 1 only for a code fault.
 npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/update-brief-229-columbus-address-articles.ts commit
+# T-024: the older-homes article links its Worthington section to /worthington-oh
+# (one published version, no word changes). POST-swap, like the step above.
+# ALREADY-APPLIED from then on. Exit 1 only for a code fault.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/update-t024-worthington-article-link.ts commit
 # Brief 221: the Mainline ratings endpoint's URL + token arrive from GitHub
 # repo secrets (deploy.yml `envs:`) and are written into .env.local, where the
 # sync below and its daily cron read them. An unset secret arrives empty and
