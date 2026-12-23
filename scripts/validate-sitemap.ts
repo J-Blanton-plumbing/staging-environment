@@ -70,7 +70,10 @@ import {
   citySitemapPaths,
   citySlugsForShard,
 } from '@/lib/sitemap/manifest';
-import { isCityServiceIndexable } from '@/lib/city-service-indexation';
+import { CITY_SERVICE_INDEXED_CITIES, isCityServiceIndexable } from '@/lib/city-service-indexation';
+import { CITY_PAGE_BATCH_CITIES } from '@/lib/city-batches';
+import { PILOT_HUBS } from '@/lib/city-pruning/pilot-pages';
+import { isRetiredCityPage } from '@/lib/redirects/office-pages';
 import { PILOT_NOINDEX_PATHS, PILOT_NOINDEX_SERVICE_TOWNS, PILOT_NOINDEX_TOWN_PAGES, isPilotNoindexTownPage } from '@/lib/city-pruning/noindex';
 import { NON_PUBLIC_SUBDOMAINS } from '@/lib/non-public-hosts';
 import legacyRedirectMap from '@/lib/redirects/legacy-redirect-map.json';
@@ -436,7 +439,7 @@ const main = () => {
    *   • every held city is in NO shard (nothing noindex gets advertised).
    * The second is guaranteed by `citySlugsForShard` filtering, which is precisely
    * why it is worth proving rather than trusting — it is the invariant that keeps
-   * ~6,200 noindex Ohio URLs out of the sitemap.
+   * the noindex town pages (T-037) out of the sitemap.
    */
   const eligibleCities = new Set(cityServiceEligibleSlugs());
   for (const c of eligibleCities) {
@@ -455,6 +458,43 @@ const main = () => {
     }
   }
 
+  // ── T-037: the list of indexable hubs is complete and current ────────────
+  // A slug missing from CITY_SERVICE_INDEXED_CITIES is noindex, so a hub that moves to a new `-il` slug (or a
+  // new hub) would drop its service pages from Google without any error. Prove both directions.
+  const cityBySlug = new Map(CITY_REGISTRY.map((c) => [c.slug, c]));
+  /** The slug's own `/{slug}/{service}` pages serve: registered, has the layer, and does not 301. */
+  const servesOwnServices = (slug: string): boolean => {
+    const c = cityBySlug.get(slug);
+    return !!c && !hasNoServicePages(c) && !isRetiredCityPage(slug) && !isRedirectSource(`/${slug}`);
+  };
+  const hubSlugs = new Set([
+    ...CITY_PAGE_BATCH_CITIES, // every city with its own hub and service copy
+    ...Object.keys(PILOT_HUBS), // the hubs already at their `-il` URL
+    ...CITY_REGISTRY.filter((c) => c.hasOffice).map((c) => c.slug),
+    'chicago', // a hub with no office record and no batch
+  ]);
+  for (const slug of hubSlugs) {
+    if (servesOwnServices(slug) && !isCityServiceIndexable(slug)) {
+      fail(
+        `Hub "${slug}" serves its own service pages but is not in CITY_SERVICE_INDEXED_CITIES ` +
+          '(src/lib/city-service-indexation.ts), so all of them would be noindex and out of the sitemap. Add it.'
+      );
+    }
+  }
+  for (const slug of CITY_SERVICE_INDEXED_CITIES) {
+    if (isRetiredCityPage(slug) || isRedirectSource(`/${slug}`)) {
+      fail(
+        `CITY_SERVICE_INDEXED_CITIES lists "${slug}", but /${slug} is the source of a 301. ` +
+          'Replace it with the slug the hub moved to (src/lib/city-service-indexation.ts).'
+      );
+    } else if (!servesOwnServices(slug)) {
+      fail(`CITY_SERVICE_INDEXED_CITIES lists "${slug}", which is not registered or has no service pages.`);
+    }
+  }
+  if (new Set(CITY_SERVICE_INDEXED_CITIES).size !== CITY_SERVICE_INDEXED_CITIES.length) {
+    fail('CITY_SERVICE_INDEXED_CITIES lists a slug twice.');
+  }
+
   // ── Every path the sitemap can emit, with its provenance ─────────────────
   const sitemapPaths: Array<{ path: string; from: string }> = [
     ...SITEMAP_STATIC_PAGES.map((p) => ({ path: p.path || '/', from: 'SITEMAP_STATIC_PAGES' })),
@@ -462,8 +502,7 @@ const main = () => {
     ...SUB_SERVICE_ROUTES.map((s) => ({ path: `/${s}`, from: 'SUB_SERVICE_ROUTES' })),
     // Brief 227: the same list the cities child emits (a retired city page 301s to its office page).
     ...citySitemapPaths().map((p) => ({ path: p, from: 'CITY_REGISTRY' })),
-    // Brief 153: the /{city}/{service} layer — 11,160 URLs, the whole point of
-    // this brief. Enumerated from the manifest, i.e. the same function the routes
+    // Brief 153: the /{city}/{service} layer (since T-037 only the hubs' pages, 671 URLs). Enumerated from the manifest, i.e. the same function the routes
     // call, so "listed" and "checked" cannot drift.
     ...shards.flatMap((shard) =>
       SITEMAP_CHILDREN.find((c) => c.shard?.id === shard.id)!
@@ -567,7 +606,7 @@ const main = () => {
         fail(
           `${from}: "${p}" is listed in the sitemap but its city is held ` +
             '`noindex, follow` by src/lib/city-service-indexation.ts. Clear the city for ' +
-            'indexing (CITY_SERVICE_INDEXED_OHIO_CITIES) or remove it from the shard.'
+            'indexing (CITY_SERVICE_INDEXED_CITIES) or remove it from the shard.'
         );
       }
     }

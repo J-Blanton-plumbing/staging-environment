@@ -29,11 +29,11 @@
  *                                         [--concurrency=6]
  *
  * Brief 153 moved the sitemap to an index with children, one of which
- * (/sitemap-city-services-N.xml) carries 11,160 URLs. Two independent bounds
+ * (/sitemap-city-services-N.xml) carries the hubs' service URLs (671 since T-037; 11,160 before). Two independent bounds
  * exist so a deploy health check stays quick:
  *
  *   --articles-sample=N        bounds /knowledge-hub/*        (812 URLs)
- *   --city-services-sample=N   bounds /{city}/{service}       (11,160 URLs)
+ *   --city-services-sample=N   bounds /{city}/{service}       (671 URLs)
  *
  * `0` means "all". EVERY other sitemap URL is checked in full on every run, and
  * the script prints exactly how many of each class it skipped, so a bounded run
@@ -124,7 +124,7 @@ async function checkSitemap() {
   if (!index) return;
 
   // Brief 153: /sitemap.xml is an INDEX. A flat <urlset> here means the index
-  // was reverted and the ~11,160 /{city}/{service} URLs are invisible again.
+  // was reverted and the hubs' /{city}/{service} URLs are invisible again.
   if (!/<sitemapindex[\s>]/.test(index.xml)) {
     fail(
       'sitemap.xml is not a <sitemapindex>. Brief 153 Track B replaced the flat urlset with an ' +

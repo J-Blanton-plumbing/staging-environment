@@ -500,7 +500,7 @@ jobs:
             # the index, fetches every child, and checks ~12,264 URLs' worth of
             # <loc> entries. Two sampling bounds keep the health check quick:
             #   --articles-sample       the 812 /knowledge-hub/* URLs
-            #   --city-services-sample  the 11,160 /{city}/{service} URLs
+            #   --city-services-sample  the 671 /{city}/{service} URLs of the hubs (T-037)
             # Everything else (the 292 pages + city landings) is checked in FULL on
             # every run, samples are evenly spread across the whole list rather than
             # truncated, and the script prints exactly how many of each class it

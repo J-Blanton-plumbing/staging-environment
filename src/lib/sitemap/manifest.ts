@@ -74,7 +74,8 @@ export interface CityServiceShard {
  * (including one starting with a digit, or with 'z') lands in exactly one
  * shard. Boundaries were chosen to even out today's 248 cities — 63 / 49 / 34 /
  * 42 / 60 — and are deliberately letter-based rather than count-based so the
- * membership of a shard does not shift when a city is added.
+ * membership of a shard does not shift when a city is added. T-037 left 20 cities
+ * in them (6 / 7 / 1 / 4 / 2): small, none empty, so the five URLs stay as they are.
  */
 export const CITY_SERVICE_SHARDS: readonly CityServiceShard[] = [
   { id: 1, from: '', to: 'd' }, // digits, a, b, c
@@ -87,15 +88,11 @@ export const CITY_SERVICE_SHARDS: readonly CityServiceShard[] = [
 /**
  * Every city slug whose `/{city}/{service}` layer is eligible for the sitemap.
  *
- * Columbus Integration Brief 02 (Track C): the Ohio city-service pages ship
- * `noindex, follow` until their per-area rewrite lands, and a `noindex` URL must
- * not be in the sitemap — the build validator fails on exactly that, correctly.
- * `isCityServiceIndexable` is the SAME function the route's `robots` metadata
- * calls, so a city cannot be noindex-and-listed or indexed-and-missing; one list
- * (`CITY_SERVICE_INDEXED_OHIO_CITIES`) moves both.
- *
- * Every Illinois city is eligible, so the shard contents are unchanged by this
- * brief.
+ * T-037: only the hubs and offices in `CITY_SERVICE_INDEXED_CITIES` (20 slugs, 671
+ * URLs); every other city's service pages are `noindex, follow`, and a `noindex`
+ * URL must not be in the sitemap. `isCityServiceIndexable` is the SAME function the
+ * route's `robots` metadata calls, so a city cannot be noindex-and-listed or
+ * indexed-and-missing.
  */
 export function cityServiceEligibleSlugs(): string[] {
   // Brief 227: an office page has no service pages, and a retired city page's service URLs 301.
