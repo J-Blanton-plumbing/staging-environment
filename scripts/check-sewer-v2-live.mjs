@@ -31,7 +31,8 @@ import { pathToFileURL } from 'url';
 
 const args = Object.fromEntries(process.argv.slice(2).map((a) => { const [k, ...v] = a.replace(/^--/, '').split('='); return [k, v.length ? v.join('=') : true]; }));
 const BASE = String(args.base ?? 'http://localhost:3000').replace(/\/$/, '');
-const PAGES = ['/services/sewer', '/hydro-jetting', '/sewer-rodding', '/sewer-repair', '/sewer-camera-inspection', '/sewer-line-replacement', '/sewer-maintenance', '/overhead-sewer-systems', '/trenchless-sewer-repair', '/sewer-line-installation'];
+// T-036: /hydro-jetting, /sewer-rodding and /overhead-sewer-systems render from code now, and /sewer-maintenance 301s.
+const PAGES = ['/services/sewer', '/sewer-repair', '/sewer-camera-inspection', '/sewer-line-replacement', '/trenchless-sewer-repair', '/sewer-line-installation'];
 const file = (p) => (p === '/services/sewer' ? 'services_sewer' : p.slice(1)) + '.txt';
 
 async function get(p) {
@@ -49,7 +50,8 @@ export function fingerprint(html) {
   const end = html.indexOf('</main>', start);
   let region = start >= 0 && end > start ? html.slice(start, end) : '';
   const ld = [...region.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => m[1]);
-  region = region.replace(/<script\b[\s\S]*?<\/script>/g, '');
+  // T-036: links to the retired /sewer-maintenance resolve to /sewer-rodding at render; the same page either way.
+  region = region.replace(/<script\b[\s\S]*?<\/script>/g, '').replaceAll('href="/sewer-maintenance"', 'href="/sewer-rodding"');
   return [`TITLE ${title}`, `DESC ${desc}`, `CANONICAL ${canon}`, ...ld.map((j) => `LD ${j}`), 'REGION', region.replace(/></g, '>\n<')].join('\n');
 }
 

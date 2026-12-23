@@ -30,7 +30,8 @@
 import pool from '@/lib/db';
 import { CANONICAL_BASE } from '@/lib/seo';
 import { SITEMAP_STATIC_PAGES } from '@/lib/sitemap-pages';
-import { SERVICE_CATEGORY_SLUGS } from '@/lib/services';
+import { LIVE_SERVICE_CATEGORY_SLUGS } from '@/lib/services';
+import { CODE_SERVICE_PAGES } from '@/lib/redirects/general-services';
 import { SUB_SERVICE_ROUTES } from '@/lib/content/service-taxonomy';
 import { CITY_REGISTRY } from '@/lib/content/cities';
 import { getAllServiceSlugs } from '@/lib/content/city-services';
@@ -78,8 +79,13 @@ import {
  * empty again. The deploy seed creates and publishes the five rows that never existed BEFORE the
  * build swap, so the pages never drop out of the sitemap; the post-deploy check
  * (scripts/check-sewer-v2-live.mjs) asserts each of the 10 is listed exactly once.
+ *
+ * T-036: the general service pages render from code whatever their row says, so they are listed
+ * unconditionally again, with no <lastmod> (a row's `updated_at` says nothing about them).
  */
-const STATIC_FALLBACK_SUB_SERVICES = new Set<string>();
+const STATIC_FALLBACK_SUB_SERVICES = new Set<string>(CODE_SERVICE_PAGES);
+/** T-036: `/services/*` pages that render from code: never dark, no <lastmod>. */
+const CODE_CATEGORIES: ReadonlySet<string> = new Set(['plumbing', 'commercial']);
 
 /**
  * The `<lastmod>` sources, as `[name, sql]`. Exported so
@@ -100,7 +106,7 @@ export const SITEMAP_LASTMOD_SOURCES = {
    *
    * Every sitemap child SUBTRACTS its dark set rather than filtering to a
    * published set, for two reasons. First, these URL lists are registry- and
-   * constant-derived (`SITEMAP_STATIC_PAGES`, `SERVICE_CATEGORY_SLUGS`,
+   * constant-derived (`SITEMAP_STATIC_PAGES`, `LIVE_SERVICE_CATEGORY_SLUGS`,
    * `CITY_REGISTRY`), and plenty of those URLs have no content row at all — so
    * "absent from the published query" is not the same statement as "not live".
    * Second, it fails OPEN: if the query errors, `safeQuery` returns [], the dark
@@ -386,9 +392,9 @@ export function renderPagesSitemap(): Promise<string> {
       })),
       // Brief 204: the sewer hub reads its category row again, so the Brief 200 special case
       // (ignore its draft flag, no lastmod) is gone — it follows the same rule as every category.
-      ...SERVICE_CATEGORY_SLUGS.filter((slug) => !darkCategorySlugs.has(slug)).map((slug) => ({
+      ...LIVE_SERVICE_CATEGORY_SLUGS.filter((slug) => CODE_CATEGORIES.has(slug) || !darkCategorySlugs.has(slug)).map((slug) => ({
         path: `/services/${slug}`,
-        lastModified: categoryLastMod.get(slug),
+        lastModified: CODE_CATEGORIES.has(slug) ? undefined : categoryLastMod.get(slug),
         changeFrequency: 'monthly' as const,
         priority: 0.8,
       })),

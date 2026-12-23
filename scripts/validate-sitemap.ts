@@ -51,7 +51,7 @@ import { execFileSync } from 'child_process';
 import { existsSync, readdirSync, readFileSync, statSync } from 'fs';
 import path from 'path';
 
-import { SERVICE_CATEGORY_SLUGS } from '@/lib/services';
+import { LIVE_SERVICE_CATEGORY_SLUGS } from '@/lib/services';
 import { CITY_REGISTRY, hasNoServicePages } from '@/lib/content/cities';
 import { getAllServiceSlugs } from '@/lib/content/city-services';
 import { LEGACY_CATEGORY_TARGETS, SUB_SERVICE_ROUTES } from '@/lib/content/service-taxonomy';
@@ -458,7 +458,7 @@ const main = () => {
   // ── Every path the sitemap can emit, with its provenance ─────────────────
   const sitemapPaths: Array<{ path: string; from: string }> = [
     ...SITEMAP_STATIC_PAGES.map((p) => ({ path: p.path || '/', from: 'SITEMAP_STATIC_PAGES' })),
-    ...SERVICE_CATEGORY_SLUGS.map((s) => ({ path: `/services/${s}`, from: 'SERVICE_CATEGORY_SLUGS' })),
+    ...LIVE_SERVICE_CATEGORY_SLUGS.map((s) => ({ path: `/services/${s}`, from: 'LIVE_SERVICE_CATEGORY_SLUGS' })),
     ...SUB_SERVICE_ROUTES.map((s) => ({ path: `/${s}`, from: 'SUB_SERVICE_ROUTES' })),
     // Brief 227: the same list the cities child emits (a retired city page 301s to its office page).
     ...citySitemapPaths().map((p) => ({ path: p, from: 'CITY_REGISTRY' })),

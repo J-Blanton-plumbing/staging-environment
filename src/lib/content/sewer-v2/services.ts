@@ -116,7 +116,7 @@ export const SEWER_SERVICES: SewerServiceEntry[] = [
   },
   {
     slug: "sewer-maintenance",
-    href: "/sewer-maintenance",
+    href: "/sewer-rodding",
     image: "/images/services/sewer/sewer-cleanout-camera-maintenance.webp",
     row: {
       title: "Sewer Maintenance",

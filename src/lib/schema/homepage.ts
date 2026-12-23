@@ -47,9 +47,9 @@ const OFFER_CATALOG = [
   ['Emergency Plumbing', '/emergency-plumbing'],
   ['Plumbing Services', '/services/plumbing'],
   ['Sewer Services', '/services/sewer'],
-  ['Drain Services', '/services/drain'],
+  ['Drain Services', '/drain-cleaning'],
   ['Water Heater Services', '/services/water-heater'],
-  ['Water Quality Services', '/services/water-quality'],
+  ['Water Quality Services', '/water-filtration-systems'],
   ['Commercial Plumbing', '/services/commercial'],
 ] as const;
 

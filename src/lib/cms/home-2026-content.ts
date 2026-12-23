@@ -205,13 +205,13 @@ export const H26_LIST_DEFAULTS: {
     { id: 'trust-3', text: '{rating} stars · {review_count} Google reviews' },
   ],
   services_cards: [
-    { id: 'emergency', title: 'Emergency', href: '/emergency-plumbing', description: 'We offer fast drain and plumbing services for emergencies.', image: `${IMG}/cards/svc-emergency.webp`, alt: 'Homeowner on the phone while water leaks from the pipe under her kitchen sink into a bucket' },
-    { id: 'plumbing', title: 'Plumbing', href: '/services/plumbing', description: 'Our Illinois-certified plumbers are trained and skilled for complex plumbing tasks.', image: `${IMG}/cards/plumbing-ai.webp`, alt: 'J. Blanton plumber working on the faucet of a basement utility sink' },
-    { id: 'sewer', title: 'Sewer', href: '/services/sewer', description: 'Sewer services ensure clogs are resolved and plumbing stays smooth.', image: `${IMG}/cards/sewer-ai.webp`, alt: 'J. Blanton plumber running sewer lining equipment in a backyard' },
-    { id: 'drain', title: 'Drain', href: '/services/drain', description: 'Drain services keep your home’s plumbing running smoothly.', image: `${IMG}/cards/drains-ai.webp`, alt: 'J. Blanton plumber working on the drain under a kitchen sink' },
-    { id: 'water-heater', title: 'Water Heater', href: '/services/water-heater', description: 'Ensure consistent hot water with J. Blanton Plumbing’s water heater services.', image: `${IMG}/cards/water-heater-ai.webp`, alt: 'J. Blanton plumber measuring for a water heater installation' },
-    { id: 'water-quality', title: 'Water Quality', href: '/services/water-quality', description: 'Water filtration ensures clean, safe water and protects your health and plumbing.', image: `${IMG}/cards/svc-water-quality.webp`, alt: 'Under-sink water filtration system installed by J. Blanton Plumbing' },
-    { id: 'commercial', title: 'Commercial', href: '/services/commercial', description: 'Reliable and efficient plumbing solutions tailored to meet the needs of your business.', image: `${IMG}/cards/commercial-ai.webp`, alt: 'J. Blanton plumber checking a commercial pump system' },
+    { id: 'emergency', title: 'Emergency Plumbing', href: '/emergency-plumbing', description: 'A burst pipe or sewage backing up can’t wait. Call us any time, day or night.', image: `${IMG}/cards/svc-emergency.webp`, alt: 'Homeowner on the phone while water leaks from the pipe under her kitchen sink into a bucket' },
+    { id: 'plumbing', title: 'Residential Plumbing', href: '/services/plumbing', description: 'Toilets, showers, faucets, sinks, disposals and washer hookups.', image: `${IMG}/cards/plumbing-ai.webp`, alt: 'J. Blanton plumber working on the faucet of a basement utility sink' },
+    { id: 'sewer', title: 'Sewer Repair', href: '/services/sewer', description: 'A cracked, broken or collapsed sewer line. We start with a camera.', image: `${IMG}/cards/sewer-ai.webp`, alt: 'J. Blanton plumber running sewer lining equipment in a backyard' },
+    { id: 'drain', title: 'Drain Cleaning', href: '/drain-cleaning', description: 'One slow or clogged sink, tub, shower or toilet.', image: `${IMG}/cards/drains-ai.webp`, alt: 'J. Blanton plumber working on the drain under a kitchen sink' },
+    { id: 'water-heater', title: 'Water Heaters', href: '/services/water-heater', description: 'No hot water, popping noises or a leak around the base. Tank and tankless.', image: `${IMG}/cards/water-heater-ai.webp`, alt: 'J. Blanton plumber measuring for a water heater installation' },
+    { id: 'water-quality', title: 'Water Filtration & Softeners', href: '/water-filtration-systems', description: 'Scale on the faucets, a chlorine taste or cloudy water. We test it first.', image: `${IMG}/cards/water-test-hero.webp`, alt: 'J. Blanton plumber holding a water test meter showing the results in a home kitchen' },
+    { id: 'commercial', title: 'Commercial Plumbing', href: '/services/commercial', description: 'Drains, sewer, water heaters and grease traps for restaurants, offices and buildings.', image: `${IMG}/cards/commercial-ai.webp`, alt: 'J. Blanton plumber checking a commercial pump system' },
   ],
   jobs: [
     {
@@ -450,6 +450,27 @@ const RETIRED_CARD_IMAGES: Record<string, string> = {
 const retiredCardImage = (src: string): string => RETIRED_CARD_IMAGES[src] ?? src;
 
 /**
+ * T-036: the seven Services cards moved to the general service pages, swapped at render the same way. A
+ * stored card that still has its Brief 220 title AND link takes the new default (title, link, text, and
+ * for Water Quality the photo); once an editor changes either in /admin/home, the stored card wins.
+ */
+const RETIRED_CARDS: Record<string, string> = {
+  'Emergency|/emergency-plumbing': 'emergency',
+  'Plumbing|/services/plumbing': 'plumbing',
+  'Sewer|/services/sewer': 'sewer',
+  'Drain|/services/drain': 'drain',
+  'Water Heater|/services/water-heater': 'water-heater',
+  'Water Quality|/services/water-quality': 'water-quality',
+  'Commercial|/services/commercial': 'commercial',
+};
+function currentCard(card: H26ServiceCard): H26ServiceCard {
+  const next = H26_LIST_DEFAULTS.services_cards.find((d) => d.id === RETIRED_CARDS[`${card.title}|${card.href}`]);
+  if (!next) return card;
+  const photo = next.id === 'water-quality' ? { image: next.image, alt: next.alt } : { image: card.image, alt: card.alt };
+  return { ...next, ...photo, id: card.id };
+}
+
+/**
  * T-002: the hero video with J (AI) and its poster, swapped the same way (only the exact old values).
  * Each AI WebM has an H.264 MP4 twin for Safari / iOS: `heroMp4For` gives it to the player.
  */
@@ -537,6 +558,7 @@ export function resolveHome2026Content(
       };
     })
     .filter((c) => c.title && c.href && c.image)
+    .map(currentCard)
     .slice(0, H26_LIMITS.cards);
   if (!cards.length) {
     fallbacks.push('services_cards');

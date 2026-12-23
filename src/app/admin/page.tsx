@@ -1,13 +1,10 @@
 import pool from '@/lib/db';
 import AdminPageList from '@/components/admin/AdminPageList';
 
+// T-036: Plumbing and Commercial render from code (service-pages-v3); Drain and Water Quality retired.
 const PAGES = [
-  { label: 'Plumbing',      slug: 'plumbing',      path: '/services/plumbing' },
   { label: 'Sewer',         slug: 'sewer',         path: '/services/sewer' },
-  { label: 'Drain',         slug: 'drain',         path: '/services/drain' },
   { label: 'Water Heater',  slug: 'water-heater',  path: '/services/water-heater' },
-  { label: 'Water Quality', slug: 'water-quality', path: '/services/water-quality' },
-  { label: 'Commercial',    slug: 'commercial',    path: '/services/commercial' },
 ];
 
 interface LastEdit {

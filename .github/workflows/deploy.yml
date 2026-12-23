@@ -28,7 +28,8 @@ jobs:
           # that mark. Healthy deploys had crept from ~470s to ~500s; run #139
           # (2026-10-08) hit 601s and was cut off mid-script. 30m is headroom,
           # not a target — a deploy that genuinely hangs still fails.
-          command_timeout: 30m
+          # T-036: raised to 60m, the deploys keep getting longer.
+          command_timeout: 60m
           script: |
             set -e
             sudo chown -R ec2-user:ec2-user /var/www/jblanton
@@ -343,7 +344,7 @@ jobs:
             # there is copy on the page - an unpublished or empty row still returns
             # 200 with a heading and nothing under it. This asserts the page is
             # substantive; it deliberately does NOT assert any heading's wording.
-            check_page_substantive "/gas-lines" 12 "fail"
+            check_page_substantive "/gas-line-repair" 12 "fail"
             # -- Brief 149: the two newly consolidated pages -----------------------
             # Same reasoning as /gas-lines above - these routes render from
             # `sub_service_pages` instead of a static file, so a 200 no longer implies

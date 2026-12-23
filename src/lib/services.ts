@@ -70,6 +70,12 @@ export const SERVICE_CATEGORY_SLUGS = [
   'commercial',
 ] as const;
 
+/**
+ * T-036: `/services/drain` and `/services/water-quality` retired (301, general-services.ts). Their CMS rows
+ * stay, so SERVICE_CATEGORY_SLUGS keeps them; anything that lists LIVE pages reads this instead.
+ */
+export const LIVE_SERVICE_CATEGORY_SLUGS = SERVICE_CATEGORY_SLUGS.filter((s) => s !== 'drain' && s !== 'water-quality');
+
 export function isServiceCategorySlug(slug: string): boolean {
   return (SERVICE_CATEGORY_SLUGS as readonly string[]).includes(slug);
 }

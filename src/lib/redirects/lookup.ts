@@ -22,6 +22,7 @@ import legacyRedirectMap from './legacy-redirect-map.json';
 import { ALIAS_REDIRECTS } from './alias-redirects';
 import { lookupCityScopedRedirect } from './city-scoped';
 import { PILOT_DERIVED_REDIRECTS, PRUNING_PHASE1_REDIRECTS, pruneFinal } from '@/lib/city-pruning/phase1';
+import { RETARGETED_SERVICE_REDIRECTS, RETIRED_SERVICE_PAGES, isNewServicePage, serviceFinal } from './general-services';
 
 /**
  * 410 is supported for forward-compatibility: if a bucket is ever retired
@@ -56,17 +57,23 @@ interface LegacyRedirectRow {
  * Brief 209 fold, Brief 211's `/{city}/plumbing-services`) now lands on the FINAL page in one hop. The
  * pilot's own 111 rows (Brief 230: moved pages only) go LAST so they win, after the new hubs' copies of their folds
  * (src/lib/city-pruning/phase1.ts).
+ *
+ * T-036 (general service pages): `finalTarget()` also resolves a retired service page to its final page,
+ * so the 100+ generated rules that pointed at one still take one hop. The 15 retired pages and the
+ * re-pointed rules go after the alias map; a source that is now a real page is dropped.
  */
+const finalTarget = (to: string): string => serviceFinal(pruneFinal(to));
 const REDIRECTS: ReadonlyMap<string, LegacyRedirect> = new Map<string, LegacyRedirect>([
   ...(legacyRedirectMap as LegacyRedirectRow[]).map(
-    (row) => [row.from, { to: pruneFinal(row.to), status: row.status === 410 ? 410 : 301 }] as const
+    (row) => [row.from, { to: finalTarget(row.to), status: row.status === 410 ? 410 : 301 }] as const
   ),
   ...Object.entries(ALIAS_REDIRECTS).map(
-    ([from, to]) => [from, { to: pruneFinal(to), status: 301 }] as const
+    ([from, to]) => [from, { to: finalTarget(to), status: 301 }] as const
   ),
+  ...Object.entries({ ...RETARGETED_SERVICE_REDIRECTS, ...RETIRED_SERVICE_PAGES }).map(([from, to]) => [from, { to, status: 301 }] as const),
   ...Object.entries(PILOT_DERIVED_REDIRECTS).map(([from, to]) => [from, { to, status: 301 }] as const),
   ...Object.entries(PRUNING_PHASE1_REDIRECTS).map(([from, to]) => [from, { to, status: 301 }] as const),
-]);
+].filter(([from]) => !isNewServicePage(from)) as Array<[string, LegacyRedirect]>);
 
 /** Entry count — exposed for diagnostics/tests, not used by routing. */
 export const LEGACY_REDIRECT_COUNT = REDIRECTS.size;
@@ -101,5 +108,5 @@ export function lookupRedirect(pathname: string): LegacyRedirect | undefined {
   if (exact) return exact;
   const cityScoped = lookupCityScopedRedirect(pathname);
   // Brief 229: a derived target that this release redirects is collapsed to its final page.
-  return cityScoped ? { to: pruneFinal(cityScoped), status: 301 } : undefined;
+  return cityScoped ? { to: finalTarget(cityScoped), status: 301 } : undefined;
 }

@@ -72,7 +72,8 @@ const NO_BRAND_SUFFIX = new Set(['/tinley-park-il', '/joliet', '/columbus']);
  * page each one replaced must 301 to it in ONE hop (src/lib/redirects/office-pages.ts).
  */
 const OFFICE_PAGES = [{ slug: 'columbus-german-village-oh', legacy: '/columbus-german-village' }, { slug: 'worthington-oh' /* T-024: a new page, it replaced none */ }];
-const SEWER_PAGES = ['/services/sewer', '/hydro-jetting', '/sewer-rodding', '/sewer-repair', '/sewer-camera-inspection', '/sewer-line-replacement', '/sewer-maintenance', '/overhead-sewer-systems', '/trenchless-sewer-repair', '/sewer-line-installation'];
+// T-036: the general service pages (service-pages-v3) left this list: they carry their own FAQPage.
+const SEWER_PAGES = ['/services/sewer', '/sewer-repair', '/sewer-camera-inspection', '/sewer-line-replacement', '/trenchless-sewer-repair', '/sewer-line-installation'];
 /**
  * Brief 217: pages outside the two city templates that must keep the footer's office graph. Brief 218
  * took `/` out: the homepage carries its own Organization graph instead (homepageProblems below).

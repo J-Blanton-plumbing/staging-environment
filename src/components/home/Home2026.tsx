@@ -31,7 +31,8 @@ import { REGIONS } from '@/lib/content/locations-regions';
 import { orderLocatorOffices } from '@/lib/content/locator';
 import { resolveOfficeOverrides } from '@/lib/content/cities';
 import { formatOfficeAddress } from '@/lib/cms/offices';
-import { homeServiceDirectory } from '@/lib/content/home-service-directory';
+import GeneralServiceGroups from '@/components/GeneralServiceGroups';
+import { GENERAL_SERVICE_COUNT } from '@/lib/content/general-service-menu';
 import UnclogsBanner from '@/components/ufd/UnclogsBanner';
 import BathroomsCard from '@/components/ufd/BathroomsCard';
 import { UFD_BATHROOMS_CARD_ENABLED } from '@/lib/ufd';
@@ -133,7 +134,6 @@ export default async function Home2026() {
   // The same Brief 218 graph as Classic, named by this record's resolved title / description.
   const jsonLd = homepageJsonLd({ pageName: meta.title, pageDescription: meta.description, departmentIds, aggregateRating });
   const articles = await getHomeFeaturedArticles(c.kh.featuredSlugs);
-  const directory = homeServiceDirectory();
   const offices: FinderOffice[] = orderLocatorOffices(settings.offices).map((o) => ({
     slug: o.slug,
     name: o.name,
@@ -222,7 +222,7 @@ export default async function Home2026() {
                     <Link href={card.href}>{card.title}</Link>
                   </h3>
                   <p className="svc-desc h26-card-desc">{card.description}</p>
-                  <Link className="svc-cta" href={card.href} aria-label={`${c.services.cardCta} about ${card.title} services`}>
+                  <Link className="svc-cta" href={card.href} aria-label={`${c.services.cardCta} about ${card.title}`}>
                     {c.services.cardCta} <Arrow />
                   </Link>
                 </article>
@@ -233,7 +233,7 @@ export default async function Home2026() {
               <summary className="svc-dir-head">
                 <span className="svc-dir-t">{c.services.dirTitle}</span>
                 <span className="svc-dir-meta">
-                  <span className="svc-dir-n">{fill(c.services.dirCount, { count: directory.count })}</span>
+                  <span className="svc-dir-n">{fill(c.services.dirCount, { count: GENERAL_SERVICE_COUNT })}</span>
                   <span className="svc-dir-arrow" aria-hidden="true">
                     &rarr;
                   </span>
@@ -241,26 +241,7 @@ export default async function Home2026() {
               </summary>
               <nav aria-label="All plumbing services">
                 <div className="svc-dir-grid">
-                  {directory.groups.map((g) => (
-                    <details className="svc-grp" open key={g.label}>
-                      <summary>
-                        <span className="svc-grp-t">
-                          {g.label}
-                          <span className="svc-grp-n">({g.items.length})</span>
-                        </span>
-                        <span className="svc-grp-i" aria-hidden="true">
-                          +
-                        </span>
-                      </summary>
-                      <ul>
-                        {g.items.map((it) => (
-                          <li key={it.href}>
-                            <Link href={it.href}>{it.label}</Link>
-                          </li>
-                        ))}
-                      </ul>
-                    </details>
-                  ))}
+                  <GeneralServiceGroups />
                 </div>
               </nav>
             </details>

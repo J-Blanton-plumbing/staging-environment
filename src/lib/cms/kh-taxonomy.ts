@@ -21,6 +21,7 @@
  *    degrades to "no tags", which is exactly today's rendering. The public
  *    helpers catch; the admin/writer helpers throw, so an editor sees a failure.
  */
+import { serviceFinal } from '@/lib/redirects/general-services';
 import type { PoolClient } from 'pg';
 import pool from '@/lib/db';
 import type { ArticleCardData } from '@/lib/cms/related-articles';
@@ -112,7 +113,7 @@ function toTerm(r: TermRow): KhTerm {
     showInFilter: r.show_in_filter !== false,
     sortOrder: r.sort_order,
     publishedCount: Number(r.published_count) || 0,
-    serviceHref: r.service_href ?? null,
+    serviceHref: r.service_href ? serviceFinal(r.service_href) : null,
     serviceCtaText: r.service_cta_text ?? null,
   };
 }
@@ -317,7 +318,7 @@ export async function getArticleTermsDisplay(articleId: number): Promise<Article
     const ref = (r: ArticleTermRow): KhTermRef => ({ slug: r.slug, name: r.name });
     return {
       // Brief 188 (Track E): the primary topic carries its service link.
-      primary: primary ? { ...ref(primary), serviceHref: primary.service_href, serviceCtaText: primary.service_cta_text } : null,
+      primary: primary ? { ...ref(primary), serviceHref: primary.service_href ? serviceFinal(primary.service_href) : null, serviceCtaText: primary.service_cta_text } : null,
       secondary: secondary.map(ref),
       locations: locations.map((r) => ({ ...ref(r), isCity: r.parent_id !== null })),
     };

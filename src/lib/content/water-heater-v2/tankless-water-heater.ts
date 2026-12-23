@@ -269,7 +269,7 @@ export const WH_TANKLESS_WATER_HEATER: WhPage = {
                             style: "color:var(--c-slate);margin:0",
                             kids: [
                               "A gas tankless unit burns a lot more gas at once than a tank does. Many homes need ",
-                              { tag: "a", attrs: { href: "/gas-lines" }, kids: ["a bigger gas line"] },
+                              { tag: "a", attrs: { href: "/gas-line-repair" }, kids: ["a bigger gas line"] },
                               " to keep up. Most units also need new venting, and some need a dedicated electrical outlet. Electric tankless units can need a major electrical upgrade. We check all of this before you buy anything, and if your home can't support tankless, we'll tell you.",
                             ],
                           },

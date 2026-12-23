@@ -290,12 +290,12 @@ async function checkRedirects() {
     { path: '/clogged-drains', label: 'derived hub alias' },
     // Brief 153 Track C — the city-scoped category rule, both the /services/*
     // arm and the /emergency-plumbing arm.
-    { path: '/keeneyville/drain', label: 'city-scoped category → /services/drain' },
+    { path: '/keeneyville/drain', label: 'city-scoped category → /drain-cleaning' },
     { path: '/algonquin/emergency', label: 'city-scoped category → /emergency-plumbing' },
     { path: '/keeneyville/drain/', label: 'slashed city-scoped category — must not chain' },
     // Brief 153 Track D — a service with a hub page but no per-city content file,
     // and a WordPress duplicate-slug artifact.
-    { path: '/fort-sheridan/laundry-room-plumbing', label: 'hub-only service → /laundry-room-plumbing' },
+    { path: '/fort-sheridan/laundry-room-plumbing', label: 'hub-only service → /services/plumbing' },
     { path: '/naperville/shower-repair-3', label: 'WP duplicate-slug artifact (-3)' },
     { path: '/catch-basin-2', label: 'WP duplicate-slug artifact, single segment' },
   ];

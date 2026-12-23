@@ -374,3 +374,9 @@
 #city-hub-v2.pruned [hidden]{display:none!important;}
 /* The search box is wired by CityHubRoot; until then the list is simply unfiltered. */
 #city-hub-v2.pruned .cb-search input{font-family:var(--font-nunito),'Nunito',sans-serif;}
+
+/* T-036: the general services list of the 7 town pages (`.svc-dir--general`; no hub page has this class) */
+@media(min-width:1101px){#city-hub-v2 .svc-dir--general .svc-dir-grid{grid-template-columns:repeat(4,minmax(0,1fr));}#city-hub-v2 .svc-dir--general .svc-grp:nth-child(n){border-left:0;}#city-hub-v2 .svc-dir--general .svc-grp:not(:nth-child(4n+1)){border-left:1px solid var(--c-sand-400);}}
+#city-hub-v2 .svc-dir--general .svc-ext{display:inline-flex;vertical-align:-2px;}
+#city-hub-v2 .svc-dir--general .svc-grp li a[target]::after{content:none;}
+#city-hub-v2 .svc-dir--general .svc-grp-i{flex:none;}

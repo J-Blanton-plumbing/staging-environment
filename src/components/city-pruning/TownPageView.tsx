@@ -9,7 +9,8 @@ import { faqPageJsonLd, hubBreadcrumbJsonLd, ldJson } from '@/lib/schema/city-pa
 import { renderRatingField, type RatingTokenContext } from '@/lib/cms/tokens';
 import type { TownPage } from '@/lib/city-pruning/towns';
 import { FIN2, NDC2 } from '@/lib/city-pruning/towns';
-import { pilotServiceHref } from '@/lib/city-pruning/phase1';
+import GeneralServiceGroups from '@/components/GeneralServiceGroups';
+import { GENERAL_SERVICE_COUNT, townCardPage } from '@/lib/content/general-service-menu';
 // Plain server markup: CityHubRoot (on its `.pruned` root) links pruning.css and wires the carousel and
 // the town search — no new client component on the [city] route, so every other city page keeps its chunks.
 import SearchBox from './SearchBox';
@@ -82,7 +83,7 @@ function Rich({ text, linkStyle }: { text: string; linkStyle?: CSSProperties }) 
   return <>{parts}</>;
 }
 
-/** "Learn more about …" phrase → the service slug the card's href names. */
+/** The service slug a card's hub link names: its photo, its `#svc-…` id and (T-036) its general page. */
 const slugOf = (href: string) => href.split('/').filter(Boolean)[1] ?? '';
 
 const NDC_LINK_STYLE = s('color:#F9F3EC;text-decoration:underline;text-underline-offset:3px');
@@ -134,7 +135,6 @@ export default function TownPageView({
   ];
   const benefits = SH.ndc.benefits.filter((b) => b !== NDC2.promoted[town.ndc.h2]);
   const ndcBody = town.ndc.body.replace('No Drip Club', `[No Drip Club](${NDC2.href})`);
-  const total = SH.stripe.reduce((n, g) => n + g.items.length, 0);
   const smallPanel = town.office.communities.length < 12;
   const [r1, ...rest] = town.reviews.items;
 
@@ -276,7 +276,7 @@ export default function TownPageView({
                         <p className="t-body pv-mute t3d-p">
                           <Rich text={c.paragraph} />
                         </p>
-                        <a className="svc-cta t3d-cta" href={c.href}>
+                        <a className="svc-cta t3d-cta" href={townCardPage(slugOf(c.href))}>
                           {`${c.cta} `}<span aria-hidden="true">→</span>
                         </a>
                       </div>
@@ -287,34 +287,17 @@ export default function TownPageView({
             </div>
           </div>
 
-          <details className="svc-dir t3-hub">
+          <details className="svc-dir t3-hub svc-dir--general">
             <summary className="svc-dir-head">
               <span className="svc-dir-t">{SH.stripeTitle}</span>
               <span className="svc-dir-meta">
-                <span className="svc-dir-n">{fillPattern(SH.patterns.stripeCount, { n: total, city: name })}</span>
+                <span className="svc-dir-n">{GENERAL_SERVICE_COUNT} services</span>
                 <span aria-hidden="true" className="svc-dir-arrow">→</span>
               </span>
             </summary>
             <nav aria-label={fillPattern(SH.patterns.directoryAria, { city: name })}>
               <div className="svc-dir-grid">
-                {SH.stripe.map(({ group, items }) => (
-                  <details className="svc-grp" key={group} open>
-                    <summary>
-                      <span className="svc-grp-t">
-                        {group}
-                        <span className="svc-grp-n">({items.length})</span>
-                      </span>
-                      <span aria-hidden="true" className="svc-grp-i">+</span>
-                    </summary>
-                    <ul>
-                      {items.map(({ label, slug: svc }) => (
-                        <li key={svc}>
-                          <a href={pilotServiceHref(hubSlug, svc)}>{label}</a>
-                        </li>
-                      ))}
-                    </ul>
-                  </details>
-                ))}
+                <GeneralServiceGroups />
               </div>
             </nav>
           </details>

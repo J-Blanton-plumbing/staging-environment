@@ -1,17 +1,10 @@
-import type { Metadata } from 'next';
-import SubServicePageView from '@/components/SubServicePageView';
-import { getSubServiceMeta } from '@/lib/cms/sub-service-pages';
+import { GeneralServiceRoute, generalServiceMetadata } from '@/components/service-pages-v3/ServicePageRoute';
 
-// Force SSR so DB edits and drafts are reflected immediately.
+// SSR: the phone and the Google rating are live values.
 export const dynamic = 'force-dynamic';
 
-const SLUG = 'water-filtration-systems';
-
-export async function generateMetadata(): Promise<Metadata> {
-  const meta = await getSubServiceMeta(SLUG);
-  return meta ? { title: meta.title, description: meta.description } : {};
-}
+export const metadata = generalServiceMetadata('/water-filtration-systems');
 
 export default function Page() {
-  return <SubServicePageView slug={SLUG} />;
+  return <GeneralServiceRoute path="/water-filtration-systems" />;
 }

@@ -20,6 +20,7 @@ import pool from '@/lib/db';
 import { getWaterHeaterV2Preview } from '@/lib/cms/preview';
 import type { PreviewMeta } from '@/lib/cms/preview';
 import { SEWER_V2_SANITIZERS } from '@/lib/cms/sewer-v2-sanitize';
+import { withFinalServiceLinks } from '@/lib/redirects/general-services';
 import { pageTitle } from '@/lib/seo';
 import type { WhPage, WhSharedContent, WhStored } from '@/lib/content/water-heater-v2/types';
 import {
@@ -94,7 +95,7 @@ function serviceFromStored(slug: WhServiceSlug, raw: unknown, where: string): Wh
     console.error(`[water-heater-v2] ${where}: stored layout no longer matches the code module — rendering the code module`, errors.slice(0, 3));
     return null;
   }
-  return mergeOver(value, code);
+  return withFinalServiceLinks(mergeOver(value, code));
 }
 
 function hubFromStored(raw: unknown, where: string): WhHubStored | null {
@@ -104,7 +105,7 @@ function hubFromStored(raw: unknown, where: string): WhHubStored | null {
     console.error(`[water-heater-v2] ${where}: stored layout no longer matches the code module — rendering the code module`, errors.slice(0, 3));
     return null;
   }
-  return mergeOver(value, code);
+  return withFinalServiceLinks(mergeOver(value, code));
 }
 
 /** Brief 225: the emergency hub (its own page + "shared" record), conformed against its code module. */
@@ -115,7 +116,7 @@ function emFromStored(raw: unknown, where: string): WhHubStored | null {
     console.error(`[emergency-v2] ${where}: stored layout no longer matches the code module — rendering the code module`, errors.slice(0, 3));
     return null;
   }
-  return mergeOver(value, code);
+  return withFinalServiceLinks(mergeOver(value, code));
 }
 
 const metaOver = (title: string | null | undefined, description: string | null | undefined, code: { title: string; description: string }) => ({

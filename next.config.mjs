@@ -179,9 +179,9 @@ const nextConfig = {
       // Track C — service category slug aliases (live → build paths)
       { source: '/plumbing',            destination: '/services/plumbing',     statusCode: 301 },
       { source: '/sewer',               destination: '/services/sewer',        statusCode: 301 },
-      { source: '/drain',               destination: '/services/drain',        statusCode: 301 },
+      { source: '/drain',               destination: '/drain-cleaning',        statusCode: 301 },
       { source: '/water-heater',        destination: '/services/water-heater', statusCode: 301 },
-      { source: '/water-quality',       destination: '/services/water-quality',statusCode: 301 },
+      { source: '/water-quality',       destination: '/water-filtration-systems',statusCode: 301 },
       { source: '/commercial',          destination: '/services/commercial',   statusCode: 301 },
 
       // Emergency slug alias
@@ -198,7 +198,7 @@ const nextConfig = {
       { source: '/reviews',             destination: '/customer-stories',      statusCode: 301 },
 
       // Gas lines slug alias (live canonical = /gas-lines; DB was incorrectly stored as gas-lines-chicago)
-      { source: '/gas-lines-chicago',   destination: '/gas-lines',             statusCode: 301 },
+      { source: '/gas-lines-chicago',   destination: '/gas-line-repair',       statusCode: 301 },
 
       // Brief 228 — the `/contact-us → /contact` 301 that used to sit here is
       // GONE: /contact-us is a real page now (src/app/contact-us, a native form

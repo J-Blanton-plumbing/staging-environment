@@ -24,6 +24,7 @@ import { cache } from 'react';
 import pool from '@/lib/db';
 import { getSewerV2Preview, type PreviewMeta } from '@/lib/cms/preview';
 import { SEWER_V2_SANITIZERS } from '@/lib/cms/sewer-v2-sanitize';
+import { withFinalServiceLinks } from '@/lib/redirects/general-services';
 import { pageTitle } from '@/lib/seo';
 import type { SewerServicePage, SewerServiceStored, SewerSharedContent } from '@/lib/content/sewer-v2/types';
 import type { SewerHubContent } from '@/lib/content/sewer-v2/hub';
@@ -85,7 +86,7 @@ function serviceFromStored(slug: SewerServiceSlug, raw: unknown, where: string):
     console.error(`[sewer-v2] ${where}: stored layout no longer matches the code module — rendering the code module`, errors.slice(0, 3));
     return null;
   }
-  return mergeOver(value, code);
+  return withFinalServiceLinks(mergeOver(value, code));
 }
 
 function hubFromStored(raw: unknown, where: string): SewerHubStored | null {
@@ -95,7 +96,7 @@ function hubFromStored(raw: unknown, where: string): SewerHubStored | null {
     console.error(`[sewer-v2] ${where}: stored layout no longer matches the code module — rendering the code module`, errors.slice(0, 3));
     return null;
   }
-  return mergeOver(value, code);
+  return withFinalServiceLinks(mergeOver(value, code));
 }
 
 const metaOver = (title: string | null | undefined, description: string | null | undefined, code: { title: string; description: string }) => ({

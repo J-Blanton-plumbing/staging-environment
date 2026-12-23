@@ -110,7 +110,7 @@ export const SEWER_CAMERA_INSPECTION: SewerServicePage = {
                     {
                       tag: "a",
                       style: "color:var(--c-carmine)",
-                      attrs: { href: "/sewer-maintenance" },
+                      attrs: { href: "/sewer-rodding" },
                       kids: ["Routine checks"],
                     },
                     " help keep your plumbing system in good shape. A camera inspection can identify issues before they become major problems. If you’re planning two or more inspections a year, it’s worth looking into ",

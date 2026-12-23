@@ -1,27 +1,10 @@
-import type { Metadata } from 'next';
-import { SewerServiceRoute, sewerServiceMetadata } from '@/components/sewer-v2/SewerRoutes';
+import { GeneralServiceRoute, generalServiceMetadata } from '@/components/service-pages-v3/ServicePageRoute';
 
-/**
- * Brief 200 — `/hydro-jetting`: a Sewer Ecosystem v2 service page, rendered from code
- * (`src/lib/content/sewer-v2/hydro-jetting.ts` → `SewerServiceView`). Until Brief 200 this route rendered the
- * `sub_service_pages` row through `SubServicePageView` (Brief 149's three-line shape); that row is
- * left untouched in the database and still feeds the admin and `/{city}/hydro-jetting` is unaffected
- * (city-service pages have their own content), but its edits no longer reach this page until the
- * CMS follow-up brief.
- *
- * Brief 204: the content now comes from this page's `sub_service_pages` row via SewerRoutes, with the
- * code module as the fallback; edited in /admin/sub-service/<slug>.
- */
-
-// The root layout reads request headers, so this renders per request anyway; explicit for parity
-// with the other service routes.
+// SSR: the phone and the Google rating are live values.
 export const dynamic = 'force-dynamic';
 
-// Brief 204: the title/description are the row's SEO fields (code module until the row has v2 content).
-export function generateMetadata(): Promise<Metadata> {
-  return sewerServiceMetadata('hydro-jetting');
-}
+export const metadata = generalServiceMetadata('/hydro-jetting');
 
 export default function Page() {
-  return <SewerServiceRoute slug="hydro-jetting" />;
+  return <GeneralServiceRoute path="/hydro-jetting" />;
 }

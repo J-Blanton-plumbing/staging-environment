@@ -1,24 +1,10 @@
-import type { Metadata } from 'next';
-import { SewerServiceRoute, sewerServiceMetadata } from '@/components/sewer-v2/SewerRoutes';
+import { GeneralServiceRoute, generalServiceMetadata } from '@/components/service-pages-v3/ServicePageRoute';
 
-/**
- * Brief 200 — `/overhead-sewer-systems`: a Sewer Ecosystem v2 service page, rendered from code
- * (`src/lib/content/sewer-v2/overhead-sewer-systems.ts` → `SewerServiceView`). Before Brief 200 this URL was a legacy-map
- * 301 to `/services/sewer`; that redirect was removed so the page can serve.
- *
- * Brief 204: the content now comes from this page's `sub_service_pages` row via SewerRoutes, with the
- * code module as the fallback; edited in /admin/sub-service/<slug>.
- */
-
-// The root layout reads request headers, so this renders per request anyway; explicit for parity
-// with the other service routes.
+// SSR: the phone and the Google rating are live values.
 export const dynamic = 'force-dynamic';
 
-// Brief 204: the title/description are the row's SEO fields (code module until the row has v2 content).
-export function generateMetadata(): Promise<Metadata> {
-  return sewerServiceMetadata('overhead-sewer-systems');
-}
+export const metadata = generalServiceMetadata('/overhead-sewer-systems');
 
 export default function Page() {
-  return <SewerServiceRoute slug="overhead-sewer-systems" />;
+  return <GeneralServiceRoute path="/overhead-sewer-systems" />;
 }

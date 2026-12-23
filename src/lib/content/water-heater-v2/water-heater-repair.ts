@@ -617,7 +617,7 @@ export const WH_WATER_HEATER_REPAIR: WhPage = {
           preview: "Call a plumber, not a handyman. Water heaters run on a gas line or a high-voltage circuit, and they hold hot water under pressure.",
           full: [
             "Call a plumber, not a handyman. Water heaters run on ",
-            { tag: "a", attrs: { href: "/gas-lines" }, kids: ["a gas line"] },
+            { tag: "a", attrs: { href: "/gas-line-repair" }, kids: ["a gas line"] },
             " or a high-voltage circuit, and they hold hot water under pressure. If you smell gas, leave the house and call your gas company first. Then give us a call at ",
             { phone: { kids: [{ phoneNumber: true }] } },
             ".",

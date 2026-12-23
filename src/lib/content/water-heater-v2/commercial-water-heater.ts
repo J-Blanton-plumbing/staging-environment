@@ -742,7 +742,7 @@ export const WH_COMMERCIAL_WATER_HEATER: WhPage = {
           desc: "Gas line repair and upgrades, including lines sized for larger water heaters.",
           image: "/images/services/water-heater/hero-water-heater.webp",
           alt: "J. Blanton Plumbing technician measuring the gas line for a new tankless water heater",
-          href: "/gas-lines",
+          href: "/gas-line-repair",
         },
       ],
       emergency: {

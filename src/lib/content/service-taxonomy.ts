@@ -17,6 +17,8 @@
  *   - human display name for a service/hub slug (serviceDisplayName)
  *   - breadcrumb trail builders               (cityServiceCrumbs / subServiceCrumbs)
  */
+import { NEW_SERVICE_PAGES, RETARGETED_SERVICE_REDIRECTS, RETIRED_SERVICE_PAGES, serviceFinal } from '@/lib/redirects/general-services';
+
 
 export const CATEGORY_DEFS: Array<{ key: string; label: string }> = [
   { key: 'plumbing', label: 'Plumbing' },
@@ -187,30 +189,26 @@ export function hubSlugFor(serviceSlug: string): string {
  * retires residential-water-heater and restaurant-water-heater: both now 301 (to the hub and to
  * /commercial-water-heater), so the services menu falls back to the category hub for them and the
  * sitemap no longer lists them. `/{city}/residential-water-heater` city pages are unaffected.
+ *
+ * T-036: the 13 retired top-level service pages left this list and the 5 new general pages joined it
+ * (src/lib/redirects/general-services.ts has the map). The new ones render from code, like
+ * CODE_SERVICE_PAGES says.
  */
 export const SUB_SERVICE_ROUTES = [
-  'basement-flooding',
-  'bathroom-plumbing-chicago',
-  'clogged-drains-in-chicago',
-  'commercial-drain-service',
-  'commercial-jetting',
+  'catch-basin',
   'commercial-water-heater',
-  'drain-cleaning-services-in-chicago',
-  'gas-lines',
+  'drain-cleaning',
+  'gas-line-repair',
   'home-repipe',
   'hydro-jetting',
-  'kitchen-plumbing',
-  'kitchen-sink-drain',
-  'laundry-room-plumbing',
+  'leak-repairs',
   'overhead-sewer-systems',
-  'restaurant-drain-clearing',
-  'restaurant-plumbing-services',
   'sewer-camera-inspection',
   'sewer-line-installation',
   'sewer-line-replacement',
-  'sewer-maintenance',
-  'sewer-rodding',
   'sewer-repair',
+  'sewer-rodding',
+  'sump-pumps',
   'tankless-water-heater',
   'trenchless-sewer-repair',
   'water-filtration-systems',
@@ -236,7 +234,13 @@ export function hasSubServiceRoute(slug: string): boolean {
  * hand-kept literal) plus `emergency-plumbing`, which is its own top-level
  * template rather than a `sub_service_pages` row (Brief 76).
  */
-export const LIVE_HUB_SLUGS = new Set<string>([...SUB_SERVICE_ROUTES, 'emergency-plumbing']);
+export const LIVE_HUB_SLUGS = new Set<string>([
+  // T-036: the breadcrumbs of the ~14,000 /{city}/{service} pages stay exactly as they were (Antonio: city
+  // pages don't change in this launch), so this set keeps the retired hubs and leaves the new pages out.
+  ...SUB_SERVICE_ROUTES.filter((s) => !(NEW_SERVICE_PAGES as readonly string[]).includes(s)),
+  ...Object.keys(RETIRED_SERVICE_PAGES).filter((p) => !p.startsWith('/services/')).map((p) => p.slice(1)),
+  'emergency-plumbing',
+]);
 
 /** Category hub pages that are live: `/services/{category}` (all 6 per addendum). */
 export const LIVE_CATEGORY_SLUGS = new Set<string>(CATEGORY_KEYS);
@@ -261,7 +265,7 @@ export const LIVE_CATEGORY_SLUGS = new Set<string>(CATEGORY_KEYS);
  * emergency page is its own top-level template (Brief 76).
  */
 export const LEGACY_CATEGORY_TARGETS: Readonly<Record<string, string>> = Object.freeze({
-  ...Object.fromEntries(CATEGORY_KEYS.map((k) => [k, `/services/${k}`])),
+  ...Object.fromEntries(CATEGORY_KEYS.map((k) => [k, serviceFinal(`/services/${k}`)])),
   emergency: '/emergency-plumbing',
 });
 
@@ -289,11 +293,17 @@ export const LEGACY_CATEGORY_TARGETS: Readonly<Record<string, string>> = Object.
 export function globalServiceHref(serviceSlug: string): string | null {
   if (serviceSlug === 'emergency-plumbing') return '/emergency-plumbing';
 
+  // T-036: the general page a service moved to wins; a retired hub or category resolves to its final page.
+  if (SUB_SERVICE_ROUTE_SET.has(serviceSlug)) return `/${serviceSlug}`;
+  const moved = RETARGETED_SERVICE_REDIRECTS[`/${serviceSlug}`];
+  if (moved) return moved;
+
   const hub = hubSlugFor(serviceSlug);
-  if (SUB_SERVICE_ROUTE_SET.has(hub)) return `/${hub}`;
+  const hubFinal = serviceFinal(`/${hub}`);
+  if (SUB_SERVICE_ROUTE_SET.has(hub) || hubFinal !== `/${hub}`) return hubFinal;
 
   const category = deriveCategory(serviceSlug);
-  if (category && LIVE_CATEGORY_SLUGS.has(category)) return `/services/${category}`;
+  if (category && LIVE_CATEGORY_SLUGS.has(category)) return serviceFinal(`/services/${category}`);
 
   return null;
 }
@@ -409,7 +419,7 @@ export interface ServiceLinkOption {
 }
 export function serviceLinkOptions(): ServiceLinkOption[] {
   return [
-    ...CATEGORY_DEFS.map((c) => ({ href: `/services/${c.key}`, label: `${c.label} (category)` })),
+    ...CATEGORY_DEFS.filter((c) => !RETIRED_SERVICE_PAGES[`/services/${c.key}`]).map((c) => ({ href: `/services/${c.key}`, label: `${c.label} (category)` })),
     { href: '/emergency-plumbing', label: 'Emergency Plumbing' },
     ...[...SUB_SERVICE_ROUTES]
       .map((s) => ({ href: `/${s}`, label: serviceDisplayName(s) }))

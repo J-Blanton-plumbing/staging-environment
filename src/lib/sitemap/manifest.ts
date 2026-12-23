@@ -41,7 +41,7 @@
  */
 import { CITY_REGISTRY, hasNoServicePages } from '@/lib/content/cities';
 import { getAllServiceSlugs } from '@/lib/content/city-services';
-import { SERVICE_CATEGORY_SLUGS } from '@/lib/services';
+import { LIVE_SERVICE_CATEGORY_SLUGS } from '@/lib/services';
 import { SUB_SERVICE_ROUTES } from '@/lib/content/service-taxonomy';
 import { SITEMAP_STATIC_PAGES } from '@/lib/sitemap-pages';
 import { isCityServiceIndexable } from '@/lib/city-service-indexation';
@@ -154,7 +154,7 @@ export function cityServicePathsForShard(shard: CityServiceShard): string[] {
 export function pagesSitemapPaths(): string[] {
   return [
     ...SITEMAP_STATIC_PAGES.map((p) => p.path || '/'),
-    ...SERVICE_CATEGORY_SLUGS.map((s) => `/services/${s}`),
+    ...LIVE_SERVICE_CATEGORY_SLUGS.map((s) => `/services/${s}`),
     ...SUB_SERVICE_ROUTES.map((s) => `/${s}`),
   ];
 }
