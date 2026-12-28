@@ -1,4 +1,472 @@
 {
-  "_note": "SA T-001: Straight Answers watch pages published with a future upload_date (Chicago). Pages are added per launch batch, only after Marketing approves the texts. Empty until the pilot (phase 3).",
-  "pages": []
+ "_note": "SA T-001 pilot: 34 (2027-01-12 09:30) and 18 (2027-01-14 09:30) Chicago. Published at deploy, hidden until upload_date.",
+ "pages": [
+  {
+   "slug": "prevent-frozen-pipes",
+   "template": "sa-watch",
+   "title": "How Do I Keep My Pipes From Freezing This Winter?",
+   "excerpt": "Worried about frozen pipes this winter? We looked at 186 of our own frozen or burst pipe jobs. Here's what to do before and during a freeze.",
+   "image": "/images/knowledge-hub/prevent-frozen-pipes/thumb.webp",
+   "metaTitle": "How to Keep Your Pipes From Freezing This Winter",
+   "metaDescription": "Keep the heat on, insulate exposed pipes and disconnect hoses. We reviewed 186 frozen or burst pipe jobs. What to do before and during a freeze.",
+   "terms": {
+    "primary": "straight-answers",
+    "secondary": [
+     "plumbing-tips",
+     "seasonal"
+    ],
+    "locations": []
+   },
+   "related": [],
+   "v2": {
+    "faqs": [
+     {
+      "q": "I think a pipe burst. What do I do first?",
+      "a": "Shut off the main water if you can safely reach it, then call a plumber. That's why it helps to find your main shutoff before a freeze."
+     },
+     {
+      "q": "Can I thaw a frozen pipe with a torch?",
+      "a": "No. Skip the torch. If you can't reach the frozen section, get help."
+     },
+     {
+      "q": "Water is coming through our ceiling. Can you come today?",
+      "a": "Call us and our team will tell you the soonest opening we have. Until then, shut off the main water if you can safely reach it."
+     }
+    ],
+    "sa": {
+     "video_id": "ewfg7It9q6Y",
+     "upload_date": "2027-01-12T09:30",
+     "duration": 68,
+     "badge": "28 calls in 6 weeks",
+     "short_title": "Keep Pipes From Freezing",
+     "category_label": "Leaks & Water Lines",
+     "category_url": "",
+     "short_answer": "<strong>Keep the heat on, insulate exposed pipes and disconnect outdoor hoses.</strong> Before a freeze, check pipes along outside walls and in garages or crawl spaces. On bitterly cold nights, open sink cabinets and let the cold tap drip if that line is exposed. If you're away, leave the heat on: the Red Cross recommends at least 55°F.",
+     "data_source": "186 J. Blanton jobs where this problem came up, November 2025 to October 2026.",
+     "bars": [
+      {
+       "label": "Drain pipe repair",
+       "pct": 2
+      },
+      {
+       "label": "Valve repair or replacement",
+       "pct": 2
+      },
+      {
+       "label": "Repipe",
+       "pct": 2
+      },
+      {
+       "label": "Other",
+       "pct": 2
+      },
+      {
+       "label": "Outdoor spigot repair or replacement",
+       "pct": 9
+      },
+      {
+       "label": "Leak repair",
+       "pct": 14
+      },
+      {
+       "label": "Diagnosed, no repair billed",
+       "pct": 17
+      },
+      {
+       "label": "Frozen / burst pipe repair",
+       "pct": 52
+      }
+     ],
+     "data_takeaways": [
+      "About half of these jobs needed a frozen or burst pipe repair.",
+      "31 of the 186 jobs were diagnosed with no repair billed.",
+      "14% needed a leak repair and 9% an outdoor spigot repair or replacement."
+     ],
+     "chapters": [
+      {
+       "t": 0,
+       "label": "The question"
+      },
+      {
+       "t": 10,
+       "label": "Before a freeze"
+      },
+      {
+       "t": 21,
+       "label": "Cold nights and time away"
+      },
+      {
+       "t": 34,
+       "label": "What 186 jobs show"
+      },
+      {
+       "t": 44,
+       "label": "If a pipe bursts or freezes"
+      }
+     ],
+     "when_to_call": [
+      "You think a pipe has burst",
+      "Water is coming through a ceiling or wall",
+      "A pipe is frozen and you can't reach the frozen section",
+      "You can't find your main water shutoff, or can't safely reach it"
+     ],
+     "cta_heading": "Need help with a frozen pipe?",
+     "cta_text": "We'll find the frozen or burst section and give you an upfront price before any work begins.",
+     "cta_button_label": "Leak repair",
+     "cta_url": "/leak-repairs",
+     "job_text": "",
+     "job_photos": [],
+     "reviews": [
+      {
+       "quote": "Thank you Matthew for being very nice, explaining everything and going above and beyond with repairing the burst pipe and spicket.",
+       "author": "Customer review · May 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "Fast, knowledgeable, and very efficient  Friendly guy   We had a bad frozen pipe that ruined our floors.",
+       "author": "Customer review · Jan 2026",
+       "avatar": ""
+      }
+     ],
+     "transcript": [
+      {
+       "t": 0,
+       "text": "How do I keep my pipes from freezing this winter?"
+      },
+      {
+       "t": 2,
+       "text": "We heard this in 28 recorded lead calls."
+      },
+      {
+       "t": 6,
+       "text": "Straight Answers from J. Blanton Plumbing."
+      },
+      {
+       "t": 9,
+       "text": "Keep heat on, insulate exposed pipes,"
+      },
+      {
+       "t": 11,
+       "text": "and disconnect outdoor hoses."
+      },
+      {
+       "t": 13,
+       "text": "Before a freeze, check pipes along outside walls"
+      },
+      {
+       "t": 17,
+       "text": "and in unheated spaces like garages or crawl spaces."
+      },
+      {
+       "t": 21,
+       "text": "On bitterly cold nights, open sink cabinets"
+      },
+      {
+       "t": 24,
+       "text": "to let warm air reach the pipes."
+      },
+      {
+       "t": 26,
+       "text": "Let the cold tap drip if that line is exposed."
+      },
+      {
+       "t": 29,
+       "text": "If you're away, leave the heat on."
+      },
+      {
+       "t": 31,
+       "text": "The Red Cross recommends at least 55°F."
+      },
+      {
+       "t": 34,
+       "text": "In our sample of 186 completed jobs"
+      },
+      {
+       "t": 37,
+       "text": "involving frozen or burst pipes,"
+      },
+      {
+       "t": 40,
+       "text": "97 needed a frozen or burst pipe repair."
+      },
+      {
+       "t": 43,
+       "text": "Find your main water shutoff before a freeze,"
+      },
+      {
+       "t": 46,
+       "text": "so you know where to go if a pipe bursts."
+      },
+      {
+       "t": 49,
+       "text": "If you think a pipe has burst,"
+      },
+      {
+       "t": 50,
+       "text": "shut off the main if you can safely reach it."
+      },
+      {
+       "t": 53,
+       "text": "Call a plumber."
+      },
+      {
+       "t": 54,
+       "text": "If a pipe is already frozen, skip the torch."
+      },
+      {
+       "t": 58,
+       "text": "Get help if you can't reach the frozen section."
+      },
+      {
+       "t": 60,
+       "text": "That's the straight answer."
+      },
+      {
+       "t": 62,
+       "text": "Need help with a frozen pipe?"
+      },
+      {
+       "t": 64,
+       "text": "Book at jblantonplumbing.com."
+      }
+     ],
+     "more": [
+      "water-heater-leaking-bottom",
+      "basement-floods-heavy-rain",
+      "tree-roots-sewer-backup"
+     ]
+    }
+   },
+   "create": true
+  },
+  {
+   "slug": "no-hot-water",
+   "template": "sa-watch",
+   "title": "Why Don't I Have Any Hot Water?",
+   "excerpt": "Cold water from every tap? We looked at 685 of our own jobs where the notes mentioned no hot water to see what they really needed.",
+   "image": "/images/knowledge-hub/no-hot-water/thumb.webp",
+   "metaTitle": "No Hot Water? What to Check First",
+   "metaDescription": "No hot water? Try a second faucet, then check your heater type. We reviewed 685 no-hot-water jobs: a water heater repair was the most common fix.",
+   "terms": {
+    "primary": "straight-answers",
+    "secondary": [
+     "water-heaters"
+    ],
+    "locations": []
+   },
+   "related": [],
+   "v2": {
+    "faqs": [
+     {
+      "q": "My water heater isn't working. Can it be repaired?",
+      "a": "Often, yes. In 685 of our jobs where the notes mentioned no hot water, a water heater repair was the most common outcome, in 343 of them. A check tells you whether yours can be repaired."
+     },
+     {
+      "q": "What should I tell the technician?",
+      "a": "What kind of heater you have and what you saw: the status light on a gas tank, a tripped breaker on an electric one, or the error code on a tankless. That gives the technician a place to start."
+     },
+     {
+      "q": "I smell gas near the water heater. What do I do?",
+      "a": "Leave immediately and call your gas utility from a safe location. Leave the gas valve and vent alone."
+     }
+    ],
+    "sa": {
+     "video_id": "X296RFaL53E",
+     "upload_date": "2027-01-14T09:30",
+     "duration": 86,
+     "badge": "55 calls in 6 weeks",
+     "short_title": "No Hot Water",
+     "category_label": "Water Heaters",
+     "category_url": "",
+     "short_answer": "<strong>Start with a second hot-water faucet.</strong> If that one gets hot, the problem may be at the first fixture. If both stay cold, the checks depend on your heater: the status light and vent on a gas tank, the breaker on an electric tank, the error code on a tankless. In our jobs, a water heater repair was the most common outcome.",
+     "data_source": "685 J. Blanton jobs where this problem came up, November 2025 to October 2026.",
+     "bars": [
+      {
+       "label": "Valve repair or replacement",
+       "pct": 1
+      },
+      {
+       "label": "Diagnosed, no repair billed",
+       "pct": 8
+      },
+      {
+       "label": "New tankless water heater",
+       "pct": 13
+      },
+      {
+       "label": "New tank water heater",
+       "pct": 28
+      },
+      {
+       "label": "Water heater repair",
+       "pct": 50
+      }
+     ],
+     "data_takeaways": [
+      "Half of these jobs ended in a water heater repair, not a new heater.",
+      "New tank or tankless heaters made up about 4 in 10.",
+      "59 of the 685 jobs were diagnosed with no repair billed."
+     ],
+     "chapters": [
+      {
+       "t": 0,
+       "label": "No hot water? Try a second faucet"
+      },
+      {
+       "t": 16,
+       "label": "Gas tank checks"
+      },
+      {
+       "t": 36,
+       "label": "Electric and tankless checks"
+      },
+      {
+       "t": 47,
+       "label": "What 685 jobs show"
+      },
+      {
+       "t": 64,
+       "label": "A real job, and what to tell us"
+      }
+     ],
+     "when_to_call": [
+      "Both faucets stay cold after you check",
+      "Something looks out of place at the gas valve or vent",
+      "The water heater breaker keeps tripping",
+      "Your tankless heater shows an error code"
+     ],
+     "cta_heading": "Need a water heater check?",
+     "cta_text": "We'll find out why the water went cold and give you an upfront price before any work begins.",
+     "cta_button_label": "Water heater repair",
+     "cta_url": "/water-heater-repair",
+     "job_text": "On this job from July 2026, the invoice lists burner service on a natural gas water heater. The customer noticed the extra checks afterward.",
+     "job_photos": [],
+     "reviews": [
+      {
+       "quote": "Edgar H came in to fix our water heater. He did a meticulous job not only in identifying the issue but also in checking that everything is operating well after the parts replacement. These checks were above and beyond the standard checks, based on the concerns I shared with Edgar.",
+       "author": "Customer review · Jul 2026",
+       "avatar": ""
+      },
+      {
+       "quote": "They both answered my questions and very very helpful! Thank you for quickly taking care of us so we have hot water again!",
+       "author": "Customer review · Oct 2026",
+       "avatar": ""
+      }
+     ],
+     "transcript": [
+      {
+       "t": 0,
+       "text": "Turned on the shower and got nothing but cold water."
+      },
+      {
+       "t": 3,
+       "text": "Straight Answers from J. Blanton Plumbing."
+      },
+      {
+       "t": 5,
+       "text": "First, try a second faucet on the hot side."
+      },
+      {
+       "t": 7,
+       "text": "If that one gets hot, the problem may be at the first fixture."
+      },
+      {
+       "t": 11,
+       "text": "If both stay cold, check what type of water heater you have."
+      },
+      {
+       "t": 14,
+       "text": "That tells you which of these checks applies."
+      },
+      {
+       "t": 16,
+       "text": "On a gas tank, look at the status light or through the viewing window, if yours has one."
+      },
+      {
+       "t": 21,
+       "text": "Use the label to see what the light means."
+      },
+      {
+       "t": 23,
+       "text": "Look for a loose or disconnected vent if the heater has one."
+      },
+      {
+       "t": 27,
+       "text": "Leave the gas valve and vent alone and call for service if something looks out of place."
+      },
+      {
+       "t": 31,
+       "text": "If you smell gas, leave immediately."
+      },
+      {
+       "t": 33,
+       "text": "Call your gas utility from a safe location."
+      },
+      {
+       "t": 36,
+       "text": "For an electric tank, look for a tripped water-heater breaker."
+      },
+      {
+       "t": 39,
+       "text": "If it keeps tripping, leave it off and get it checked."
+      },
+      {
+       "t": 42,
+       "text": "If your tankless heater shows an error code, write it down."
+      },
+      {
+       "t": 45,
+       "text": "Tell the technician what it said when the water went cold."
+      },
+      {
+       "t": 47,
+       "text": "We recorded 55 calls about no hot water."
+      },
+      {
+       "t": 50,
+       "text": "We also looked at 685 completed jobs where our notes mention the problem."
+      },
+      {
+       "t": 56,
+       "text": "Water heater repair was the most common outcome, in 343 of those jobs."
+      },
+      {
+       "t": 61,
+       "text": "A check can help you find out whether your heater can be repaired."
+      },
+      {
+       "t": 65,
+       "text": "On one job, the invoice lists burner service on a gas water heater."
+      },
+      {
+       "t": 68,
+       "text": "The customer noticed the checks afterward."
+      },
+      {
+       "t": 72,
+       "text": "If more than one faucet stays cold, tell us what kind of heater you have and what you saw."
+      },
+      {
+       "t": 77,
+       "text": "That gives the technician a place to start."
+      },
+      {
+       "t": 79,
+       "text": "That's the straight answer."
+      },
+      {
+       "t": 81,
+       "text": "Book a water heater check at jblantonplumbing.com."
+      }
+     ],
+     "more": [
+      "water-heater-leaking-bottom",
+      "prevent-frozen-pipes",
+      "basement-floods-heavy-rain"
+     ]
+    }
+   },
+   "create": true
+  }
+ ]
 }
