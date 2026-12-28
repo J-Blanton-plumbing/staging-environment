@@ -28,6 +28,7 @@
  * identical, only the lastmod staleness window differs.
  */
 import pool from '@/lib/db';
+import { saReleaseAtSql, saReleasedSql } from '@/lib/cms/straight-answers';
 import { CANONICAL_BASE } from '@/lib/seo';
 import { SITEMAP_STATIC_PAGES } from '@/lib/sitemap-pages';
 import { LIVE_SERVICE_CATEGORY_SLUGS } from '@/lib/services';
@@ -148,8 +149,11 @@ export const SITEMAP_LASTMOD_SOURCES = {
   cityServiceUnpublished: `SELECT city_slug, service_slug
            FROM city_service_pages
           WHERE status = 'draft'`,
-  article: `SELECT slug, COALESCE(updated_at, created_at) AS updated_at
-           FROM cms_articles WHERE status = 'published'`,
+  // SA T-001: a watch page is listed only once its release time has passed, and its lastmod is
+  // never earlier than that release (so the day it goes public reads as new to Google).
+  article: `SELECT a.slug,
+                  GREATEST(COALESCE(a.updated_at, a.created_at), ${saReleaseAtSql('a')}) AS updated_at
+           FROM cms_articles a WHERE a.status = 'published' AND ${saReleasedSql('a')}`,
   /**
    * Brief 187 (C7): the Knowledge Hub topic and area pages that may be listed —
    * "Show in Google" ON **and** at least one published article (a region counts
@@ -161,6 +165,7 @@ export const SITEMAP_LASTMOD_SOURCES = {
   khTerms: `WITH pub AS (
              SELECT a.id, COALESCE(a.updated_at, a.created_at) AS ts FROM cms_articles a
               WHERE a.status = 'published' AND (((a.body->>'html') IS NOT NULL AND (a.body->>'html') <> '') OR to_jsonb(a) ->> 'template' = 'sa-watch')
+                AND ${saReleasedSql('a')}
            ),
            links AS (
              SELECT at.term_id, pub.ts FROM cms_article_terms at JOIN pub ON pub.id = at.article_id

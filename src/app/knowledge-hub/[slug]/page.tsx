@@ -19,7 +19,7 @@ import ArticleV2Template from '@/components/kh/ArticleV2Template';
 import EditorialArticleTemplate from '@/components/kh/EditorialArticleTemplate';
 import SaWatchTemplate from '@/components/kh/sa/SaWatchTemplate';
 import { getSaCards } from '@/lib/cms/kh-straight-answers';
-import { normalizeSa, parseYouTubeId, youTubeThumbnail } from '@/lib/cms/straight-answers';
+import { normalizeSa, parseYouTubeId, saReleasedSql, youTubeThumbnail } from '@/lib/cms/straight-answers';
 import { blogPostingDates } from '@/lib/schema/blog-posting';
 import { getRatingContext } from '@/lib/cms/office-ratings';
 import PreviewBanner from '@/components/PreviewBanner';
@@ -65,7 +65,7 @@ async function getArticleFromDb(slug: string, allowDraft: boolean) {
               (SELECT min(d.published_at) FROM page_drafts d
                 WHERE d.page_type = 'article' AND d.page_slug = a.slug
                   AND d.published_at IS NOT NULL AND d.content->>'template' = 'article-p2') AS first_p2_published_at
-       FROM cms_articles a WHERE a.slug = $1 ${allowDraft ? '' : "AND a.status = 'published'"} LIMIT 1`,
+       FROM cms_articles a WHERE a.slug = $1 ${allowDraft ? '' : `AND a.status = 'published' AND ${saReleasedSql('a')}`} LIMIT 1`,
       [slug, BASELINE_VERSION_LABEL]
     );
     if (!res.rows.length) return null;

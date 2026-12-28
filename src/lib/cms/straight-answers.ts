@@ -161,7 +161,56 @@ export function parseLocalDateTime(raw: string): string {
   const [, y, mo, d, h, mi, s] = m;
   const n = [y, mo, d, h, mi].map(Number);
   if (n[1] < 1 || n[1] > 12 || n[2] < 1 || n[2] > 31 || n[3] > 23 || n[4] > 59) return '';
+  // SA T-001: a real calendar day only (no Feb 30) — the release filter casts this text in SQL,
+  // and an impossible date there would fail the whole query.
+  if (new Date(Date.UTC(n[0], n[1] - 1, n[2])).getUTCDate() !== n[2]) return '';
+  if (s && Number(s) > 59) return '';
   return `${y}-${mo}-${d}T${h}:${mi}${s ? `:${s}` : ''}`;
+}
+
+/**
+ * SA T-001 — the instant a watch page goes public: its `upload_date` (Chicago local) as a Date.
+ * null when unset or malformed.
+ */
+export function saReleaseInstant(local: string): Date | null {
+  const iso = uploadDateIso(local);
+  if (!iso) return null;
+  const d = new Date(iso);
+  return Number.isNaN(d.getTime()) ? null : d;
+}
+
+/** SA T-001 — true while a watch page's release time is still ahead (the admin's "Scheduled" note). */
+export function saIsScheduled(local: string, now: Date = new Date()): boolean {
+  const at = saReleaseInstant(local);
+  return !!at && at.getTime() > now.getTime();
+}
+
+/**
+ * SA T-001 — publication by date. A published watch page stays OFF every public view (its URL 404s;
+ * the hub's #sa, More Straight Answers, topic/area lists and counts, /api/articles and the sitemap
+ * leave it out) until its `v2.sa.upload_date` (Chicago local time) has passed. No deploy at release
+ * time: every one of those views is force-dynamic, so the page shows on the first request after it.
+ *
+ * SQL over `cms_articles <alias>`. Anything that is not a watch page passes. A watch page whose date
+ * is missing or malformed counts as NOT released (fails closed; publishing already requires a valid
+ * date). The CASE keeps Postgres from casting text that does not have the shape.
+ */
+export function saReleasedSql(alias = 'a'): string {
+  const date = `(to_jsonb(${alias}) -> 'v2' -> 'sa' ->> 'upload_date')`;
+  return `(to_jsonb(${alias}) ->> 'template' IS DISTINCT FROM 'sa-watch' OR CASE
+    WHEN ${date} ~ '^\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}(:\\d{2})?$'
+      THEN (replace(${date}, 'T', ' ')::timestamp AT TIME ZONE 'America/Chicago') <= now()
+    ELSE false
+  END)`;
+}
+
+/** The release instant in SQL (timestamptz), NULL for anything that is not a dated watch page. For the sitemap's lastmod. */
+export function saReleaseAtSql(alias = 'a'): string {
+  const date = `(to_jsonb(${alias}) -> 'v2' -> 'sa' ->> 'upload_date')`;
+  return `CASE
+    WHEN to_jsonb(${alias}) ->> 'template' = 'sa-watch' AND ${date} ~ '^\\d{4}-\\d{2}-\\d{2}[T ]\\d{2}:\\d{2}(:\\d{2})?$'
+      THEN replace(${date}, 'T', ' ')::timestamp AT TIME ZONE 'America/Chicago'
+  END`;
 }
 
 /**

@@ -24,6 +24,7 @@
 import { serviceFinal } from '@/lib/redirects/general-services';
 import type { PoolClient } from 'pg';
 import pool from '@/lib/db';
+import { saReleasedSql } from '@/lib/cms/straight-answers';
 import type { ArticleCardData } from '@/lib/cms/related-articles';
 import {
   KH_CITY_ARTICLE_THRESHOLD,
@@ -46,7 +47,8 @@ export const PUBLISHED = `a.status = 'published' AND (a.body->>'html') IS NOT NU
  * city picks keep `PUBLISHED` (unchanged). The sitemap's khTerms query repeats this text.
  */
 export const TERM_LISTED = `
-  a.status = 'published' AND (((a.body->>'html') IS NOT NULL AND (a.body->>'html') <> '') OR to_jsonb(a) ->> 'template' = 'sa-watch')`;
+  a.status = 'published' AND (((a.body->>'html') IS NOT NULL AND (a.body->>'html') <> '') OR to_jsonb(a) ->> 'template' = 'sa-watch')
+  AND ${saReleasedSql('a')}`;
 export const HUB_ORDER = `a.created_at DESC, a.wp_post_id DESC NULLS LAST, a.id DESC`;
 
 /** A card on the hub / topic / area / city pages: the shared card shape plus its primary topic chip. */

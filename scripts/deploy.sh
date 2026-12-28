@@ -1471,6 +1471,14 @@ npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/m
 # replaced lacks the watch-page changes). ALREADY-APPLIED from then on, so
 # later edits in /admin are never overwritten. Exit 1 only for a code fault.
 npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/publish-t-002-phase-b.ts commit
+# SA T-001 (Straight Answers scheduled launches): publishes the NEW watch pages
+# in scripts/data/sa-t-001.json with their FUTURE upload_date (Chicago). The
+# site's release filter keeps each one off every public view (404, hub,
+# topics, More Straight Answers, sitemap) until that time - no deploy at
+# launch. POST-swap ONLY (the build being replaced has no release filter, so
+# it would show them early). Per-slug guard: ALREADY-APPLIED for good, a taken
+# slug is never touched. Exit 1 only for a code fault.
+npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/publish-sa-t-001.ts commit
 # Brief 221 (B3): the DAILY sync - one crontab line for this user, replaced
 # (never duplicated) on every deploy, tagged jbp-gbp-ratings-sync. 14:30 UTC is
 # after Mainline's own morning GBP sync. It carries this shell's PATH so cron

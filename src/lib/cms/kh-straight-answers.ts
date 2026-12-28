@@ -1,5 +1,5 @@
 import pool from '@/lib/db';
-import { normalizeSa, parseYouTubeId, youTubeThumbnail } from '@/lib/cms/straight-answers';
+import { normalizeSa, parseYouTubeId, saReleasedSql, youTubeThumbnail } from '@/lib/cms/straight-answers';
 
 /**
  * Brief 233 (Track D) — the "More Straight Answers" cards of a watch page: the slugs its editor picked
@@ -21,7 +21,7 @@ export async function getSaCards(slugs: readonly string[], excludeSlug: string):
     const res = await pool.query<{ slug: string; title: string; image: string | null; v2: unknown }>(
       `SELECT slug, title, image, to_jsonb(a) -> 'v2' AS v2
          FROM cms_articles a
-        WHERE slug = ANY($1::text[]) AND status = 'published' AND to_jsonb(a) ->> 'template' = 'sa-watch'`,
+        WHERE slug = ANY($1::text[]) AND status = 'published' AND to_jsonb(a) ->> 'template' = 'sa-watch' AND ${saReleasedSql('a')}`,
       [wanted]
     );
     const bySlug = new Map(res.rows.map((r) => [r.slug, r]));

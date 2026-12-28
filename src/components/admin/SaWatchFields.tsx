@@ -13,8 +13,10 @@ import {
   SA_MAX_TAKEAWAYS,
   SA_MAX_WHEN,
   formatClock,
+  formatShortDate,
   normalizeSa,
   parseYouTubeId,
+  saIsScheduled,
   saPublishProblems,
   toSeconds,
   type SaBar,
@@ -148,8 +150,14 @@ export default function SaWatchFields({
         label="YouTube upload date and time (Chicago)"
         value={str(sa.upload_date).slice(0, 16)}
         onChange={(v) => set({ upload_date: v })}
-        help="The date and time the video went live on YouTube. Shown in the meta line; the schema adds Chicago’s offset (-06:00 November–March, -05:00 otherwise)."
+        help="The date and time the video went live on YouTube. Shown in the meta line; the schema adds Chicago’s offset (-06:00 November–March, -05:00 otherwise). A published page stays off the site (404, hub, topics, sitemap) until this time."
       />
+      {saIsScheduled(str(sa.upload_date)) && (
+        <p style={WARN} role="status">
+          Scheduled: once published, this page goes live on {formatShortDate(str(sa.upload_date))} at{' '}
+          {str(sa.upload_date).slice(11, 16)} Chicago time. Until then it is only visible here and in /review.
+        </p>
+      )}
       <TextInput id="sa-duration" label="Video length (m:ss)" value={clock(sa.duration)} onChange={(v) => set({ duration: v })} placeholder="1:34" />
       <TextInput
         id="sa-short-title"

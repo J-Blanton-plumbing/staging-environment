@@ -17,7 +17,7 @@ import {
   type KhTermRef,
 } from '@/lib/cms/kh-taxonomy-types';
 import { FALLBACK_ARTICLE_IMAGE } from '@/lib/cms/related-articles';
-import { normalizeSa, parseYouTubeId, youTubeThumbnail } from '@/lib/cms/straight-answers';
+import { normalizeSa, parseYouTubeId, saReleasedSql, youTubeThumbnail } from '@/lib/cms/straight-answers';
 
 /** The label of the version the migration wrote for a page that was already live (as in [slug]/page.tsx). */
 const BASELINE_VERSION_LABEL = 'Version 1 — live';
@@ -186,7 +186,7 @@ export async function getHubVideos(featuredSlug = '', limit = 1 + HUB_VIDEO_LIST
     const res = await pool.query<{ slug: string; title: string; excerpt: string | null; image: string | null; v2: unknown }>(
       `SELECT a.slug, a.title, a.excerpt, a.image, to_jsonb(a) -> 'v2' AS v2
          FROM cms_articles a
-        WHERE a.status = 'published' AND to_jsonb(a) ->> 'template' = 'sa-watch'
+        WHERE a.status = 'published' AND to_jsonb(a) ->> 'template' = 'sa-watch' AND ${saReleasedSql('a')}
         ORDER BY (to_jsonb(a) -> 'v2' -> 'sa' ->> 'upload_date') DESC NULLS LAST, ${HUB_ORDER}
         LIMIT 24`
     );
