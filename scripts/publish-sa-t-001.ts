@@ -15,8 +15,14 @@
  *     in /admin are never overwritten by a redeploy.
  *   • a page that is not 'sa-watch', or lacks a valid video id / upload date / title → NOT-APPLIED.
  *
- * Content state never fails a deploy: exit 1 only for a code fault. SA_T001_DATA overrides the data
- * path (dev tests only).
+ * The deploy FAILS (exit 1) unless every page of the data file ends up live (T-001 lote 2, Antonio
+ * 2026-12-28): after the loop, a commit run re-reads EACH slug of the file from the database — the ones
+ * published now and the ones ALREADY-APPLIED in earlier deploys — and requires status 'published',
+ * template 'sa-watch', an SA T-001 version, and the file's own upload_date and video_id. A page that is
+ * NOT-APPLIED or FAILED, a missing data file, or any mismatch exits 1 (a dry run exits 1 for a page it
+ * would not publish). Note: editing a page's upload_date or video id in /admin without updating the data
+ * file now fails the next deploy, on purpose — the file is the launch calendar. SA_T001_DATA overrides
+ * the data path (dev tests only).
  *
  *   npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/publish-sa-t-001.ts          # dry run
  *   npx ts-node --project tsconfig.scripts.json -r tsconfig-paths/register scripts/publish-sa-t-001.ts commit   # apply
@@ -90,8 +96,8 @@ async function main(): Promise<number> {
   })();
   console.log(`${SCRIPT} — ${mode === 'commit' ? 'COMMIT' : 'DRY RUN (each write runs, then is rolled back)'} — database host ${host} — data ${DATA}\n`);
   if (!existsSync(DATA)) {
-    verdict(SCRIPT, 'NOT-APPLIED (guard tripped)', `${DATA} not found`);
-    return 0;
+    verdict(SCRIPT, 'FAILED', `${DATA} not found`);
+    return 1;
   }
   const pages = (JSON.parse(readFileSync(DATA, 'utf8')) as { pages: Page[] }).pages ?? [];
   if (!pages.length) {
@@ -125,6 +131,7 @@ async function main(): Promise<number> {
       const v2 = sanitizeArticleV2Content(p.v2);
       const sa = normalizeSa(v2.sa);
       const problems = [
+        !/^[a-z0-9]+(-[a-z0-9]+)*$/.test(p.slug ?? '') && `slug "${p.slug}" is not a valid slug`,
         p.template !== 'sa-watch' && `template is ${p.template}, not sa-watch`,
         ...saPublishProblems(p.title, sa),
         !author && 'no cms_users row to attribute the version to',
@@ -210,11 +217,46 @@ async function main(): Promise<number> {
 
     for (const l of lines) console.log(`  ${l}`);
     console.log('');
+
+    // Final check (commit only): every page of the file must now be live with its own date and video.
+    const unverified: string[] = [];
+    if (mode === 'commit') {
+      for (const p of pages) {
+        const want = normalizeSa(sanitizeArticleV2Content(p.v2).sa);
+        const row = (
+          await c.query<{ status: string; template: string | null; upload: string | null; video: string | null; ours: boolean }>(
+            `SELECT a.status, a.template,
+                    to_jsonb(a) -> 'v2' -> 'sa' ->> 'upload_date' AS upload,
+                    to_jsonb(a) -> 'v2' -> 'sa' ->> 'video_id' AS video,
+                    EXISTS (SELECT 1 FROM page_drafts d WHERE d.page_type = 'article' AND d.page_slug = a.slug AND d.label LIKE $2) AS ours
+               FROM cms_articles a WHERE a.slug = $1`,
+            [p.slug, `%${LABEL}`]
+          )
+        ).rows[0];
+        const probs = [
+          !row && 'not in the database',
+          row && row.status !== 'published' && `status is ${row.status}`,
+          row && row.template !== 'sa-watch' && `template is ${row.template}`,
+          row && !row.ours && 'no SA T-001 version (the slug belongs to another page)',
+          row && row.upload !== want.upload_date && `upload_date is ${row.upload}, the file says ${want.upload_date}`,
+          row && row.video !== want.video_id && `video_id is ${row.video}, the file says ${want.video_id}`,
+        ].filter(Boolean);
+        const at = saReleaseInstant(want.upload_date);
+        if (probs.length) unverified.push(`/knowledge-hub/${p.slug}: ${probs.join('; ')}`);
+        else console.log(`  VERIFIED /knowledge-hub/${p.slug} — published, video ${want.video_id}, goes live ${want.upload_date} Chicago (${at ? at.toISOString() : '?'})`);
+      }
+      for (const u of unverified) console.log(`  NOT LIVE AS PLANNED ${u}`);
+      console.log('');
+    }
+
     const tail = `${counts.applied} published, ${counts.already} already applied, ${counts.blocked} not applied`;
+    if (counts.blocked || unverified.length) {
+      verdict(SCRIPT, 'FAILED', `${tail}${unverified.length ? `, ${unverified.length} not live as planned` : ''} — every page of ${DATA} must be published with its date`);
+      return 1;
+    }
     if (mode !== 'commit') verdict(SCRIPT, 'NOT-APPLIED (dry run)', tail);
-    else if (counts.applied) verdict(SCRIPT, 'APPLIED', tail);
-    else if (counts.blocked) verdict(SCRIPT, 'NOT-APPLIED (guard tripped)', tail);
-    else verdict(SCRIPT, 'ALREADY-APPLIED', tail);
+    else if (counts.applied) verdict(SCRIPT, 'APPLIED', `${tail}, all ${pages.length} verified`);
+    else verdict(SCRIPT, 'ALREADY-APPLIED', `${tail}, all ${pages.length} verified`);
     return 0;
   } finally {
     if (unbind) unbind();
